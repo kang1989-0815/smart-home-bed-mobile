@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>输血管理 · 日期上置方案</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#000;background:#f3f3f3;font-synthesis:none;--brand:#4081f7}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brand);outline-offset:3px}button{border:0}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.app{max-width:480px;margin:auto;min-height:100dvh;position:relative;background:#f3f3f3}.navbar{height:56px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-bottom:1px solid #f3f3f3;padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top))}.navbar h1{font-size:18px;line-height:26px;font-weight:600;margin:0}.icon-button{height:44px;width:44px;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:#000;flex-shrink:0}.navbar #more{color:#666}.tabs{height:44px;display:flex;overflow-x:auto;background:#fff;scrollbar-width:none;padding:0 2px;gap:0}.tabs::-webkit-scrollbar{display:none}.tabs button{position:relative;padding:0 14px;flex-shrink:0;background:#fff;color:#666;font-size:16px;line-height:24px;min-width:60px}.tabs button[aria-selected=true]{color:var(--brand);font-weight:600}.tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:2px;background:var(--brand);border-radius:2px}main{padding:12px 10px 112px}.patient-card{background:#fff;border-radius:4px;padding:16px 16px 0;overflow:hidden}.patient-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.identity{display:flex;align-items:center;gap:12px}.bed{font-size:20px;line-height:28px;font-weight:600;color:var(--brand);white-space:nowrap}.bed small{font-size:12px;font-weight:400;margin-left:4px}.patient-top h2{font-size:18px;line-height:26px;font-weight:600;margin:0}.demographic{display:flex;align-items:center;gap:8px;font-size:14px;color:#666}.demographic>span{height:12px;width:1px;background:#e7e7e7}.record{display:flex;align-items:center;gap:12px;font-size:14px;margin-top:12px;color:#999}.record strong{font-size:14px;font-weight:400;color:#666;font-variant-numeric:tabular-nums}.patient-details{border-top:1px solid #e7e7e7;margin-top:16px;padding:14px 0 16px;display:grid;grid-template-columns:1fr 1.2fr;gap:12px 8px;font-size:15px;line-height:21px}.patient-details>div{display:flex;gap:12px}.patient-details .label{color:#999;white-space:nowrap}.patient-details .allergy{color:#008c4c}.patient-details .diagnosis{grid-column:1/-1}.patient-foot{display:flex;gap:6px;align-items:center;background:#fafbfd;margin:0 -16px;padding:10px 16px;color:#666;font-size:12px;line-height:18px}.patient-foot svg{width:14px;height:14px;color:var(--brand)}.bags{margin-top:12px;background:#fff;border-radius:4px;min-height:310px}.section-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #f3f3f3}.section-head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;line-height:24px}.section-head i{height:16px;width:3px;border-radius:1px;background:var(--brand)}#count{font-size:12px;background:#f3f3f3;color:#999;font-weight:400;min-width:20px;height:20px;text-align:center;line-height:20px;border-radius:10px}.stage-label{font-size:12px;color:#999}.empty{padding:36px 16px 40px;text-align:center}.empty-art{width:112px;height:92px;stroke:none;margin-bottom:12px}.empty h3{font-size:15px;color:#666;font-weight:400;margin:0 0 8px;line-height:21px}.empty p{font-size:12px;color:#999;line-height:18px;margin:0}.bottom-note{text-align:center;font-size:12px;color:#999;margin:24px 0}.actionbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e7e7e7;background:#fff;display:flex;align-items:center;gap:16px;z-index:3}.action-caption{display:flex;gap:7px;align-items:center;color:#999;font-size:12px;flex:1;white-space:nowrap}.status-dot{width:6px;height:6px;background:#fba12c;border-radius:50%}.primary{background:var(--brand);color:#fff;border-radius:4px;height:44px;font-size:18px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}.primary:active{background:#0062cf}#scan{min-width:180px}dialog{position:fixed;inset:auto 0 0;width:min(100%,480px);max-height:85dvh;overflow:auto;margin:0 auto;padding:12px 20px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:12px 12px 0 0;color:#000;background:white}dialog::backdrop{background:rgb(0 0 0 / 60%)}.sheet-handle{height:4px;width:32px;background:#e7e7e7;border-radius:4px;margin:0 auto 8px}.sheet-title{display:flex;justify-content:space-between;align-items:center}.sheet-title h2{font-size:18px;margin:0;font-weight:600}.sheet-title .close{font-size:28px;color:#999;margin-right:-12px}.helper{font-size:14px;line-height:22px;color:#666;margin:10px 0 24px}label{display:block;font-size:16px;margin-bottom:12px}.required{color:#ff0f0f}input{width:100%;height:48px;border:1px solid #e7e7e7;border-radius:4px;padding:0 12px;font-size:16px}input::placeholder{color:#999}.input-help{font-size:12px;color:#999;margin:8px 0 20px}.demo-note{font-size:12px;color:#999;line-height:20px;background:#fafbfd;padding:12px;border-radius:4px;margin:0 0 20px}dialog .primary{width:100%}#toast{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);padding:12px 20px;background:rgb(0 0 0 / 75%);color:white;border-radius:6px;z-index:10;font-size:14px;max-width:85%;text-align:center}.bag-row{padding:16px;border-bottom:1px solid #e7e7e7}.bag-row strong{display:block;font-size:16px;overflow-wrap:anywhere;font-weight:500}.bag-row p{font-size:12px;color:#999;margin:8px 0 0}.bag-row .pending{display:inline-block;margin-top:12px;color:#d78a26;background:#fff5e7;padding:2px 6px;font-size:12px;border-radius:2px}@media(min-width:600px){body{padding:28px 0;background:#e9edf2}.app{min-height:calc(100dvh - 56px);box-shadow:0 8px 48px #25395b12}.actionbar{bottom:28px}.navbar{border-radius:8px 8px 0 0}main{min-height:calc(100dvh - 156px)}}@media(max-width:350px){.demographic{width:100%}#scan{min-width:160px}.patient-details{grid-template-columns:1fr}.patient-details .diagnosis{grid-column:auto}}
+
+/* 手机状态栏与蓝底白字导航，按用户提供的参考图实现。 */
+.phone-status{height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;justify-content:space-between;background:#0878f9;color:#fff}.phone-status time{font-size:16px;line-height:22px;font-weight:400;font-variant-numeric:tabular-nums}.phone-indicators{display:flex;align-items:center;gap:6px}.phone-indicators svg{height:16px;width:22px;stroke:#fff}.phone-indicators .signal{fill:#fff;stroke:none;width:20px}.phone-indicators .wifi{stroke-width:2.4}.phone-indicators .battery{width:28px;stroke-width:1.5}.battery-fill{fill:#fff;stroke:none}.navbar{height:44px;padding:0 6px;background:#0878f9;color:#fff;border-bottom:0;border-radius:0}.navbar .icon-button,.navbar #more{color:#fff}.navbar h1{color:#fff}@media(min-width:600px){.phone-status{border-radius:8px 8px 0 0}}
+
+.nav-placeholder{width:44px;height:44px;flex-shrink:0}
+
+/* 移除底部扫码操作区及提示后的页面留白。 */
+main{padding-bottom:24px}
+
+/* 患者详情纵向逐行展示，统一字段标签宽度。 */
+.patient-details{grid-template-columns:1fr;gap:12px}
+.patient-details .diagnosis{grid-column:auto}
+.record>span:first-child,.patient-details .label{display:inline-block;flex:0 0 60px}
+.record,.patient-details>div{gap:12px;align-items:baseline}
+.patient-details>div>span:last-child{min-width:0;overflow-wrap:anywhere}
+
+/* 只读表单样式：单列字段、等宽标签、逐行分隔。 */
+.record{margin-top:16px;min-height:48px;border-top:1px solid #e7e7e7;padding:12px 0;font-size:16px;line-height:24px}
+.record strong{font-size:16px;color:#000}
+.patient-details{margin-top:0;padding:0;border-top:0;gap:0}
+.patient-details>div{min-height:48px;padding:12px 0;border-top:1px solid #e7e7e7;font-size:16px;line-height:24px}
+.record>span:first-child,.patient-details .label{flex-basis:80px;color:#666}
+.patient-card{padding-bottom:4px}
+/* 只读表单值沿卡片右边缘对齐。 */
+.record strong,.patient-details>div>span:last-child{flex:1;text-align:right;min-width:0;overflow-wrap:anywhere}
+
+.flow-toolbar{display:flex;background:#fff;align-items:center}.flow-toolbar .tabs{flex:1;min-width:0}#date-trigger{height:44px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#fff;color:#4081f7;font-size:14px;border-right:1px solid #e7e7e7;flex-shrink:0}#date-trigger svg{width:17px;height:17px}.date-chevron{font-size:16px}.date-sheet-head{display:flex;align-items:center;justify-content:space-between;height:44px}.date-sheet-head h2{font-size:16px;margin:0;font-weight:600}.date-sheet-head button{height:44px;padding:0 8px;background:none;color:#666;font-size:16px}.date-sheet-head #date-confirm{color:#4081f7}.date-columns{display:flex;gap:16px;padding:16px 0}.date-columns label{flex:1;min-width:0;text-align:center;color:#999;font-size:14px}.date-columns select{display:block;width:100%;height:200px;margin-top:12px;border:0;background:#fafbfd;color:#000;text-align:center;font:inherit;font-size:18px;border-radius:4px;scrollbar-width:none}.date-columns option{padding:9px 0}.date-columns option:checked{background:#e9f3fe;color:#4081f7}
+
+/* 按 WinDesign Mobile 日期选择规范实现的本地组件入口。 */
+#date-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:44px;padding:0 12px;line-height:20px}
+#date-label{display:block;line-height:20px;font-variant-numeric:tabular-nums}
+#date-trigger .date-chevron{display:block;width:14px;height:14px;flex:0 0 14px;stroke-width:1.6}
+
+/* 年月日采用下拉选择，继续使用底部弹层与年月日联动。 */
+.date-columns select{height:44px;padding:0 10px;border:1px solid #e7e7e7;background:#fff;font-size:16px;color:#000;appearance:auto;text-align:center}
+.date-columns{padding:20px 0 24px}
+
+/* WinDesign Mobile 日期选择器：五行滚轮，中央选中线和上下渐隐。 */
+#date-dialog{padding:0 0 env(safe-area-inset-bottom);border-radius:8px 8px 0 0}
+.date-sheet-head{height:48px;padding:0 12px;border-bottom:1px solid #e7e7e7}
+.date-sheet-head button,.date-sheet-head #date-confirm{color:#4081f7;font-size:16px}
+.date-sheet-head h2{font-size:16px;font-weight:500}
+.wheel-picker{display:flex;position:relative;height:220px;background:#fff;overflow:hidden}
+.wheel-column{flex:1;min-width:0;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:88px 0;position:relative;z-index:1;overscroll-behavior:contain;mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+.wheel-column::-webkit-scrollbar{display:none}
+.wheel-option{height:44px;line-height:44px;text-align:center;font-size:20px;font-weight:400;scroll-snap-align:center;cursor:pointer;color:#bbb;white-space:nowrap}
+.wheel-option[aria-selected=true]{color:#000}
+.wheel-selection{position:absolute;top:88px;left:0;right:0;height:44px;border-top:1px solid #e7e7e7;border-bottom:1px solid #e7e7e7;pointer-events:none}
+
+
+/* 方案二：日期独占页签上方一行。 */
+.flow-toolbar{flex-direction:column;align-items:stretch}
+#date-trigger{align-self:stretch;justify-content:flex-start;height:44px;padding:0 16px;border-right:0;border-bottom:1px solid #e7e7e7;background:#fff}
+.flow-toolbar .tabs{flex:none;width:100%}
+
+
+/* 日期表单行：标签在左，日期值与选择图标在右。 */
+#date-trigger{height:50px;min-height:50px;display:flex;align-items:center;gap:8px;padding:0 16px;color:#000;background:#fff}
+#date-trigger>svg:first-child{display:none}
+#date-trigger .date-field-label{font-size:16px;line-height:24px;color:#666;text-align:left;margin-right:auto}
+#date-trigger #date-label{font-size:16px;line-height:24px;color:#000;text-align:right}
+#date-trigger .date-chevron{color:#999;width:16px;height:16px}
+#date-trigger .date-calendar-icon{width:20px;height:20px;flex:0 0 20px;color:#999;stroke-width:1.6}
+
+/* 七个流程页签等宽铺满整行。 */
+.flow-toolbar .tabs{display:flex;width:100%;padding:0;gap:0;overflow-x:hidden}
+.flow-toolbar .tabs button{flex:1 1 0;min-width:0;padding:0;text-align:center;white-space:nowrap}
+
+#date-trigger .date-calendar-icon{display:block;width:20px;height:20px;flex:0 0 20px;stroke-width:1.6;color:#999}
+</style></head>
+<body>
+<div class="app">
+<div class="phone-status" aria-label="手机状态栏：09:00，信号良好，Wi-Fi 已连接，电量充足"><time>09:00</time><div class="phone-indicators" aria-hidden="true"><svg class="signal" viewBox="0 0 24 18"><rect x="1" y="12" width="4" height="6" rx="1.2"/><rect x="7" y="9" width="4" height="9" rx="1.2"/><rect x="13" y="5" width="4" height="13" rx="1.2"/><rect x="19" y="1" width="4" height="17" rx="1.2"/></svg><svg class="wifi" viewBox="0 0 24 20"><path d="M2 6a15 15 0 0 1 20 0M6 10a9 9 0 0 1 12 0M10 14a3 3 0 0 1 4 0"/><path d="m11 17 1 1 1-1"/></svg><svg class="battery" viewBox="0 0 30 16"><rect x="1" y="1" width="25" height="14" rx="3"/><rect class="battery-fill" x="4" y="4" width="19" height="8" rx="1"/><path d="M29 6v4"/></svg></div></div>
+<header class="navbar"><button id="back" class="icon-button" aria-label="返回"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button><h1>输血管理</h1><span class="nav-placeholder" aria-hidden="true"></span></header>
+<div class="flow-toolbar"><button data-component="WmDateFormField" id="date-trigger" aria-haspopup="dialog" aria-controls="date-dialog"><span class="date-field-label">日期</span><span id="date-label">2026-12-08</span><svg class="date-chevron date-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2"/></svg></button><nav class="tabs" role="tablist" aria-label="输血流程"></nav></div>
+<main>
+<section class="patient-card" aria-label="患者信息">
+<div class="patient-top"><div class="identity"><span class="bed">A005<small>床</small></span><h2>输血测试1</h2></div><span class="demographic">男<span></span>年龄未知</span></div>
+<div class="record"><span>病历号</span><strong>202612002774</strong></div>
+<div class="patient-details"><div><span class="label">血型</span><span>未记录</span></div><div><span class="label">过敏信息</span><span class="allergy">无</span></div><div class="diagnosis"><span class="label">诊断信息</span><span>头晕</span></div></div>
+
+</section>
+<section class="bags" aria-labelledby="bag-heading"><div class="section-head"><h2 id="bag-heading"><i></i>血袋信息 <span id="count">0</span></h2><span class="stage-label">领血记录</span></div><div id="bag-content" role="tabpanel" tabindex="0"></div></section>
+
+</main>
+
+</div>
+
+
+<dialog data-component="WmDatetimePicker" id="date-dialog" aria-labelledby="date-title"><div class="date-sheet-head"><button id="date-cancel">取消</button><h2 id="date-title">选择日期</h2><button id="date-confirm">完成</button></div><div class="wheel-picker" aria-label="年月日滚轮选择"><div class="wheel-selection" aria-hidden="true"></div><div id="wheel-year" class="wheel-column" role="listbox" aria-label="年" tabindex="0"></div><div id="wheel-month" class="wheel-column" role="listbox" aria-label="月" tabindex="0"></div><div id="wheel-day" class="wheel-column" role="listbox" aria-label="日" tabindex="0"></div></div></dialog><div id="toast" role="status" aria-live="polite" hidden></div><script>
+// WinDesign Mobile 视觉规范的项目本地实现，不依赖或冒称官方移动组件 API。
+const stages=['采血','领血','输血','交接','回收','观察','销毁'];
+let selected=1;
+let chosenDate='2026-12-08';
+const records=stages.map(()=>[]);
+const $=s=>document.querySelector(s);
+const art=`<svg class="empty-art" viewBox="0 0 112 92" aria-hidden="true"><ellipse cx="56" cy="83" rx="42" ry="5" fill="#f3f5f8"/><circle cx="56" cy="43" r="37" fill="#f4f8fe"/><circle cx="94" cy="23" r="3" fill="#e1ecfc"/><circle cx="19" cy="63" r="2" fill="#d3e3fc"/><path d="M40 15h32v9l5 8v40a5 5 0 0 1-5 5H40a5 5 0 0 1-5-5V32l5-8Z" fill="#e3edfc"/><rect x="43" y="12" width="26" height="9" rx="3" fill="#c3d7f8"/><rect x="40" y="35" width="32" height="30" rx="3" fill="#fff"/><path d="M56 41s-7 8-7 12a7 7 0 0 0 14 0c0-4-7-12-7-12" fill="#b2cdfc"/><path d="M49 70h14" stroke="#bfd3f5" stroke-width="2" stroke-linecap="round"/></svg>`;
+function render(){
+ $('.tabs').innerHTML=stages.map((s,i)=>`<button id="tab-${i}" role="tab" aria-controls="bag-content" aria-selected="${i===selected}" tabindex="${i===selected?0:-1}" data-stage="${i}">${s}</button>`).join('');
+ $('#count').textContent=records[selected].length;
+ $('.stage-label').textContent=stages[selected]+'记录';
+ $('#bag-content').setAttribute('aria-labelledby','tab-'+selected);
+ const content=$('#bag-content');content.replaceChildren();
+ if(!records[selected].length){content.innerHTML=`<div class="empty">${art}<h3>暂无${stages[selected]}血袋信息</h3><p>${typeof chosenDate === "undefined" ? "当前" : chosenDate} 暂无血袋记录</p></div>`;}
+ else for(const code of records[selected]){const row=document.createElement('article');row.className='bag-row';const strong=document.createElement('strong');strong.textContent=code;row.append(strong);const p=document.createElement('p');p.textContent='患者：输血测试1 · A005床';row.append(p);const tag=document.createElement('span');tag.className='pending';tag.textContent='演示录入 · 待系统核验';row.append(tag);content.append(row);}
+}
+$('.tabs').addEventListener('click',e=>{const button=e.target.closest('[data-stage]');if(!button)return;selected=Number(button.dataset.stage);render();$('#tab-'+selected).scrollIntoView({block:'nearest',inline:'nearest'});});
+$('.tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();selected=e.key==='Home'?0:e.key==='End'?6:(selected+(e.key==='ArrowRight'?1:6))%7;render();$('#tab-'+selected).focus();$('#tab-'+selected).scrollIntoView({block:'nearest',inline:'nearest'});});
+$('#back').onclick=()=>{if(document.referrer && new URL(document.referrer).origin===location.origin)history.back();else toast('当前为输血管理独立演示页');};
+for(const btn of document.querySelectorAll('.close'))btn.onclick=()=>btn.closest('dialog').close();
+let toastTimer;function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2600);}
+render();
+
+// 按 WinDesign Mobile 年月日设计变体实现的本地滚轮组件。
+const dateDialog=$('#date-dialog');
+const wheelElements=[$('#wheel-year'),$('#wheel-month'),$('#wheel-day')];
+let draft=[2026,12,8], opening=false;
+const rowHeight=44;
+function dayCount(){return new Date(draft[0],draft[1],0).getDate();}
+function paintWheel(index){
+ const el=wheelElements[index], first=index===0?2000:1,last=index===0?2100:index===1?12:dayCount();
+ el.replaceChildren();
+ for(let n=first;n<=last;n++){const item=document.createElement('div');item.className='wheel-option';item.setAttribute('role','option');item.setAttribute('aria-selected',String(n===draft[index]));item.dataset.value=String(n);item.textContent=n+['年','月','日'][index];el.append(item);}
+ el.scrollTop=(draft[index]-first)*rowHeight;
+ el.setAttribute('aria-label',['年','月','日'][index]+'，当前 '+draft[index]);
+}
+function highlight(index){const el=wheelElements[index];for(const item of el.children){const distance=Math.abs(Number(item.dataset.value)-draft[index]);item.setAttribute('aria-selected',String(distance===0));item.style.color=distance===0?'#000':distance===1?'#666':'#bbb';}el.setAttribute('aria-label',['年','月','日'][index]+'，当前 '+draft[index]);}
+function commitWheel(index){
+ if(opening)return;
+ const el=wheelElements[index],first=index===0?2000:1;
+ draft[index]=Math.max(first,Math.min(first+el.children.length-1,first+Math.round(el.scrollTop/rowHeight)));
+ highlight(index);
+ if(index<2){draft[2]=Math.min(draft[2],dayCount());paintWheel(2);highlight(2);}
+}
+wheelElements.forEach((el,index)=>{
+ let timer;
+ el.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(()=>commitWheel(index),100);});
+ el.addEventListener('click',event=>{const item=event.target.closest('.wheel-option');if(item){el.scrollTo({top:(Number(item.dataset.value)-(index===0?2000:1))*rowHeight,behavior:'smooth'});}});
+ el.addEventListener('keydown',event=>{if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;event.preventDefault();const first=index===0?2000:1,last=first+el.children.length-1;const value=event.key==='Home'?first:event.key==='End'?last:Math.max(first,Math.min(last,draft[index]+(event.key==='ArrowDown'?1:-1)));el.scrollTop=(value-first)*rowHeight;commitWheel(index);});
+});
+$('#date-trigger').onclick=()=>{
+ draft=chosenDate.split('-').map(Number);opening=true;dateDialog.showModal();
+ wheelElements.forEach((_,index)=>{paintWheel(index);highlight(index);});opening=false;
+};
+$('#date-cancel').onclick=()=>dateDialog.close();
+$('#date-confirm').onclick=()=>{
+ wheelElements.forEach((_,index)=>commitWheel(index));
+ chosenDate=draft.map((v,index)=>index===0?String(v):String(v).padStart(2,'0')).join('-');
+ $('#date-label').textContent=chosenDate;$('#date-trigger').setAttribute('aria-label','选择日期，当前 '+chosenDate);dateDialog.close();render();
+};
+$('#date-trigger').setAttribute('aria-label','选择日期，当前 '+chosenDate);
+
+</script>
+</body></html>
