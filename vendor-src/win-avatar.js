@@ -1,3 +1,5 @@
+import { WTable, WTableColumn } from 'win-design-next/es/components/table/index.mjs';
+import 'win-design-next/theme-chalk/w-table.css';
 import { WRadio } from 'win-design-next/es/components/radio/index.mjs';
 import 'win-design-next/theme-chalk/w-radio.css';
 import { createApp, defineComponent, h, ref } from 'vue';
@@ -8,6 +10,13 @@ const mounted = new Map();
 export function mountWinAvatars(root = document) {
   for (const [element, app] of mounted) {
     if (!element.isConnected) { app.unmount(); mounted.delete(element); }
+  }
+  for(const element of root.querySelectorAll('[data-win-lab-table]')){
+    if(mounted.has(element))continue;
+    const data=JSON.parse(element.dataset.winLabTable);
+    const columns=[['code','代码',65],['name','名称',90],['result','结果',110],['flag','标识',55],['reference','参考值',90]];
+    const app=createApp(defineComponent({name:'WinLabTableAdapter',setup(){return ()=>h(WTable,{data,rowKey:'code',style:{width:'100%'},emptyText:'暂无检验结果'},()=>columns.map(([prop,label,minWidth])=>h(WTableColumn,{prop,label,minWidth})));}}));
+    app.mount(element);mounted.set(element,app);
   }
   for (const element of root.querySelectorAll('[data-win-card-group]')) {
     if (mounted.has(element)) continue;
