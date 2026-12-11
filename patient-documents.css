@@ -1,0 +1,143 @@
+.patient-detail-page .patient-tabs{overflow-x:auto}.patient-detail-page .patient-tabs button{flex:0 0 auto;min-width:64px}
+.pd-tabs{display:flex;gap:8px;padding:8px 0}.pd-tabs button{min-height:36px;padding:6px 16px;font-size:16px;color:#666;border-radius:4px;background:#fff}.pd-tabs button[aria-pressed=true]{color:var(--wdm-brand);background:#e9f3fe}
+.pd-workspace h2{font-size:18px;line-height:27px;color:#000;font-weight:500}.pd-workspace p{font-size:16px;line-height:24px;color:#666}.pd-application{display:grid;width:100%;text-align:left;gap:8px}.pd-application>span:first-child,.pd-document-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.pd-application strong{font-size:16px;font-weight:500;color:#000}.pd-application small{font-size:16px;line-height:24px;color:#999}.pd-link,.pd-back{font-size:16px;color:var(--wdm-brand);min-height:40px}.pd-search{display:block}.pd-search input{width:100%;height:40px;font-size:16px;background:#fff;border:0;border-radius:4px;padding:8px 12px}.pd-group{padding:0 16px}.pd-group-heading,.pd-document-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:52px;font-size:16px}.pd-group-heading strong{font-weight:500;color:#000}.pd-group-heading>span,.pd-document-row small{font-size:14px;color:#999}.pd-document-row{border-top:1px solid var(--wdm-line);color:#000}.pd-textarea{padding:12px 0;border-bottom:1px solid var(--wdm-line)}.pd-textarea label{font-size:16px;color:#666}.pd-textarea textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;border:0;background:#f3f5f9;font:inherit;font-size:16px;line-height:24px;padding:10px;margin-top:8px;border-radius:4px}.pd-textarea small{display:block;text-align:right;color:#999;font-size:12px}.pd-form-actions{display:flex;gap:12px;padding-top:20px}.pd-form-actions button{flex:1;margin:0;height:44px}.pd-form-actions .outline-button{border:1px solid var(--wdm-brand)}#emr-error{color:var(--wdm-error)}
+
+/* 申请单双层筛选：同排、不同视觉层级。 */
+.pd-application-filters{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;padding:0 12px;margin-bottom:12px;min-height:52px}
+.pd-application-filters .pd-tabs{display:flex;margin:0;padding:0;gap:0;border:0;background:transparent;flex-wrap:nowrap}
+.pd-mode-filter{flex:1;min-width:0}.pd-mode-filter .pd-tabs button{position:relative;flex:1;min-height:48px;padding:10px 8px;background:transparent;color:#666;border:0;border-radius:0;font-size:16px;white-space:nowrap;box-shadow:none}
+.pd-mode-filter .pd-tabs button[aria-pressed=true]{color:var(--wdm-brand);background:transparent;font-weight:500}.pd-mode-filter .pd-tabs button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:2px;background:var(--wdm-brand);border-radius:2px}
+.pd-type-filter{flex:0 0 auto;background:#f3f5f9;padding:3px;border-radius:4px}.pd-type-filter .pd-tabs button{min-height:32px;padding:4px 12px;font-size:14px;background:transparent;color:#666;border:0;border-radius:3px;white-space:nowrap;box-shadow:none}.pd-type-filter .pd-tabs button[aria-pressed=true]{background:#e9f3fe;color:var(--wdm-brand)}
+@media(max-width:360px){.pd-application-filters{gap:8px;padding:0 8px}.pd-mode-filter .pd-tabs button{padding:10px 6px}.pd-type-filter .pd-tabs button{padding:4px 8px}}
+.pd-mode-filter .pd-tabs{justify-content:flex-start;gap:8px}
+.pd-mode-filter .pd-tabs button{flex:0 0 auto;padding-left:12px;padding-right:12px}
+
+.pd-application{min-height:0;height:auto;padding:14px 16px}.pd-application .pd-report-second-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.pd-application .pd-report-second-row small{margin:0;font-size:14px;line-height:24px;color:#999}.pd-application .pd-report-second-row .pd-link{margin:0;white-space:nowrap;font-size:14px;line-height:24px}
+
+.pd-application .pd-report-second-row{gap:8px;align-items:center}.pd-application .pd-report-second-row small{display:flex;flex-wrap:wrap;gap:2px 12px;min-width:0}.pd-report-second-row small>span{white-space:nowrap}
+
+.pd-application{position:relative;padding:12px 40px 12px 16px;text-align:left}
+.pd-application>span:first-child{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:0;min-height:24px}
+.pd-application>span:first-child .status{margin-left:0;flex-shrink:0}
+.pd-application .pd-report-second-row{margin-top:4px;justify-content:flex-start}
+.pd-application .pd-report-second-row small{line-height:22px}
+.pd-report-chevron{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#999}
+.pd-report-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.pd-report-title h2{margin:0;font-size:18px}.pd-report-title button{background:var(--wdm-brand);color:#fff;border-radius:4px;padding:8px 12px;min-height:40px;font-size:16px;white-space:nowrap}.pd-workspace h3{font-size:16px;margin:12px 0 8px;color:#666}.pd-report-content{background:#f3f5f9;padding:12px;border-radius:4px;font-size:16px;line-height:26px;white-space:pre-wrap}.pd-report-doctor{font-size:14px;color:#999;margin-top:12px}.pd-lab-table{overflow-x:auto;padding:0}.pd-lab-table table{border-collapse:collapse;width:100%;min-width:360px;font-size:14px}.pd-lab-table th,.pd-lab-table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--wdm-line)}.pd-lab-table th{color:#6b7e9b;background:#f8faff}
+
+/* Win Mobile Cell / Button 规范封装；检验五列为项目专用结果列表。 */
+.pd-report-title[data-component="WmCell"]{padding:16px;min-height:76px;border:0;border-radius:4px;margin-bottom:12px}
+.pd-report-title[data-component="WmCell"] h2{font-size:18px;line-height:26px;font-weight:500;color:#000}
+.pd-report-title .wm-report-ai-button{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--wdm-brand);color:#fff;font-size:16px;line-height:24px;font-weight:500}
+.pd-report-title .wm-report-ai-button:active{background:#0068dc;filter:none}
+.pd-lab-table[data-component="WmLabResultList"]{border:0;border-radius:4px;background:#fff;margin:0 0 12px;padding:0;overflow-x:auto}
+.pd-lab-table table{width:100%;min-width:0;table-layout:fixed;font-size:16px;line-height:24px}
+.pd-lab-table th,.pd-lab-table td{padding:12px 8px;min-height:48px;border:0;border-bottom:1px solid var(--wdm-line);vertical-align:middle;overflow-wrap:anywhere}
+.pd-lab-table th{font-size:14px;line-height:22px;font-weight:500;color:#666;background:#f3f5f9;text-align:left}
+.pd-lab-table td{color:#000;background:#fff}.pd-lab-table tr:last-child td{border-bottom:0}
+.pd-lab-table th:nth-child(1){width:16%}.pd-lab-table th:nth-child(2){width:24%}.pd-lab-table th:nth-child(3){width:27%}.pd-lab-table th:nth-child(4){width:11%}.pd-lab-table th:nth-child(5){width:22%}
+@media(max-width:360px){.pd-lab-table th,.pd-lab-table td{padding:12px 5px}.pd-lab-table td{font-size:14px}}
+/* 检验结果白色容器延伸至底部导航上方。 */
+.pd-lab-table[data-component="WmLabResultList"]{background:#fff;min-height:calc(100dvh - 360px - env(safe-area-inset-bottom));border-radius:4px;margin-bottom:0}
+/* 检验表格与白色区块留白，表头强化层级。 */
+.pd-lab-table[data-component="WmLabResultList"]{padding:12px;box-sizing:border-box}
+.pd-lab-table table thead th{background:#e9f3fe;color:#526780;font-weight:500}
+.pd-lab-table table thead th:first-child{border-radius:4px 0 0 0}
+.pd-lab-table table thead th:last-child{border-radius:0 4px 0 0}
+.pd-lab-table[data-component="WinDesignNextTable"]{background:#fff;padding:12px;min-height:calc(100dvh - 360px - env(safe-area-inset-bottom));border:0;border-radius:4px;overflow:hidden}
+.pd-lab-table .w3-table{--w3-table-header-bg-color:#e9f3fe;--w3-table-header-text-color:#526780;--w3-table-border-color:var(--wdm-line);font-size:16px}
+.pd-lab-table .w3-table table{min-width:0;table-layout:fixed;margin:0}.pd-lab-table .w3-table th,.pd-lab-table .w3-table td{padding:12px 0}.pd-lab-table .w3-table .cell{padding:0 8px;line-height:24px;word-break:normal}.pd-lab-table .w3-table th .cell{font-size:14px;font-weight:500}.pd-lab-table .w3-table .w3-table__header th{background:var(--w3-table-header-bg-color)}
+/* 表格收口边框与容器底部12px留白。 */
+.pd-lab-table[data-component="WinDesignNextTable"]{min-height:0;padding-bottom:12px}
+.pd-lab-table .w3-table{border-bottom:1px solid var(--wdm-line)}
+.pd-lab-table .w3-table .w3-table__body tr:last-child td{border-bottom:1px solid var(--wdm-line)}
+/* 报告详情：独立全屏移动端弹出层。 */
+body:has(#pd-report-popup[open]){overflow:hidden}
+.pd-report-popup{position:fixed;inset:0;margin:0 auto;padding:0;border:0;border-radius:0;width:100%;max-width:480px;height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain;background:#f3f3f3;color:#000}
+.pd-report-popup::backdrop{background:#0009}
+.pd-report-popup-nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;min-height:50px;padding:0 8px;background:var(--wdm-brand);color:#fff}
+.pd-report-popup-nav h2{margin:0;text-align:center;font-size:18px;font-weight:500;color:#fff}
+.pd-report-popup-nav button{min-height:44px;text-align:left;font-size:16px;color:#fff}
+.pd-report-popup>.pd-workspace{padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+
+.pd-ai-popup .pd-report-popup-nav > span {
+  text-align: center;
+  font-size: 13px;
+}
+.pd-ai-popup .pd-ai-note {
+  margin: 4px 0 12px;
+  font-size: 14px;
+}
+.pd-ai-popup .record-card h3 {
+  margin: 0 0 8px;
+  color: var(--wdm-brand);
+}
+.pd-ai-popup [data-ai-result] > .outline-button {
+  min-height: 44px;
+}
+
+.pd-ai-popup .pd-ai-highlights{list-style:none;margin:0;padding:0}
+.pd-ai-highlights li+li{border-top:1px solid var(--wdm-line)}
+.pd-ai-highlights li{padding:10px 0;line-height:1.5}
+.pd-ai-tag{display:inline-block;margin-right:8px;padding:1px 6px;border-radius:4px;background:#eef3fb;color:#365888;font-size:12px;white-space:nowrap}
+.pd-ai-tag[data-kind="质控"]{background:#fff2d9;color:#785000}
+.pd-ai-tag[data-kind="复查"]{background:#e4f4ed;color:#245842}
+.pd-ai-tag[data-kind="异常"]{background:#fdebed;color:#a02334}
+.pd-ai-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pd-ai-title-row h3{min-width:0;margin:0;color:#000;overflow-wrap:anywhere}
+.pd-ai-title-row button{flex-shrink:0;min-height:44px}
+.pd-ai-title-row button:disabled{opacity:.5}
+
+.pd-workspace .pd-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px #1c35500c;
+}
+.pd-search-icon { display: flex; flex: none; color: #8793a4; }
+.pd-search-icon .wm-icon { width: 16px; height: 16px; }
+.pd-search #emr-search.wm-mobile-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pd-search #emr-search:focus { outline: none; }
+.pd-search:has(#emr-search:focus-visible) { outline: 2px solid var(--wdm-brand); outline-offset: 2px; }
+
+/* 报告标题与内容合并为单一 Win Mobile 卡片。 */
+.pd-report-block .pd-report-title{padding-bottom:16px;border-bottom:1px solid #e7e7e7;}
+.pd-report-block .pd-report-title h2{flex:1;min-width:0;font-size:18px;line-height:26px;}
+.pd-report-block .pd-report-title .wm-report-ai-button{width:auto;flex:none;margin:0;min-height:44px;height:44px;padding:0 16px;border-radius:4px;font-size:16px;font-weight:400;line-height:24px;}
+.pd-report-block .pd-report-body{padding-top:4px;}
+
+/* Win Mobile报告间距：外侧10、卡片16；消除标题单元格重复内边距。 */
+.pd-report-block .pd-report-title[data-component="WmCell"]{
+ padding:0 0 16px;margin:0;min-height:60px;border-radius:0;
+ border-bottom:1px solid #e7e7e7;
+}
+.pd-report-block .pd-report-body{padding:16px 0 0;}
+.pd-report-block .pd-report-body h3{margin:0 0 8px;font-size:16px;line-height:24px;}
+.pd-report-block .pd-report-content{margin:0;padding:12px;font-size:16px;line-height:24px;}
+.pd-report-block .pd-report-content+h3{margin-top:16px;}
+.pd-report-block .pd-report-doctor{margin:16px 0 0;line-height:20px;}
+
+/* 报告详情与 AI 解读全屏页保留状态栏、标题栏。 */
+.pd-report-popup>.wm-dialog-statusbar{position:sticky;top:0;z-index:30;flex:none;}
+.pd-report-popup>.wm-mobile-navbar,.pd-report-popup>.pd-report-popup-nav{position:sticky;top:calc(var(--wdm-statusbar-height,44px) + env(safe-area-inset-top));z-index:20;}
+
+.pd-report-table-scroll{width:100%;overflow-x:auto;}
+.pd-report-table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px;text-align:left;}
+.pd-report-table th,.pd-report-table td{padding:12px 8px;border-bottom:1px solid #e7e7e7;vertical-align:middle;}
+.pd-report-table thead th{background:#f3f5f9;color:#666;font-weight:400;white-space:nowrap;}
+.pd-report-table tbody th{font-weight:400;}
+.pd-report-table tbody th strong{display:block;color:#333;font-size:16px;white-space:nowrap;}
+.pd-report-table tbody th small{display:block;color:#999;font-size:12px;}
+.pd-report-table td{font-variant-numeric:tabular-nums;}
+.pd-report-table td:last-child{color:#666;}

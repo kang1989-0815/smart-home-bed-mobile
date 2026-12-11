@@ -1,0 +1,448 @@
+/* 患者详情共享组件基线。Sketch 750 单位按 0.5 换算。
+   字体色使用 Sketch Token，品牌填充沿用对应蓝色组件。 */
+.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup,.pd-report-popup{
+ --wm-text:#000;--wm-secondary:#666;--wm-muted:#999;--wm-link:#0075f5;--wm-line:#e7e7e7;
+ font-size:16px;line-height:24px;
+}
+.patient-detail-page .wm-form-cell{min-height:50px;box-sizing:border-box;align-items:center;padding-block:12px;border-color:var(--wm-line)}
+.patient-detail-page .wm-form-cell dt{font-size:16px;line-height:24px;color:var(--wm-secondary)}
+.patient-detail-page .wm-form-cell dd{font-size:16px;line-height:24px;color:var(--wm-text);overflow-wrap:anywhere}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-standard-search{
+ box-sizing:border-box;min-height:44px;gap:8px;padding:4px 12px;background:#f3f3f3;border-radius:4px;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-standard-search input{
+ min-width:0;height:36px;border:0;background:transparent;font-size:16px;line-height:24px;color:#000;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) input::placeholder,
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) textarea::placeholder{color:#999;opacity:1}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .primary-button{
+ box-sizing:border-box;min-height:44px;border:1px solid transparent;border-radius:4px;font-size:16px;line-height:24px;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .outline-button{
+ box-sizing:border-box;border:1px solid var(--wm-link);border-radius:4px;color:var(--wm-link);font-size:16px;line-height:24px;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-text-button{
+ color:var(--wm-link);font-size:16px;line-height:24px;background:transparent;border:0;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) :is(.primary-button,.outline-button,.wm-text-button):disabled{
+ color:#999;background:#eee;border-color:#e7e7e7;cursor:default;opacity:1;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) input[type=checkbox]{
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;opacity:1;width:20px;height:20px;margin:0;
+ flex:none;border:1px solid #c9c9c9;border-radius:3px;background:#fff;vertical-align:middle;
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) input[type=checkbox]:checked{background:#0075f5;border-color:#0075f5}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) input[type=checkbox]:checked::after{
+ content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) input[type=checkbox]:disabled{background:#eee;border-color:#c9c9c9}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) :is(button,input,textarea):focus-visible{outline:2px solid #0075f5;outline-offset:2px}
+.ap-pending-item [data-component=WmStepper]{gap:2px}
+.ap-pending-item [data-component=WmStepper] button{width:36px;height:36px;border:0;border-radius:4px;background:#f3f3f3}
+.ap-pending-item [data-component=WmStepper] input{width:40px;height:36px;text-align:center;border:0;border-radius:4px;background:#f3f3f3}
+.ap-pending-item [data-component=WmStepper] button:disabled{color:#c9c9c9;background:#eee}
+.pd-form-actions{gap:12px;padding-top:16px}
+.pd-textarea textarea{box-sizing:border-box;padding:12px;border-radius:4px;font-size:16px;line-height:24px;color:#000}
+.dx-sheet .dx-reference-option{min-height:50px;gap:12px;border-color:#e7e7e7}
+/* 已确认的紧凑分段器不随通用按钮放大。 */
+.dx-sheet .dx-filter-row .dx-kind-segment button{font-size:14px;line-height:20px;height:30px;min-height:30px}
+/* 自带图形的复选框保留隐藏原生输入，避免重复显示。 */
+.order-create .herb-checkbox input[type=checkbox]{position:absolute;opacity:0;width:100%;height:100%;}
+.ap-create-popup .ap-opening-fields>.outline-button,.ap-create-popup .ap-shortcuts .outline-button{font-size:14px;white-space:nowrap}
+/* 搜索焦点只在组合控件外侧呈现，输入框不重复绘制焦点框。 */
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-standard-search{display:flex;align-items:center;}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-standard-search:focus-within{outline:2px solid #0075f5;outline-offset:0;}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-standard-search input:focus-visible,
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-standard-search input:focus{outline:none;box-shadow:none;border:0;}
+.wm-standard-search-icon{flex:none;color:#666;}
+.wm-standard-search input{flex:1;width:100%;padding:0;box-sizing:border-box;}
+.wm-standard-search input::-webkit-search-cancel-button{appearance:none;}
+.wm-standard-search [data-wm-search-clear]{flex:none;min-width:32px;min-height:36px;padding:0;border:0;background:transparent;color:#999;font-size:22px;}
+.wm-standard-search [data-wm-search-clear][hidden]{display:none!important;}
+
+/* Sketch Search 750×104：外层52高、输入区36高、水平16与垂直8留白。 */
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-sketch-search{position:relative;isolation:isolate;min-height:52px;height:52px;padding:8px 28px;background:#fff;gap:8px;border-radius:0;outline:none;}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-sketch-search::before{content:'';position:absolute;inset:8px 16px;background:#f3f5f9;border-radius:4px;z-index:-1;}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-sketch-search:focus-within{outline:none;}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup,.order-create,.order-reference-popup) .wm-sketch-search input{height:36px;min-height:36px;padding:0;background:transparent;border:0;box-shadow:none;outline:none;font-size:16px;line-height:24px;}
+.wm-sketch-search .wm-standard-search-icon{width:20px;height:20px;color:#8599c0;}
+
+/* Sketch 简洁页签 80→40，指示线56×4→28×2。 */
+.order-create .wm-sketch-tabs{display:flex;align-items:stretch;height:40px;min-height:40px;background:#fff;border:0;}
+.order-create .wm-sketch-tabs button{position:relative;flex:1;min-width:0;height:40px;min-height:40px;padding:0 8px;border:0;border-radius:0;background:transparent;font-size:16px;line-height:24px;color:#666;}
+.order-create .wm-sketch-tabs button[aria-selected=true]{color:#0075f5;font-weight:500;border:0;}
+.order-create .wm-sketch-tabs button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:#0075f5;border-radius:0;}
+.order-create .wm-sketch-tabs button:disabled{color:#999;background:transparent;}
+
+/* 新建医嘱横排搜索：容器左右8px，搜索与操作统一44px。 */
+.order-create .order-search-toolbar{display:flex;align-items:center;gap:8px;padding:8px;background:#fff;box-sizing:border-box;}
+.order-create .order-search-toolbar .wm-sketch-search{order:0;flex:1;min-width:0;width:auto;height:44px;min-height:44px;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+.order-create .order-search-toolbar .wm-sketch-search::before{display:none;}
+.order-create .order-search-toolbar .wm-sketch-search input{height:44px;min-height:44px;}
+.order-create .order-search-toolbar .order-reference-actions{order:1;display:flex;align-items:center;flex:none;gap:6px;margin:0;}
+.order-create .order-search-toolbar .order-reference-actions button{box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 8px;border:1px solid #0075f5;border-radius:4px;font-size:14px;line-height:20px;white-space:nowrap;color:#0075f5;}
+
+/* 横排操作采用原搜索输入区36px高度。 */
+.order-create .order-search-toolbar .wm-sketch-search,
+.order-create .order-search-toolbar .wm-sketch-search input,
+.order-create .order-search-toolbar .order-reference-actions button{height:36px;min-height:36px;}
+
+/* WmButton 次要按钮：描边、白底及禁用态。 */
+.order-create .order-search-toolbar .order-reference-actions .outline-button{background:#fff;border:1px solid #0075f5;border-radius:4px;color:#0075f5;font-size:14px;font-weight:400;}
+.order-create .order-search-toolbar .order-reference-actions .outline-button:active:not(:disabled){background:#e9f3fe;}
+.order-create .order-search-toolbar .order-reference-actions .outline-button:disabled{background:#eee;border-color:#e7e7e7;color:#999;}
+
+/* 搜索工具栏统一36px：诊断、申请、模板、病历与患者搜索。 */
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar,.pl-compact-nav) :is(.wm-standard-search,.wm-mobile-search){box-sizing:border-box;height:36px;min-height:36px;padding:0 12px;border-radius:4px;background:#f3f5f9;}
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar,.pl-compact-nav) .wm-standard-search::before{display:none;}
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar,.pl-compact-nav) :is(.wm-standard-search,.wm-mobile-search) input{height:36px;min-height:36px;padding:0;}
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar) :is(button,.dx-segments,.order-kind-tabs){box-sizing:border-box;height:36px;min-height:36px;}
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar) :is(.dx-segments,.order-kind-tabs){padding-block:0;}
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar) button{padding-block:0;line-height:24px;}
+.dx-sheet .wm-sketch-search{height:36px;min-height:36px;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+.dx-sheet .wm-sketch-search::before{display:none;}
+.dx-sheet .wm-sketch-search input{height:36px;min-height:36px;}
+.dx-sheet .dx-filter-row,.dx-sheet .dx-filter-row .dx-segments button{height:36px;min-height:36px;}
+.dx-sheet .dx-filter-row .dx-kind-segment{height:36px;min-height:36px;padding:0;}
+.pd-search input,.pd-search-field input{height:36px;min-height:36px;box-sizing:border-box;}
+.ap-create-popup .ap-reference-tabs button{height:36px;min-height:36px;padding-block:0;}
+.ap-create-popup .ap-search-field .wm-sketch-search{height:36px;min-height:36px;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+.ap-create-popup .ap-search-field .wm-sketch-search::before{display:none;}
+.ap-create-popup .ap-search-field .wm-sketch-search input{height:36px;min-height:36px;}
+
+/* 36px工具栏按钮不依赖旧行高和内边距定位文字。 */
+:is(.dx-toolbar,.ap-search-toolbar,.order-reference-toolbar) button,
+.dx-sheet .dx-filter-row .dx-segments button,
+.ap-create-popup .ap-reference-tabs button{display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:36px;padding-block:0;line-height:20px;}
+.dx-toolbar .dx-segments{display:flex;align-items:center;height:36px;min-height:36px;padding:0;}
+.dx-toolbar .dx-segments button{margin:0;align-self:center;}
+
+/* 患者列表蓝色导航搜索：白色半透明输入区及白色前景。 */
+.pl-page .pl-compact-nav{background:#0075f5;}
+.pl-page .pl-compact-nav .wm-mobile-search{display:flex;align-items:center;gap:8px;height:36px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:rgba(255,255,255,.2);color:#fff;}
+.pl-page .pl-compact-nav .wm-mobile-search input{height:36px;min-height:36px;padding:0;border:0;outline:0;background:transparent;color:#fff;font-size:16px;line-height:24px;}
+.pl-page .pl-compact-nav .wm-mobile-search input::placeholder{color:rgba(255,255,255,.85);opacity:1;}
+.pl-page .pl-compact-nav .wm-mobile-search svg,.pl-page .pl-compact-nav .wm-search-clear{color:#fff;}
+.pl-page .pl-compact-nav .wm-mobile-search:focus-within{outline:1px solid rgba(255,255,255,.8);outline-offset:1px;}
+
+/* 搜索组合控件统一尺寸，覆盖各业务页历史选择器。 */
+body :is(.wm-standard-search,.wm-mobile-search){box-sizing:border-box;display:flex;align-items:center;min-height:36px;height:36px;}
+body :is(.wm-standard-search,.wm-mobile-search) input{box-sizing:border-box;height:36px;min-height:36px;line-height:24px;margin-block:0;}
+body .wm-standard-search::before{inset-block:0;}
+body :is(.wm-standard-search,.wm-mobile-search)>button{box-sizing:border-box;height:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding-block:0;}
+body :is(.dx-toolbar,.ap-search-toolbar,.order-search-toolbar,.order-reference-toolbar,.pl-compact-nav) :is(button,.wm-mobile-select){box-sizing:border-box;min-height:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding-block:0;}
+body :is(.dx-toolbar,.ap-search-toolbar,.order-search-toolbar,.order-reference-toolbar) .wm-standard-search{height:36px;min-height:36px;padding-block:0;}
+body :is(.dx-toolbar,.ap-search-toolbar,.order-search-toolbar,.order-reference-toolbar) .wm-standard-search::before{display:none;}
+body :is(.dx-toolbar,.ap-search-toolbar,.order-search-toolbar,.order-reference-toolbar) .wm-standard-search input{height:36px;min-height:36px;}
+body .dx-sheet .wm-sketch-search,body .ap-create-popup .ap-search-field .wm-sketch-search{height:36px;min-height:36px;padding-block:0;}
+body .dx-sheet .wm-sketch-search input,body .ap-create-popup .ap-search-field .wm-sketch-search input{height:36px;min-height:36px;}
+body .order-template-popup .order-kind-tabs button{height:36px;min-height:36px;}
+body .order-template-popup .order-reference-toolbar .order-kind-tabs{height:36px;min-height:36px;padding-block:0;}
+body .order-reference-popup .wm-sketch-search{height:36px;min-height:36px;padding-block:0;}
+.sc-filters .wm-standard-search,.booking-search .wm-standard-search{height:36px;min-height:36px;padding-block:0;}
+
+/* Sketch Input：正文16/24，文本域最小72，左对齐输入。 */
+:is(.patient-detail-page,.dx-sheet,.order-create,.order-drug-config-sheet,.ap-create-popup,.pd-report-popup) textarea{box-sizing:border-box;min-width:0;min-height:72px;padding:12px;border:1px solid transparent;border-radius:4px;background:#f3f5f9;color:#000;font-family:inherit;font-size:16px;line-height:24px;text-align:left;resize:vertical;box-shadow:none;}
+:is(.patient-detail-page,.dx-sheet,.order-create,.order-drug-config-sheet,.ap-create-popup) textarea::placeholder{color:#999;text-align:left;opacity:1;}
+:is(.patient-detail-page,.dx-sheet,.order-create,.order-drug-config-sheet,.ap-create-popup) textarea:focus{border-color:#0075f5;outline:none;box-shadow:none;}
+:is(.patient-detail-page,.dx-sheet,.order-create,.order-drug-config-sheet,.ap-create-popup) textarea:disabled{background:#eee;color:#999;resize:none;}
+:is(.patient-detail-page,.dx-sheet,.order-create,.order-drug-config-sheet,.ap-create-popup) textarea[readonly]{color:#666;}
+.order-drug-config-sheet .order-drug-field:has(>textarea){align-items:flex-start;gap:16px;padding-block:12px;}
+.order-drug-config-sheet .order-drug-field:has(>textarea)>label{padding-top:12px;font-size:16px;line-height:24px;}
+.order-drug-config-sheet .order-drug-field>textarea{flex:1;width:0;text-align:left;}
+:is(.patient-detail-page,.dx-sheet,.ap-create-popup) input:is([type=text],[type=tel],[type=password]){font-family:inherit;font-size:16px;line-height:24px;color:#000;box-sizing:border-box;}
+
+/* 检查/检验申请两行工具栏统一36px，覆盖旧开具字段50px规则。 */
+.ap-create-popup .ap-opening-fields{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px;margin:12px 10px 0;}
+.ap-create-popup .ap-opening-fields .ap-time{grid-column:auto;display:block;height:36px;min-height:36px;padding:0;border:0;min-width:0;background:transparent;}
+.ap-create-popup .ap-opening-fields .ap-time button,
+.ap-create-popup .ap-opening-fields .ap-diagnosis-select,
+.ap-create-popup .ap-opening-fields>.outline-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:36px;min-height:36px;margin:0;padding:0 8px;font-size:14px;line-height:20px;border-radius:4px;}
+.ap-create-popup .ap-opening-fields .ap-time button,
+.ap-create-popup .ap-opening-fields .ap-diagnosis-select{justify-content:space-between;gap:6px;background:#f3f5f9;border:0;min-width:0;width:100%;}
+.ap-create-popup .ap-opening-fields .ap-time [data-date-display],
+.ap-create-popup .ap-opening-fields .ap-diagnosis-select>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ap-create-popup .ap-opening-fields>.outline-button{border:1px solid #0075f5;background:#fff;color:#0075f5;white-space:nowrap;}
+.ap-create-popup .ap-search-toolbar{align-items:center;gap:8px;padding:8px;margin:12px 10px;}
+.ap-create-popup .ap-search-toolbar .wm-sketch-search,
+.ap-create-popup .ap-search-toolbar .wm-sketch-search input,
+.ap-create-popup .ap-search-toolbar .ap-shortcuts button{box-sizing:border-box;height:36px;min-height:36px;}
+.ap-create-popup .ap-search-toolbar .ap-shortcuts button{display:inline-flex;align-items:center;justify-content:center;padding:0 8px;line-height:20px;font-size:14px;border-radius:4px;}
+
+/* 全屏申请导航与画板对齐，二级分类采用移动端标签型页签。 */
+.ap-create-popup{padding:0;box-sizing:border-box;}
+.ap-create-popup>.wm-dialog-statusbar{width:100%;margin:0;box-sizing:border-box;}
+.ap-create-popup>.ap-work{width:100%;margin:0;box-sizing:border-box;}
+.ap-create-popup>.ap-work>.wm-mobile-navbar{width:100%;margin:0;grid-template-columns:44px minmax(0,1fr) 44px;padding:0 16px;box-sizing:border-box;}
+.ap-create-popup .wm-exam-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px;margin:0;border-bottom:1px solid #e7e7e7;background:#fff;}
+.ap-create-popup .wm-exam-tabs button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 12px;border:0;border-radius:4px;background:#f3f5f9;color:#666;font-size:14px;line-height:20px;white-space:nowrap;}
+.ap-create-popup .wm-exam-tabs button[aria-pressed=true]{background:#e9f3fe;color:#0075f5;font-weight:500;}
+.ap-create-popup .ap-project-group{margin:0;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;}
+.ap-create-popup .ap-project-group>summary{min-height:44px;box-sizing:border-box;padding:12px 0;font-size:14px;line-height:20px;color:#666;}
+.ap-create-popup .ap-project-group>summary small{margin-left:4px;color:#999;}
+
+/* 申请单底部按是否勾选切换新建或批量操作。 */
+.patient-detail-page .ap-batch{box-sizing:border-box;display:flex;align-items:center;min-height:68px;padding:12px 16px;gap:12px;}
+.patient-detail-page .ap-batch>.primary-button{width:auto;margin:0;min-height:44px;padding:0 16px;}
+.patient-detail-page .ap-batch>.outline-button{min-height:44px;padding:0 16px;}
+.patient-detail-page .ap-batch>span{flex:1;margin:0;}
+.patient-detail-page .ap-work{padding-bottom:88px;}
+
+/* 患者卡建床记录入口提高可读性。 */
+.patient-banner .switch-button.bed-history-trigger{font-size:16px;line-height:24px;}
+.patient-banner .switch-button.bed-history-trigger .wm-icon{width:16px;height:16px;}
+.patient-banner.patient-card{padding-right:132px;}
+
+/* 申请列表固定双排操作：批量操作在上，新建常驻下排。 */
+.patient-detail-page .ap-list-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-height:124px;padding:12px 16px;}
+.ap-list-actions .ap-selection-actions{display:flex;align-items:center;gap:12px;min-height:44px;}
+.ap-list-actions .ap-selection-actions>span{flex:1;color:#666;font-size:14px;white-space:nowrap;}
+.ap-list-actions .ap-selection-actions button{width:auto;margin:0;padding:0 12px;height:44px;min-height:44px;}
+.patient-detail-page .ap-list-actions>[data-ap-new]{display:flex;align-items:center;justify-content:center;width:100%;margin:0;height:44px;min-height:44px;border-radius:4px;}
+.patient-detail-page .ap-work:has(>.ap-list-actions){padding-bottom:144px;}
+
+/* 固定新建入口使用主要按钮前景，覆盖旧批量操作文字色。 */
+.patient-detail-page .ap-list-actions>[data-ap-new].primary-button{background:#0075f5;border:1px solid #0075f5;color:#fff;font-size:16px;font-weight:400;line-height:24px;opacity:1;}
+.patient-detail-page .ap-list-actions>[data-ap-new].primary-button:hover{background:#0068db;border-color:#0068db;color:#fff;}
+.patient-detail-page .ap-list-actions>[data-ap-new].primary-button:active{background:#005cc2;border-color:#005cc2;color:#fff;}
+.patient-detail-page .ap-list-actions>[data-ap-new].primary-button:disabled{background:#eee;border-color:#e7e7e7;color:#999;}
+
+.herbal-prescribing .herbal-body{padding:12px 10px 88px;overflow:auto;}
+.herbal-card{background:#fff;border-radius:4px;padding:0 16px 12px;margin-bottom:12px;}
+.herbal-card h3{font-size:16px;margin:0;padding-top:12px;}
+.herbal-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;border-bottom:1px solid #e7e7e7;font-size:16px;}
+.herbal-field>span:first-child{flex:none;color:#666;}
+.herbal-field input:not([type=checkbox]):not([type=hidden]){min-width:0;flex:1;width:0;border:0;background:transparent;font:inherit;text-align:right;min-height:36px;}
+.herbal-field>button{color:#0075f5;min-height:36px;}
+.herbal-checks,.herbal-checks label{display:flex;align-items:center;gap:8px;}
+.herbal-checks{gap:16px;}
+.herbal-stepper{display:flex;align-items:center;gap:2px;}
+.herbal-stepper button{width:36px;height:36px;background:#f3f3f3;color:#0075f5;border-radius:4px;}
+.herbal-field .herbal-stepper input{flex:none;width:48px;text-align:center;background:#f3f3f3;height:36px;}
+.herbal-results button{display:block;background:#fff;width:100%;text-align:left;padding:12px 16px;border-bottom:1px solid #e7e7e7;}
+.herbal-card>.primary-button{margin-top:12px;width:100%;}
+.herbal-list-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e7e7e7;min-height:50px;}
+.herbal-list-row button:first-child{flex:1;text-align:left;}
+.herbal-list-row button:last-child{color:#0075f5;min-height:44px;}
+.herbal-prescribing>footer{display:flex;justify-content:flex-end;gap:12px;}
+
+.herbal-status-tabs,.herbal-reference-actions,.herbal-order-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;}
+.herbal-status-tabs button[aria-pressed=true]{background:#e9f3fe;color:#0075f5;}
+.herbal-order-workspace{padding:0 10px 24px;}
+.herbal-order-workspace>[data-herb-select]{width:100%;text-align:left;min-height:44px;margin-bottom:12px;}
+.herbal-reference-row{display:block;width:100%;padding:16px;text-align:left;border-bottom:1px solid #e7e7e7;}
+
+/* 草药筛选区块及整方状态标签。 */
+.herbal-order-workspace .herbal-filter-panel{background:#fff;border-radius:4px;padding:12px;margin:0 0 12px;}
+.herbal-filter-panel .herbal-status-tabs{padding:0 0 12px;gap:8px;}
+.herbal-filter-panel>[data-herb-select]{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:0;padding:8px 12px;box-sizing:border-box;border:1px solid #e7e7e7;border-radius:4px;text-align:left;}
+.herbal-prescription-heading{display:flex;align-items:center;min-height:40px;padding-top:8px;}
+.herbal-prescription-status{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:12px;line-height:20px;font-weight:400;}
+.herbal-prescription-status.is-generated{background:#e9f3fe;color:#0075f5;}
+.herbal-prescription-status.is-pending{background:#fff5e7;color:#b76b09;}
+
+/* 草药组件与医嘱工作区共享左右边界和12px区块间距。 */
+.patient-detail-page .herbal-order-workspace{padding:12px 0 24px;}
+.herbal-order-workspace .herbal-filter-panel{margin:0 0 12px;padding:12px;border-radius:4px;box-sizing:border-box;}
+.herbal-order-workspace>.herbal-card{margin:0 0 12px;padding:12px 16px;border-radius:4px;box-sizing:border-box;}
+.herbal-order-workspace .herbal-prescription-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;min-height:32px;}
+.herbal-prescription-heading>p{flex:1;min-width:0;margin:0;font-size:14px;line-height:24px;overflow-wrap:anywhere;}
+.herbal-prescription-heading>.herbal-prescription-status{flex:none;align-self:flex-start;margin-top:2px;white-space:nowrap;}
+
+/* Sketch 简洁页签与选择单元格，避免文字按钮拼接的筛选外观。 */
+.herbal-filter-panel .wm-herbal-tabs{display:flex;gap:0;padding:0;margin:0 0 12px;border-bottom:1px solid #e7e7e7;}
+.herbal-filter-panel .wm-herbal-tabs button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;height:40px;min-height:40px;padding:0 8px;background:transparent;border:0;border-radius:0;font-size:16px;color:#666;}
+.herbal-filter-panel .wm-herbal-tabs button[aria-pressed=true]{background:transparent;color:#0075f5;font-weight:500;}
+.herbal-filter-panel .wm-herbal-tabs button[aria-pressed=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:#0075f5;}
+.herbal-filter-panel .wm-picker-cell{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;width:100%;padding:12px 0;border:0;border-radius:0;background:white;color:#333;font-size:16px;text-align:left;}
+.herbal-filter-panel .wm-picker-cell.is-placeholder{color:#999;}
+.wm-picker-cell>span{min-width:0;overflow-wrap:anywhere;}
+.wm-picker-cell>.wm-dropdown-icon{flex:none;color:#999;}
+.wm-mobile-picker [role=listbox]{padding:8px 0;}
+.wm-mobile-picker [role=option]{min-height:44px;font-size:16px;line-height:24px;}
+.wm-mobile-picker [role=option][aria-selected=true]{background:#e9f3fe;color:#0075f5;font-weight:500;}
+
+/* 病历以独立阅读/编辑页打开，正文与底部操作分离。 */
+.pd-emr-reader{position:fixed;inset:calc(var(--wdm-statusbar-height,44px) + env(safe-area-inset-top)) 0 0;margin:auto;width:100%;max-width:480px;z-index:25;display:flex;flex-direction:column;background:#f3f3f3;}
+.pd-emr-reader>.wm-mobile-navbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;padding:0 16px;background:var(--wdm-brand);color:#fff;}
+.pd-emr-reader>.wm-mobile-navbar h2{margin:0;text-align:center;font-size:18px;}
+.pd-emr-reader .wm-navbar-back{color:inherit;}
+.pd-emr-reader-body{flex:1;min-height:0;overflow:auto;padding:12px 10px;}
+.pd-emr-reader-body>.record-card{margin:0;}
+.pd-emr-reader-actions{display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e7e7e7;}
+.pd-emr-reader-actions button{flex:1;min-height:44px;margin:0;padding:0 12px;}
+
+/* Word式病历纸张：正文使用文书字体，外围保留移动端导航。 */
+.pd-emr-reader-body{background:#e9ebef;padding:12px 10px;}
+.pd-word-page{box-sizing:border-box;min-height:100%;padding:24px 20px 40px;background:#fff;box-shadow:0 1px 4px #00000018;color:#000;font-family:SimSun,'Songti SC',serif;}
+.pd-word-meta{display:flex;align-items:center;justify-content:space-between;font:12px/20px -apple-system,BlinkMacSystemFont,sans-serif;color:#999;margin-bottom:16px;}
+.pd-word-title{font-size:22px;line-height:32px;font-weight:700;text-align:center;margin:0 0 20px;}
+.pd-word-patient{font-size:14px;line-height:24px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #ddd;}
+.pd-word-section{margin:0 0 16px;}
+.pd-word-section h3{font-size:16px;line-height:28px;font-weight:700;margin:0;}
+.pd-word-paragraph,.pd-word-editable{font-size:16px;line-height:28px;text-align:justify;white-space:pre-wrap;overflow-wrap:anywhere;text-indent:2em;margin:0;}
+.pd-word-editable{min-height:56px;outline:none;border-bottom:1px dashed #dce5f0;}
+.pd-word-editable:focus{background:#f7fbff;border-bottom-color:#0075f5;}
+
+/* 文书连续排版，无字段分隔线。 */
+.pd-word-editable{border:0;min-height:0;}
+.pd-word-editable:focus{border:0;background:#f7fbff;}
+.pd-word-section{margin-bottom:8px;}
+.pd-word-section h3{line-height:24px;}
+.pd-word-paragraph,.pd-word-editable{line-height:25px;}
+.pd-word-page{padding:16px 20px 28px;}
+.pd-word-patient{border:0;margin-bottom:12px;padding-bottom:0;}
+
+.wm-status-tag{display:inline-flex;align-items:center;padding:1px 6px;border-radius:3px;font:12px/20px -apple-system,BlinkMacSystemFont,sans-serif;white-space:nowrap;background:#eee;color:#666;}
+.wm-status-tag.is-success{background:#e5f9f1;color:#07864b;}
+.wm-status-tag.is-warning{background:#fff5e7;color:#a66308;}
+.pd-document-status{display:inline-flex;align-items:center;gap:8px;color:#999;}
+.pd-word-page{position:relative;}
+.pd-word-meta{min-height:32px;}
+.wm-document-stamp{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border:2px solid currentColor;border-radius:4px;transform:rotate(-8deg);font:600 16px/24px -apple-system,BlinkMacSystemFont,sans-serif;color:#666;letter-spacing:2px;opacity:.8;}
+.wm-document-stamp.is-success{color:#07864b;}
+.wm-document-stamp.is-warning{color:#a66308;}
+
+/* 病历搜索与固定等分页签共用同一白色区域。 */
+.pd-emr-toolbar{background:#fff;margin:0 0 12px;padding:8px 16px 0;}
+.pd-emr-toolbar .wm-standard-search{margin:0;}
+.pd-emr-tabs{display:flex;width:100%;gap:0;margin:8px 0 0;padding:0;}
+.pd-emr-tabs button{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;height:36px;min-height:36px;margin:0;padding:0 10px;border:0;border-radius:0;background:transparent;color:#666;font:400 16px/24px inherit;box-shadow:none;}
+.pd-emr-tabs button[aria-selected=true]{color:var(--wdm-brand);font-weight:500;}
+.pd-emr-tabs button[aria-selected=true]::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:2px;border-radius:2px;background:var(--wdm-brand);}
+
+.pd-emr-toolbar .pd-emr-tabs{border-top:0;margin-top:4px;padding-top:0;}
+/* 搜索框只保留工具区的单层左右留白，避免 Sketch 外壳重复缩进。 */
+.patient-detail-page .pd-emr-toolbar .wm-sketch-search{box-sizing:border-box;width:100%;height:36px;min-height:36px;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+.patient-detail-page .pd-emr-toolbar .wm-sketch-search::before{display:none;}
+.patient-avatar-switch{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;min-width:48px;min-height:64px;padding:0;border:0;background:transparent;color:var(--wdm-brand);gap:2px;}
+.patient-avatar-wrap{position:relative;display:block;width:48px;height:48px;}
+.patient-avatar-wrap>*:first-child{width:48px;height:48px;margin:0;}
+.patient-switch-badge{position:absolute;right:-2px;bottom:0;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid #fff;border-radius:50%;background:var(--wdm-brand);color:#fff;font-size:14px;line-height:1;}
+.patient-switch-caption{font-size:12px;line-height:16px;}
+.patient-switch-popup{height:70dvh;max-height:70dvh;display:flex;flex-direction:column;padding:0;}
+.patient-switch-popup:not([open]){display:none;}
+.patient-switch-popup .wm-sketch-search{margin:8px 16px;height:36px;min-height:36px;padding:0 12px;background:#f3f5f9;flex-shrink:0;}
+.patient-switch-popup .wm-sketch-search::before{display:none;}
+.patient-switch-list{flex:1;overflow:auto;padding:0 16px 24px;}
+.patient-switch-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:76px;padding:12px 8px;border:0;border-bottom:1px solid #eee;background:#fff;text-align:left;gap:12px;}
+.patient-switch-row[aria-pressed=true]{background:#e9f3fe;}
+.patient-switch-row strong{font-size:16px;color:#222;}.patient-switch-row small{font-size:14px;color:#666;margin-left:12px;}
+.patient-switch-bed{display:block;font-size:14px;color:#999;margin-top:6px;}.patient-switch-check{font-size:20px;color:var(--wdm-brand);}
+
+.patient-switch-badge{box-sizing:border-box;width:26px;height:26px;right:-5px;bottom:-5px;}
+.patient-switch-badge .wm-icon{width:18px;height:18px;display:block;}
+.patient-switch-caption{margin-top:4px;}
+.patient-switch-popup .patient-switch-row{box-sizing:border-box;cursor:pointer;min-height:76px;padding:12px 0;}
+.patient-switch-popup .patient-switch-row[data-current=true]{background:#fff;}
+.wm-radio{appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:none;width:20px;height:20px;margin:0 4px 0 12px;border:1px solid #ccc;border-radius:50%;background:#fff;position:relative;cursor:pointer;}
+.wm-radio:checked{border-color:var(--wdm-brand);background:var(--wdm-brand);}
+.wm-radio:checked::after{content:'';position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+.wm-radio:focus-visible{outline:2px solid var(--wdm-brand);outline-offset:3px;}
+.patient-switch-popup .wm-popup-header h2{font-size:18px;font-weight:500;}
+.patient-switch-popup .patient-switch-row strong{font-weight:500;}
+
+.wm-standard-search [data-wm-search-clear]{display:flex;align-items:center;justify-content:center;min-width:24px;width:24px;height:36px;padding:0;color:#8599c0;}
+.wm-standard-search input{min-width:0;}
+/* 患者切换与病历搜索共用相同的搜索框尺寸及内部布局。 */
+:is(.patient-switch-popup,.patient-detail-page .pd-emr-toolbar) .wm-sketch-search{box-sizing:border-box;display:flex;align-items:center;gap:8px;height:36px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:#f3f5f9;}
+:is(.patient-switch-popup,.patient-detail-page .pd-emr-toolbar) .wm-sketch-search input{box-sizing:border-box;flex:1;min-width:0;width:100%;height:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:transparent;font-family:inherit;font-size:16px;line-height:24px;color:#000;outline:none;box-shadow:none;}
+:is(.patient-switch-popup,.patient-detail-page .pd-emr-toolbar) .wm-sketch-search input::placeholder{color:#999;opacity:1;}
+:is(.patient-switch-popup,.patient-detail-page .pd-emr-toolbar) .wm-standard-search-icon{flex:none;width:20px;height:20px;color:#8599c0;}
+.patient-switch-popup .wm-sketch-search{width:calc(100% - 32px);}
+/* 与病历搜索一致：聚焦保持浅灰底，不额外绘制蓝色外框。 */
+.patient-switch-popup .wm-sketch-search:focus-within{outline:none;box-shadow:none;border:0;}
+.patient-switch-popup .wm-sketch-search input:focus,
+.patient-switch-popup .wm-sketch-search input:focus-visible{outline:none;box-shadow:none;border:0;}
+.herbal-prescribing .herbal-search-toolbar{display:flex;align-items:center;gap:8px;background:#fff;padding:8px 12px;}
+.herbal-prescribing .herbal-search-toolbar .wm-sketch-search{flex:1;min-width:0;height:36px;min-height:36px;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+.herbal-prescribing .herbal-search-toolbar .wm-sketch-search::before{display:none;}
+.herbal-prescribing .herbal-reference-actions{display:flex;flex:none;gap:8px;padding:0;margin:0;}
+.herbal-prescribing .herbal-reference-actions button{height:36px;min-height:36px;padding:0 8px;font-size:14px;white-space:nowrap;}
+.herbal-prescribing>footer{display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+.herbal-prescribing>footer button{box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 16px;display:flex;align-items:center;justify-content:center;white-space:nowrap;}
+.herbal-prescribing>footer [data-herbal-cancel],.herbal-prescribing>footer [data-herbal-save]{flex:0 0 84px;width:84px;}
+.herbal-prescribing>footer [data-herbal-staged]{flex:1;padding:0;text-align:left;justify-content:flex-start;}
+.herbal-staged-popup{height:65dvh;overflow-y:auto;}
+.herbal-staged-row{display:flex;align-items:center;gap:8px;margin:0 16px;padding:12px 0;border-bottom:1px solid #eee;}.herbal-staged-row>div{flex:1;min-width:0;}.herbal-staged-row p{font-size:14px;color:#666;margin:6px 0 0;}
+.herbal-prescribing .herbal-field{position:relative;padding-left:10px;}
+.herbal-required{position:absolute;left:0;color:#f56c6c;font-style:normal;}
+.herbal-prescribing .herbal-field>button{color:#333;font-size:16px;}
+.herbal-prescribing .herbal-field>button.is-placeholder{color:#999;}
+.herbal-prescribing .herbal-field input::placeholder,.herbal-prescribing .herbal-field textarea::placeholder{color:#999;opacity:1;}
+.herbal-prescribing .herbal-stepper{flex:none;display:flex;align-items:center;gap:2px;}
+.herbal-prescribing .herbal-stepper input[type=number]{display:block!important;box-sizing:border-box;flex:0 0 48px!important;width:48px!important;min-width:48px;max-width:48px;height:36px;padding:0!important;color:#333;background:#f3f3f3;text-align:center;opacity:1;-webkit-text-fill-color:#333;appearance:textfield;}
+.herbal-stepper input::-webkit-inner-spin-button,.herbal-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+.herbal-prescribing .herbal-stepper button:disabled{color:#ccc;background:#f7f7f7;}
+.herbal-prescribing .herbal-textarea{display:grid;grid-template-columns:1fr;gap:8px;padding-top:12px;padding-bottom:8px;}
+.herbal-prescribing .herbal-textarea textarea{box-sizing:border-box;width:100%;min-height:64px;padding:8px 12px;border:0;border-radius:4px;background:#f3f5f9;color:#333;font:16px/24px inherit;resize:vertical;outline:none;}
+.herbal-textarea small{text-align:right;font-size:12px;line-height:18px;color:#999;}
+/* 嘱托采用左侧标题、右侧文本录入布局。 */
+.herbal-prescribing .herbal-textarea{grid-template-columns:80px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:start;}
+.herbal-prescribing .herbal-textarea>span{grid-column:1;grid-row:1;padding-top:8px;line-height:24px;color:#666;}
+.herbal-prescribing .herbal-textarea textarea{grid-column:2;grid-row:1;min-width:0;font-family:inherit;font-size:16px;line-height:24px;}
+.herbal-prescribing .herbal-textarea small{grid-column:2;grid-row:2;}
+.order-create .order-cart-trigger{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 0 0;color:#333;font-size:16px;}
+.order-basket-icon{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:#e9f3fe;color:var(--wdm-brand);}
+.order-basket-icon>.wm-icon{width:24px;height:24px;}
+.order-cart-trigger .order-basket-badge{position:absolute;right:-5px;top:-4px;box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border:2px solid #fff;border-radius:12px;background:var(--wdm-brand);color:#fff;font-size:12px;line-height:16px;text-align:center;}
+.order-basket-chevron{width:18px;height:18px;color:#999;}.order-cart-trigger[aria-expanded=true] .order-basket-chevron{transform:rotate(180deg);}
+.order-basket-sheet{height:65dvh;max-height:65dvh;}.order-basket-list{flex:1;min-height:0;overflow:auto;padding:0 16px calc(16px + env(safe-area-inset-bottom));}
+.order-basket-row{display:flex;align-items:center;gap:8px;padding:16px 0;border-bottom:1px solid #eee;}.order-basket-row>div{flex:1;min-width:0;}.order-basket-row strong{font-size:16px;font-weight:500;}.order-basket-row p{font-size:14px;line-height:22px;color:#666;margin:6px 0 0;overflow-wrap:anywhere;}.order-basket-row button{flex:none;min-height:44px;}
+/* 中草药底栏：清单、取消、录入始终同一行。 */
+.herbal-prescribing>footer{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:12px;}
+.herbal-prescribing>footer [data-herbal-staged]{flex:1 1 0;min-width:44px;width:auto;}
+.herbal-prescribing>footer [data-herbal-cancel],
+.herbal-prescribing>footer [data-herbal-save]{flex:0 0 84px;min-width:0;width:84px;max-width:84px;}
+/* 中草药整方操作：修改、作废、生成处方同一行。 */
+.herbal-card .herbal-order-actions{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;width:100%;}
+.herbal-card .herbal-order-actions>button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 1 0;width:0;min-width:0;height:44px;min-height:44px;margin:0;padding:0 8px;white-space:nowrap;}
+/* 中药底栏清单入口靠左，避免文字按钮默认居中造成图标偏移。 */
+dialog.herbal-prescribing>footer button[data-herbal-staged].order-cart-trigger{display:flex;align-items:center;justify-content:flex-start;flex:1 1 0;min-width:44px;width:auto;margin:0;padding:0;text-align:left;}
+dialog.herbal-prescribing>footer [data-herbal-staged] .order-basket-icon{flex:0 0 40px;margin:0;}
+.order-create .order-text-inline-form{display:flex;flex-direction:column;gap:12px;padding:16px;background:#fff;}
+.order-text-inline-form>label{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;color:#666;}
+.order-text-inline-form input[name=name]{flex:1;min-width:0;height:36px;padding:0 12px;border:0;border-radius:4px;background:#f3f5f9;font-size:16px;color:#333;}
+.order-text-inline-form .order-text-date{margin-left:auto;min-height:44px;color:#333;font-size:16px;}
+.order-text-inline-form>button[type=submit]{height:44px;min-height:44px;margin:0;width:100%;}
+.order-create .order-search-toolbar[hidden]{display:none;}
+
+.order-create .order-text-inline-form>.order-text-entry{display:grid;grid-template-columns:80px minmax(0,1fr);gap:4px 12px;align-items:start;}
+.order-text-entry-label{grid-column:1;grid-row:1;padding-top:8px;font-size:16px;line-height:24px;}
+.order-text-entry-label i{font-style:normal;color:#f56c6c;margin-right:4px;}
+.order-create .order-text-inline-form .order-text-entry textarea{box-sizing:border-box;grid-column:2;grid-row:1;width:100%;min-width:0;min-height:88px;margin:0;padding:8px 12px;border:0;border-radius:4px;background:#f3f5f9;color:#333;font-family:inherit;font-size:16px;line-height:24px;text-align:left;resize:vertical;outline:none;box-shadow:none;}
+.order-create .order-text-inline-form .order-text-entry textarea:focus,.order-create .order-text-inline-form .order-text-entry textarea:focus-visible{outline:none;border:0;background:#f3f5f9;box-shadow:none;}
+.order-text-entry textarea::placeholder{color:#999;opacity:1;}.order-text-counter{grid-column:2;text-align:right;color:#999;font-size:12px;line-height:18px;}
+
+/* 日期表单复用 Win Mobile 日期触发器：数值与日历图标。 */
+.order-text-inline-form .order-text-date.wm-date-trigger{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;padding:0;background:#fff;border:0;border-radius:4px;}
+.order-text-date .wm-date-icon{flex:none;color:#999;}
+
+/* 日期标题固定为完整单行，日期值仅占剩余宽度。 */
+.order-create .order-text-inline-form>.order-text-date-row{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:12px;align-items:center;}
+.order-text-date-row>.order-text-date-label{white-space:nowrap;line-height:24px;}
+.order-create .order-text-date-row>.order-text-date.wm-date-trigger{width:100%;min-width:0;margin:0;}
+.order-text-date-row [data-date-display]{min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media(max-width:360px){.order-text-date-row [data-date-display]{font-size:14px;}.order-create .order-text-date-row>.order-text-date.wm-date-trigger{gap:4px;}}
+
+/* 草药医嘱选择使用左标题、右值的表单行。 */
+.herbal-filter-panel .herbal-order-select-field{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;gap:12px;min-height:52px;padding:0 12px;background:#fff;box-sizing:border-box;}
+.herbal-order-select-field>.herbal-order-select-label{font-size:16px;line-height:24px;color:#666;white-space:nowrap;}
+.herbal-filter-panel .herbal-order-select-field>[data-herb-select]{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;min-width:0;min-height:52px;margin:0;padding:8px 0;border:0;border-radius:0;background:#fff;color:#333;text-align:right;box-sizing:border-box;}
+.herbal-order-select-field>[data-herb-select].is-placeholder{color:#999;}
+.herbal-order-select-field [data-picker-label]{min-width:0;overflow-wrap:anywhere;line-height:24px;}
+.herbal-order-select-field>[data-herb-select]>svg{flex:none;}
+
+/* 药房使用统一表单单元格：固定标签、右侧值与下拉箭头。 */
+.order-create .order-pharmacy-trigger{box-sizing:border-box;display:grid;grid-template-columns:80px minmax(0,1fr) 16px;align-items:center;gap:8px;min-height:52px;padding:12px 16px;margin-bottom:12px;border:0;border-radius:4px;background:#fff;font-size:16px;line-height:24px;text-align:left;}
+.order-create .order-pharmacy-trigger>.order-pharmacy-label{color:#666;white-space:nowrap;}
+.order-create .order-pharmacy-trigger>.order-pharmacy-value{min-width:0;color:#333;text-align:right;overflow-wrap:anywhere;}
+.order-create .order-pharmacy-trigger>.order-pharmacy-chevron{color:#999;}
+
+.patient-bottom button:disabled,.pl-card-actions button:disabled{color:#b8bfca;cursor:not-allowed;opacity:1;}
+
+/* 日程任务搜索沿用共享 Win Mobile Search，填满筛选区可用宽度。 */
+.sc-page .sc-filters .wm-standard-search{box-sizing:border-box;display:flex;align-items:center;flex:1 1 0;width:100%;min-width:0;height:36px;min-height:36px;padding:0 12px;gap:8px;border:0;border-radius:4px;background:#f3f3f3;}
+.sc-page .sc-filters .wm-standard-search input{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;height:36px;min-height:36px;padding:0;border:0;background:transparent;outline:none;box-shadow:none;font:inherit;font-size:16px;line-height:24px;}
+.sc-page .sc-filters .wm-standard-search .wm-standard-search-icon{flex:none;width:20px;height:20px;color:#999;}
+.sc-page .sc-filters .wm-standard-search [data-wm-search-clear]{flex:none;display:grid;place-items:center;width:28px;min-width:28px;height:36px;min-height:36px;padding:0;}

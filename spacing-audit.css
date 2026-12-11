@@ -1,0 +1,98 @@
+/* WinDesign Mobile: 750→375 CSS px; 页面10、卡片16、区块12。
+   仅统一内容布局，不改变确认弹框30px及底部安全区等组件专属尺寸。 */
+:root{--wm-page-inset:10px;--wm-card-inset:16px;--wm-section-gap:12px;}
+.patient-detail-page > .patient-banner.patient-card,
+.patient-detail-page > .patient-tabs{margin-inline:var(--wm-page-inset);}
+.patient-detail-page .orders-workspace,
+.patient-detail-page .rx-workspace{margin-inline:10px;}
+.patient-detail-page .rx-workspace{padding:0 16px;}
+.patient-detail-page .rx-workspace::before{display:none;}
+.patient-detail-page .rx-list{margin-inline:-16px;padding-inline:0;}
+.patient-detail-page .orders-list{margin-inline:0;padding-inline:0;}
+.patient-detail-page .order-card{padding:16px;border-radius:4px;}
+.patient-detail-page .feature-content{padding-inline:10px;}
+.patient-detail-page .patient-info-group:first-child{margin-top:0;}
+.patient-info-group dl{margin:0;}
+.patient-info-group .block-title{margin:0 0 12px;}
+.diagnosis-workspace .dx-card{padding:16px;}
+.ap-diagnosis-manager .patient-record-content{padding-inline:10px;}
+.pd-form-actions{gap:16px;padding-top:16px;}
+.pd-form-actions .primary-button{margin-top:0;}
+.sc-list,.ex-content{padding-inline:10px;}
+.sc-book{width:calc(100% - 20px);margin-inline:10px;}
+.sc-card,.ex-card{padding:16px;margin-bottom:12px;}
+.sc-list>.sc-card:last-child,.ex-content>.ex-card:last-child{margin-bottom:0;}
+.sc-filters{padding:12px 16px;}
+.order-create form>.primary-button{margin-top:16px;}
+.order-drafts article{padding:12px 16px;}
+.order-reference-actions{gap:16px;}
+.ap-reference-card>h2{margin:0;}
+.ap-reference-card .ap-reference-card-footer{padding-top:12px;}
+/* 防止卡片子标题的浏览器默认外边距叠加到卡片padding。 */
+.sc-card>h2:first-child,.ex-card>h2:first-child,
+.patient-info-group>h2:first-child{margin-top:0;}
+
+/* 处方状态页签与上方区块保留12px内部留白。 */
+.patient-detail-page .rx-workspace{padding-top:12px;}
+
+/* 患者详情六个页签等宽铺满页签栏。 */
+.patient-detail-page .patient-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow-x:visible;justify-content:stretch;width:auto;}
+.patient-detail-page > .patient-tabs > button{min-width:0;width:100%;padding-inline:0;}
+
+.patient-banner.patient-card{padding-right:116px;}
+.patient-banner .switch-button.bed-history-trigger{right:16px;font-size:12px;min-height:44px;margin:0;}
+.order-reference-pharmacy{color:#999;margin-left:6px;}
+
+/* WinDesign Mobile Checkbox：统一方形勾选、禁用与键盘焦点。 */
+.orders-check input[type=checkbox],.ap-checkbox input[type=checkbox],.rx-check input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;opacity:1;display:inline-block;flex:none;width:20px;height:20px;margin:0;border:1px solid #c9c9c9;border-radius:3px;background:#fff;vertical-align:middle;cursor:pointer;}
+.orders-check input[type=checkbox]:checked,.ap-checkbox input[type=checkbox]:checked,.rx-check input[type=checkbox]:checked{background:#4081f7;border-color:#4081f7;}
+.orders-check input[type=checkbox]:checked::after,.ap-checkbox input[type=checkbox]:checked::after,.rx-check input[type=checkbox]:checked::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+.orders-check input[type=checkbox]:disabled,.ap-checkbox input[type=checkbox]:disabled,.rx-check input[type=checkbox]:disabled{background:#eee;border-color:#ddd;cursor:default;}
+.orders-check input[type=checkbox]:focus-visible,.ap-checkbox input[type=checkbox]:focus-visible,.rx-check input[type=checkbox]:focus-visible{outline:2px solid #4081f7;outline-offset:3px;}
+.ap-checkbox>span,.rx-check>span{display:none;}
+
+/* 医嘱内容区下方留白沿用页面底色，避免底部出现白色空块。 */
+.patient-detail-page .orders-workspace{background:var(--wdm-bg,#f3f3f3);}
+.patient-detail-page .orders-term,
+.patient-detail-page .orders-categories,
+.patient-detail-page .orders-selection{background:#fff;}
+
+/* WinDesign Mobile Empty：全站缺省态统一文本层级与留白。 */
+[data-component="WmEmpty"].wm-empty{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:160px;padding:32px 16px;margin:0;text-align:center;background:transparent;color:#999;font-size:14px;line-height:21px;border:0;box-shadow:none;}
+[data-component="WmEmpty"].wm-empty h3{margin:0;font-size:16px;line-height:24px;font-weight:400;color:#999;}
+[data-component="WmEmpty"].wm-empty p{margin:0;color:#999;font-size:14px;line-height:21px;}
+[data-component="WmEmpty"].wm-empty>.wm-icon{width:48px;height:48px;color:#c9c9c9;margin-bottom:8px;}
+[data-component="WmEmpty"].wm-empty button{margin-top:8px;}
+
+/* Empty 统一缺省视觉，覆盖既有业务页的文字型空状态。 */
+[data-component="WmEmpty"].wm-empty::before{content:'▤';display:grid;place-items:center;width:64px;height:64px;margin-bottom:8px;border-radius:12px;background:#fafbfd;color:#c9c9c9;font-size:48px;line-height:1;font-weight:400;}
+[data-component="WmEmpty"].wm-empty:has(.wm-empty-symbol)::before{display:none;}
+.wm-empty-symbol{display:grid;place-items:center;width:64px;height:64px;margin-bottom:8px;border-radius:12px;background:#fafbfd;color:#c9c9c9;font-size:48px;line-height:1;}
+
+/* 从原始 Sketch 导出的女医生空数据插图，裁去画板文案区域。 */
+[data-component="WmEmpty"].wm-empty::before{content:'';display:block;width:162px;height:170px;margin:0 0 12px;border-radius:0;background:transparent url('assets/win-empty/data-empty-female-transparent.png') no-repeat center top;background-size:250px 300px;}
+[data-component="WmEmpty"].wm-empty:has(.wm-empty-symbol)::before{display:block;}
+[data-component="WmEmpty"] .wm-empty-symbol{display:none;}
+[data-component="WmEmpty"].wm-empty::before{height:162px;background-position:center -38px;}
+
+[data-component="WmEmpty"][data-empty-kind="data"]::before{background-image:url("assets/win-empty/data.png");}
+[data-component="WmEmpty"][data-empty-kind="404"]::before{background-image:url("assets/win-empty/404.png");}
+[data-component="WmEmpty"][data-empty-kind="search"]::before{background-image:url("assets/win-empty/search.png");}
+[data-component="WmEmpty"][data-empty-kind="load"]::before{background-image:url("assets/win-empty/load.png");}
+[data-component="WmEmpty"][data-empty-kind="network"]::before{background-image:url("assets/win-empty/network.png");}
+[data-component="WmEmpty"][data-empty-kind="expense"]::before{background-image:url("assets/win-empty/expense.png");}
+[data-component="WmEmpty"][data-empty-kind="construction"]::before{background-image:url("assets/win-empty/construction.png");}
+[data-component="WmEmpty"][data-empty-kind="patients"]::before{background-image:url("assets/win-empty/patients.png");}
+[data-component="WmEmpty"][data-empty-kind="patient"]::before{background-image:url("assets/win-empty/patient.png");}
+[data-component="WmEmpty"][data-empty-kind="records"]::before{background-image:url("assets/win-empty/records.png");}
+/* 患者详情导航采用共享 NavBar，Sketch 750→375。 */
+.patient-detail-page>.wm-mobile-navbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:44px;min-height:44px;padding:0 16px;background:var(--wdm-brand);color:#fff;position:sticky;top:calc(var(--wdm-statusbar-height) + env(safe-area-inset-top));z-index:12;box-sizing:border-box}
+.patient-detail-page>.wm-mobile-navbar h2{margin:0;text-align:center;font-size:18px;line-height:26px;font-weight:600}
+.patient-detail-page>.wm-mobile-navbar .wm-navbar-back{display:grid;place-items:center;width:44px;height:44px;padding:0;color:inherit}
+
+/* 患者详情 Sketch 开关 102×62 → 51×31 CSS px。 */
+.patient-detail-page .order-switch-track{box-sizing:border-box;width:51px;height:31px;border-radius:16px;padding:2px;flex:none;}
+.patient-detail-page .order-switch-track::before{width:27px;height:27px;}
+.patient-detail-page .order-filter[aria-checked=true] .order-switch-track::before{transform:translateX(20px);}
+.patient-detail-page .wm-input-field{min-height:50px;box-sizing:border-box;}
+.patient-detail-page .primary-button{border-radius:4px;font-size:16px;min-height:44px;}

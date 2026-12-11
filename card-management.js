@@ -1,4 +1,4 @@
-import { WmInputField, escapeField as esc } from './mobile-form.js';
+import { WmInputField, escapeField as esc } from './mobile-form.js?v=20261211-navigation-refresh';
 let ctx;
 const key='wdm-added-cards';
 export function loadAddedCards(){try{return JSON.parse(localStorage.getItem(key)||'[]');}catch{return [];}}

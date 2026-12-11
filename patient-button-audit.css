@@ -1,0 +1,45 @@
+/* WinDesign Mobile PDF p7：750稿按2倍换算，工具栏36px、常规操作44px。
+   明确按动作选择器分配用途，不影响标签页、患者卡片、选择器和数字步进器。 */
+:is(#app,dialog) :is(.primary-button,.outline-button,.wm-danger-button,button[data-button-purpose],
+[data-rx-action],[data-order-void],[data-order-rx],[data-ap-save],[data-ap-void],[data-ap-generate],
+[data-dx-reference],[data-ap-cite],[data-cite-index],[data-cite-all]){
+ box-sizing:border-box;min-height:36px;border-radius:4px;font-family:inherit;font-size:16px;line-height:24px;font-weight:400;box-shadow:none;white-space:nowrap;
+}
+:is(#app,dialog) :is(.outline-button,button[data-button-purpose=secondary]){background:#fff;border:1px solid #0075f5;color:#0075f5;}
+:is(#app,dialog) :is(.primary-button,button[data-button-purpose=primary],
+[data-order-rx],[data-rx-action="划价"],[data-rx-action="发送收费"],[data-ap-save],[data-ap-generate],[data-dx-reference]){background:#0075f5;border:1px solid #0075f5;color:#fff;}
+:is(#app,dialog) :is(.wm-text-button,button[data-button-purpose=text]){background:transparent;border:0;color:#0075f5;}
+:is(#app,dialog) :is(button[data-button-purpose=danger],[data-order-void],[data-herb-void],
+[data-ap-void],[data-rx-action="作废"],[data-dx-action="remove"]){background:#fff;border:1px solid #f56c6c;color:#f56c6c;}
+:is(#app,dialog) :is(.wm-text-button[data-button-purpose=danger],[data-cart-remove],[data-staged-remove],[data-herbal-remove],
+[data-cart-clear],[data-staged-clear],[data-herbal-clear],[data-ap-remove],[data-ap-clear],[data-emr-delete]){color:#f56c6c;background:transparent;border:0;}
+:is(#app,dialog) :is([data-order-reference],[data-herbal-reference],[data-ap-reference],[data-cite-index],[data-cite-all],[data-ap-cite]){height:36px;min-height:36px;margin:0;padding:0 12px;border:1px solid #0075f5;border-radius:4px;background:#fff;color:#0075f5;font-size:14px;display:inline-flex;align-items:center;justify-content:center;}
+.order-reference-popup :is([data-cite-index],[data-cite-all]){box-sizing:border-box;flex:0 0 80px;width:80px;padding:0 6px;}
+:is(.order-create>footer,.pd-emr-reader-actions,.rx-actionbar,.order-actions,.ap-list-actions,.herbal-order-actions) :is(button.primary-button,button.outline-button,button[data-button-purpose],[data-rx-action],[data-order-void],[data-order-rx],[data-ap-void],[data-ap-generate]){height:44px;min-height:44px;margin:0;display:inline-flex;align-items:center;justify-content:center;}
+:is(#app,dialog) :is(.primary-button,.outline-button,.wm-text-button,.wm-danger-button,button[data-button-purpose],[data-rx-action],[data-order-void],[data-order-rx],[data-ap-save],[data-ap-void],[data-ap-generate],[data-dx-reference],[data-ap-cite],[data-cite-index],[data-cite-all]):disabled{
+ background:#f3f5f9;border-color:#e7e7e7;color:#b8bfca;cursor:not-allowed;opacity:1;box-shadow:none;
+}
+:is(#app,dialog) :is(.primary-button,.outline-button,.wm-text-button,button[data-button-purpose]):focus-visible{outline:2px solid #0075f5;outline-offset:2px;}
+
+#app :is(.primary-button,.outline-button,.wm-danger-button){box-sizing:border-box;min-height:44px;border-radius:4px;font-family:inherit;font-size:16px;line-height:24px;}
+#app button[data-button-purpose]{display:inline-flex;align-items:center;justify-content:center;padding:0 12px;}
+#app :is(.sc-actions,.sc-task-actions) button[data-button-purpose]{height:36px;min-height:36px;margin:0;}
+#app .booking-footer button{height:44px;min-height:44px;margin:0;}
+#app :is(.sc-actions,.sc-task-actions){display:flex;align-items:center;gap:8px;}
+
+/* 模板工具栏统一36px；个人科室为连体按钮组。 */
+dialog.order-template-popup .order-reference-toolbar .wm-sketch-search{box-sizing:border-box;display:flex;align-items:center;flex:1;min-width:0;height:36px;min-height:36px;max-height:36px;margin:0;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+dialog.order-template-popup .order-reference-toolbar .wm-sketch-search::before{display:none;}
+dialog.order-template-popup .order-reference-toolbar .wm-sketch-search input{height:36px;min-height:36px;max-height:36px;padding:0;}
+dialog.order-template-popup .order-reference-toolbar .order-kind-tabs{box-sizing:border-box;display:flex;flex:none;gap:0;height:36px;min-height:36px;max-height:36px;margin:0;padding:0;border:1px solid #0075f5;border-radius:4px;overflow:hidden;background:#fff;}
+dialog.order-template-popup .order-reference-toolbar .order-kind-tabs button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1;height:34px;min-height:34px;margin:0;padding:0 12px;border:0;border-radius:0;background:#fff;color:#0075f5;font-size:14px;line-height:20px;}
+dialog.order-template-popup .order-reference-toolbar .order-kind-tabs button+button{border-left:1px solid #0075f5;}
+dialog.order-template-popup .order-reference-toolbar .order-kind-tabs button[aria-pressed=true]{background:#0075f5;color:#fff;}
+dialog.order-template-popup .order-template-heading button[data-cite-all]{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 80px;width:80px;min-width:80px;height:36px;min-height:36px;margin:0;padding:0 6px;border:1px solid #0075f5;border-radius:4px;background:#fff;color:#0075f5;font-size:14px;line-height:20px;}
+dialog.order-template-popup .order-template-heading button[data-cite-all]:disabled{background:#f3f5f9;border-color:#e7e7e7;color:#b8bfca;}
+/* 覆盖含#app权重的全局文字按钮规则，保留按钮组选中态。 */
+:is(#app,dialog).order-template-popup .order-reference-toolbar .order-kind-tabs button[aria-pressed=true]{background:#0075f5;color:#fff;border-radius:0;}
+:is(#app,dialog).order-template-popup .order-reference-toolbar .order-kind-tabs button[aria-pressed=false]{background:#fff;color:#0075f5;border-radius:0;}
+:is(#app,dialog).order-template-popup .order-reference-toolbar .order-kind-tabs button+button{border-left:1px solid #0075f5;}
+:is(#app,dialog).order-reference-popup button:is([data-cite-index],[data-cite-all]){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 80px;width:80px;min-width:80px;max-width:80px;height:36px;min-height:36px;max-height:36px;margin:0;padding:0 6px;border:1px solid #0075f5;border-radius:4px;background:#fff;color:#0075f5;font-size:14px;line-height:20px;white-space:nowrap;}
+:is(#app,dialog).order-reference-popup button:is([data-cite-index],[data-cite-all]):disabled{background:#f3f5f9;border-color:#e7e7e7;color:#b8bfca;}

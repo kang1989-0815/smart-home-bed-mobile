@@ -1,0 +1,58 @@
+/* WinDesign Mobile 750→375：页面留白10，卡片16，常规控件44。 */
+.wm-standard-search {
+ display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;
+ padding:0 12px;border-radius:4px;background:#f3f3f3;color:#666;box-sizing:border-box;
+}
+.wm-standard-search-icon{flex:none;font-size:22px;line-height:1}
+.wm-standard-search input.wm-mobile-input{
+ flex:1;width:100%;min-width:0;height:44px;min-height:44px;margin:0;padding:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none;font:inherit;font-size:16px;color:#000;
+}
+.wm-standard-search input::placeholder{color:#999}
+.wm-standard-search input:focus{outline:0}
+.wm-standard-search:focus-within{outline:2px solid var(--wdm-brand);outline-offset:1px}
+.wm-standard-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.wm-standard-search button{flex:none;min-width:32px;min-height:44px;color:#666;font-size:20px}
+.record-card{padding:16px;border-radius:4px}
+.record-card.pd-group{padding:0 16px}
+.record-card.ap-order{padding:0 16px}
+.pd-workspace .pd-search{border-radius:4px;box-shadow:none}
+.ap-opening-fields .ap-time button,.ap-opening-fields .ap-diagnosis-select{
+ border-radius:4px;background:#f3f3f3;min-height:44px;
+}
+.ap-opening-fields{padding:8px 0;gap:8px}
+.wm-lab-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px 0;font-size:16px}
+.wm-lab-result+ .wm-lab-result{border-top:1px solid #e7e7e7}
+.wm-lab-result>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wm-lab-result span,.wm-lab-result small{font-size:14px;color:#666}
+.wm-lab-result small{grid-column:1/-1}
+.wm-lab-result b{font-weight:500;overflow-wrap:anywhere}
+.wm-confirm-dialog{position:fixed;inset:0;margin:auto;max-height:min(400px,calc(100dvh - 48px));background:#fff;color:#000;box-shadow:none;border:0;border-radius:8px;padding:30px 30px 0;width:calc(100% - 40px);max-width:311px;box-sizing:border-box}
+.wm-confirm-dialog::backdrop{background:rgba(0,0,0,.6)}
+.wm-confirm-dialog h2{font-size:18px;line-height:26px;text-align:center;margin:0 0 12px}
+.wm-confirm-dialog p{font-size:15px;line-height:21px;color:#666;margin:0 0 26px;overflow-wrap:anywhere}
+.wm-confirm-dialog footer{display:flex;margin:0 -30px;border-top:1px solid #dbe1ed}
+.wm-confirm-dialog footer button{flex:1;min-height:50px;font-size:18px}
+.wm-confirm-dialog footer button+button{border-left:1px solid #dbe1ed;color:#ff0f0f}
+
+.wm-mobile-navbar{
+ position:sticky;top:0;z-index:2;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;
+ align-items:center;min-height:44px;padding:0;background:var(--wdm-brand);color:#fff;
+}
+.wm-mobile-navbar .wm-navbar-back{
+ display:flex;align-items:center;justify-content:flex-start;justify-self:start;width:44px;height:44px;padding:0 0 0 8px;color:inherit;
+}
+.wm-mobile-navbar h2{
+ margin:0;text-align:center;font-size:18px;font-weight:500;line-height:26px;color:inherit;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.wm-mobile-navbar .wm-navbar-right{font-size:12px;text-align:right;color:inherit}
+.wm-mobile-navbar button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+.wm-mobile-navbar .wm-navbar-back svg{display:block;width:24px;height:24px;flex:none}
+
+/* 患者业务页签与下方内容保持12px间距。 */
+.patient-detail-page>.patient-tabs+.feature-content{padding-top:12px;}
+
+.patient-detail-page>.patient-tabs+.orders-workspace,
+.patient-detail-page>.patient-tabs+.rx-workspace{margin-top:12px;}

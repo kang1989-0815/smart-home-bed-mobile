@@ -1,0 +1,30 @@
+/* Win Mobile Input (PDF p19) 项目共享实现。按组件语义保留单元格、搜索与步进器变体。 */
+:root{--wm-input-bg:#f3f5f9;--wm-input-radius:4px;--wm-input-height:44px}
+input.wm-mobile-input,textarea.wm-mobile-input{box-sizing:border-box;font-family:inherit;font-size:16px;line-height:24px;color:var(--wdm-text);caret-color:var(--wdm-brand);border-radius:var(--wm-input-radius);-webkit-tap-highlight-color:transparent}
+input.wm-mobile-input:not([type=number]),textarea.wm-mobile-input{border:1px solid transparent;background:var(--wm-input-bg);padding:9px 12px;min-width:0}
+input.wm-mobile-input{min-height:var(--wm-input-height)}
+textarea.wm-mobile-input{min-height:88px;resize:vertical;width:100%}
+input.wm-mobile-input::placeholder,textarea.wm-mobile-input::placeholder{color:var(--wdm-muted);font-size:16px;font-weight:400;opacity:1}
+input.wm-mobile-input:focus,textarea.wm-mobile-input:focus{outline:none;outline-offset:0;box-shadow:none;border-color:var(--wdm-brand)}
+input.wm-mobile-input:disabled,textarea.wm-mobile-input:disabled{background:#eee;color:#999;cursor:not-allowed}
+input.wm-mobile-input[readonly],textarea.wm-mobile-input[readonly]{color:#666}
+input.wm-mobile-input[aria-invalid=true],textarea.wm-mobile-input[aria-invalid=true]{border-color:var(--wdm-error)}
+/* 同行单元格输入在白底表单内不另加灰色框。 */
+.staff-login .wm-input-field input.wm-mobile-input,.card-management .wm-input-field input.wm-mobile-input{border:0;background:transparent;padding:0}
+/* 标题栏搜索延续反白，不套用普通表单背景。 */
+.pl-compact-nav .wm-mobile-search input.wm-mobile-input{min-height:0;height:32px;padding:0;border:0;background:transparent;color:#fff;border-radius:0}
+.pl-compact-nav .wm-mobile-search input.wm-mobile-input::placeholder{color:#ffffffc4}
+/* 步进器保留数值框几何和原有范围校验。 */
+#vital-form .wm-stepper input.wm-mobile-input{min-height:36px;height:36px;padding:0;border-radius:0;background:#fff}
+.booking-search input.wm-mobile-input,.pd-search input.wm-mobile-input,.dx-search input.wm-mobile-input{width:100%}
+
+/* 共享 WinDesign Mobile Picker，独立于医嘱业务弹层。 */
+.wm-mobile-picker{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:70dvh;padding:0 0 calc(16px + env(safe-area-inset-bottom));border:0;border-radius:12px 12px 0 0;background:#fff;overflow:auto;box-sizing:border-box}
+.wm-mobile-picker::backdrop{background:rgba(0,0,0,.6)}
+.wm-mobile-picker>header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:52px;border-bottom:1px solid #e7e7e7;padding:0 12px;background:#fff}
+.wm-mobile-picker>header h2{margin:0;text-align:center;font-size:16px;font-weight:500;color:#000}
+.wm-mobile-picker>header button{display:block;width:44px;height:44px;font-size:28px;color:#999;border:0;background:transparent;padding:0}
+.wm-mobile-picker .wm-order-options{height:auto;max-height:36dvh;overflow:auto}
+.wm-mobile-picker [data-picker-index]{display:block;width:100%;min-height:48px;border:0;background:#fff;color:#000;font-size:16px;text-align:center}
+.wm-mobile-picker [aria-selected=true]{color:#4081f7;background:#e9f3fe}
+.wm-mobile-picker>.primary-button{display:block;position:static;width:calc(100% - 32px);min-height:44px;margin:16px 16px 0;border-radius:4px;background:#4081f7;color:#fff;font-size:16px}

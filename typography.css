@@ -40,3 +40,10 @@ input::placeholder,textarea::placeholder{color:var(--wdm-muted)}
 .record-meta{flex-wrap:wrap;gap:8px}
 
 .expense-order strong{font-size:16px;line-height:24px;font-weight:500}
+.expense-range-trigger{display:flex;align-items:center;gap:4px;color:var(--wdm-brand);font-size:16px;min-height:40px;padding:0;background:transparent}
+.expense-period-sheet{padding:0 0 env(safe-area-inset-bottom);background:#f3f5f9;border-radius:12px 12px 0 0}
+.expense-period-sheet .sheet-head{padding:8px 16px;background:#fff;border-bottom:1px solid var(--wdm-line)}
+.expense-period-sheet h2{font-size:18px;line-height:27px;color:#000;font-weight:500}
+.expense-period-options{padding:0 16px;background:#fff}.expense-period-options button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;font-size:16px;text-align:left;color:#000}
+.expense-period-options button+button{border-top:1px solid var(--wdm-line)}.expense-period-options button[aria-pressed=true]{color:var(--wdm-brand)}
+.expense-period-cancel{display:block;width:100%;height:56px;margin-top:8px;font-size:16px;color:#666;background:#fff}

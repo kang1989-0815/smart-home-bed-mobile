@@ -1,0 +1,100 @@
+[
+  {
+    "file": "applications.js",
+    "actions": [
+      "data-ap-cite"
+    ],
+    "purpose": "secondary"
+  },
+  {
+    "file": "applications.js",
+    "actions": [
+      "data-ap-cite"
+    ],
+    "purpose": "secondary"
+  },
+  {
+    "file": "patient-records.js",
+    "actions": [
+      "data-dx-reference"
+    ],
+    "purpose": "primary"
+  },
+  {
+    "file": "orders.js",
+    "actions": [
+      "data-order-void"
+    ],
+    "purpose": "danger"
+  },
+  {
+    "file": "orders.js",
+    "actions": [
+      "data-draft-edit"
+    ],
+    "purpose": "secondary"
+  },
+  {
+    "file": "orders.js",
+    "actions": [
+      "data-draft-remove"
+    ],
+    "purpose": "danger"
+  },
+  {
+    "file": "orders.js",
+    "actions": [
+      "data-create-save"
+    ],
+    "purpose": "primary"
+  },
+  {
+    "file": "orders.js",
+    "actions": [
+      "data-drug-submit"
+    ],
+    "purpose": "primary"
+  },
+  {
+    "file": "schedule.js",
+    "actions": [
+      "data-sc-execute"
+    ],
+    "purpose": "primary"
+  },
+  {
+    "file": "schedule.js",
+    "actions": [
+      "data-sc-execute"
+    ],
+    "purpose": "primary"
+  },
+  {
+    "file": "schedule.js",
+    "actions": [
+      "data-sc-edit"
+    ],
+    "purpose": "secondary"
+  },
+  {
+    "file": "schedule.js",
+    "actions": [
+      "data-sc-delete"
+    ],
+    "purpose": "danger"
+  },
+  {
+    "file": "schedule.js",
+    "actions": [
+      "data-sc-execute"
+    ],
+    "purpose": "primary"
+  },
+  {
+    "file": "home-booking.js",
+    "actions": [
+      "data-booking-submit"
+    ],
+    "purpose": "primary"
+  }
+]

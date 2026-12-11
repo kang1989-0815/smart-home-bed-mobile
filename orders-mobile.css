@@ -1,0 +1,323 @@
+.orders-workspace .orders-term{display:flex;}
+.orders-term .orders-term-tabs{display:flex;flex:1;min-width:0;}
+.orders-term .orders-term-tabs button{flex:1;min-width:0;width:auto;}
+.orders-term .order-filter{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;width:auto;min-width:0;min-height:44px;padding:0 12px;font-size:14px;color:#333;white-space:nowrap;}
+.order-switch-track{display:block;width:34px;height:20px;border-radius:10px;background:#c9c9c9;padding:2px;}
+.order-switch-track::before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:#fff;}
+.order-filter[aria-checked=true] .order-switch-track{background:var(--wdm-brand);}
+.order-filter[aria-checked=true] .order-switch-track::before{transform:translateX(14px);}
+.orders-workspace{padding-bottom:76px;}
+.order-actions{position:fixed;bottom:calc(54px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;background:#fff;border-top:1px solid #e7e7e7;z-index:5;font-size:14px;}
+.order-actions>span{margin-right:auto;}
+.order-actions button{min-height:44px;padding:0 12px;border:1px solid var(--wdm-brand);border-radius:4px;color:var(--wdm-brand);font-size:16px;}
+.order-actions button:disabled{border-color:#eee;color:#999;background:#eee;}
+.order-create{position:fixed;inset:0;margin:0 auto;width:100%;max-width:480px;height:100dvh;max-height:100dvh;padding:0;border:0;border-radius:0;background:#f3f3f3;}
+.order-create-head{position:sticky;top:0;background:var(--wdm-brand);color:#fff;display:grid;grid-template-columns:60px 1fr 60px;align-items:center;padding:0 12px;min-height:50px;z-index:2;}
+.order-create-head h2{text-align:center;font-size:18px;margin:0;}
+.order-create-head button{color:#fff;font-size:16px;min-height:44px;}
+.order-create-body{padding:12px 10px 90px;}
+.order-kind-tabs{display:flex;background:#fff;margin-bottom:12px;}
+.order-kind-tabs button{flex:1;min-height:44px;font-size:16px;}
+.order-kind-tabs button[aria-pressed=true]{color:var(--wdm-brand);border-bottom:2px solid var(--wdm-brand);}
+.order-create form{padding:0 16px 16px;background:#fff;border-radius:4px;}
+.order-create form>label{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #e7e7e7;font-size:16px;}
+.order-create form input,.order-create form select{flex:1;width:0;min-width:0;border:0;background:#fff;min-height:44px;text-align:right;font:inherit;}
+.order-create form>button{margin-top:16px;}
+.order-search-results{max-height:160px;overflow:auto;margin:8px 0;}
+.order-search-results button{width:100%;min-height:50px;padding:8px 16px;background:#fff;text-align:left;font-size:16px;border-bottom:1px solid #e7e7e7;}
+.order-search-results small{display:block;font-size:14px;color:#999;}
+.order-create footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:480px;background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+.order-create footer .primary-button{width:auto;padding:0 24px;margin:0;}
+.order-drafts h3{font-size:16px;}
+.order-drafts article{display:flex;gap:12px;padding:12px;background:#fff;border-bottom:1px solid #e7e7e7;}
+.order-drafts article button:first-child{flex:1;text-align:left;min-width:0;}
+.order-drafts small{display:block;color:#666;overflow-wrap:anywhere;}
+.order-drafts article button:last-child{color:#ff0f0f;min-width:44px;}
+.order-reference-actions{display:flex;justify-content:flex-end;gap:16px;margin-bottom:12px;}
+.order-reference-actions button{min-height:44px;color:var(--wdm-brand);font-size:16px;}
+
+.order-search-results{max-height:none;}
+.order-search-results button{position:relative;padding:16px 60px 16px 16px;min-height:76px;}
+.order-search-results button::after{content:'＋';position:absolute;right:16px;top:22px;background:var(--wdm-brand);color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-size:22px;}
+.order-cart-trigger{min-height:44px;font-size:16px;color:#333;}
+.order-cart-trigger b{background:var(--wdm-brand);color:#fff;border-radius:12px;padding:2px 8px;}
+.order-cart-sheet{position:fixed;inset:auto 0 0;margin:0 auto;max-width:480px;width:100%;max-height:75dvh;padding:0 16px calc(16px + env(safe-area-inset-bottom));background:#fff;border-radius:12px 12px 0 0;}
+.order-cart-sheet header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;min-height:56px;}
+.order-cart-sheet h2{font-size:18px;margin:0;}
+.order-cart-sheet article{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #e7e7e7;}
+.order-cart-sheet article>div{flex:1;min-width:0;}
+.order-cart-sheet p{font-size:14px;color:#666;overflow-wrap:anywhere;margin:8px 0 0;}
+.order-cart-sheet button{min-height:44px;color:var(--wdm-brand);font-size:16px;}
+.order-item-config{margin-top:12px;}
+
+/* WinDesign Mobile Search：独立白色容器，36px输入区及44px触控高度。 */
+.order-create-body>.wm-standard-search{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;background:#fff;border-radius:4px;margin:0 0 12px;position:relative;}
+.order-create-body>.wm-standard-search::before{content:'';position:absolute;inset:8px 12px;background:#f3f3f3;border-radius:4px;pointer-events:none;}
+.order-create-body>.wm-standard-search>.wm-standard-search-icon{position:relative;z-index:1;width:20px;height:20px;margin-left:8px;color:#999;flex:none;}
+.order-create-body>.wm-standard-search input.wm-mobile-input{position:relative;z-index:1;height:36px;min-height:36px;flex:1;min-width:0;width:100%;padding:0;border:0;background:transparent;font-size:16px;line-height:24px;color:#000;}
+.order-create-body>.wm-standard-search input::placeholder{color:#999;}
+.order-create-body>.wm-standard-search button{position:relative;z-index:1;min-width:32px;min-height:36px;margin-right:4px;}
+.order-create-body>.wm-standard-search:focus-within{outline:2px solid var(--wdm-brand);outline-offset:0;}
+
+.order-search-toolbar{display:flex;align-items:center;gap:8px;background:#fff;padding:8px;border-radius:4px;margin-bottom:12px;}
+.order-search-toolbar .wm-standard-search{order:0;flex:1;min-width:0;}
+.order-search-toolbar .order-reference-actions{order:1;gap:6px;margin:0;flex:none;}
+.order-search-toolbar .order-reference-actions button{border:1px solid var(--wdm-brand);border-radius:4px;padding:0 6px;font-size:14px;min-height:44px;}
+.order-search-toolbar button:disabled{color:#999;border-color:#e7e7e7;}
+.order-reference-popup{position:fixed;inset:0;margin:0 auto;padding:0;border:0;border-radius:0;width:100%;max-width:480px;height:100dvh;max-height:100dvh;background:#f3f3f3;}
+.order-reference-popup>header{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;min-height:50px;background:var(--wdm-brand);color:#fff;padding:0 12px;position:sticky;top:0;}
+.order-reference-popup h2{font-size:18px;text-align:center;margin:0;}
+.order-reference-popup header button{font-size:16px;color:#fff;min-height:44px;}
+.order-reference-content{padding:12px 10px 90px;}
+.order-reference-context{font-size:14px;color:#666;margin:0 0 12px;}
+.order-reference-list section{padding:16px;background:#fff;border-radius:4px;margin-top:12px;}
+.order-reference-list h3{font-size:16px;margin:0 0 8px;}
+.order-reference-row{display:flex;gap:12px;align-items:center;min-height:72px;border-bottom:1px solid #e7e7e7;}
+.order-reference-row>span{flex:1;min-width:0;}
+.order-reference-row small{display:block;font-size:14px;color:#999;overflow-wrap:anywhere;margin-top:4px;}
+.order-reference-list button{min-height:36px;padding:0 12px;border:1px solid var(--wdm-brand);border-radius:4px;font-size:14px;color:var(--wdm-brand);}
+.order-reference-list button:disabled{color:#999;border-color:#e7e7e7;background:#f3f3f3;}
+.order-cite-all{display:block;margin:12px 0 0 auto;}
+.order-reference-popup>footer{z-index:3;}
+
+.order-create form .order-picker-trigger{flex:1;min-width:0;min-height:44px;text-align:right;color:#333;font-size:16px;background:#fff;padding:8px 0;}
+.order-picker-option{display:block;width:100%;min-height:50px;text-align:center;border-bottom:1px solid #e7e7e7;}
+.order-create form input[type=datetime-local]{font-size:14px;}
+
+.order-result-spec{display:block;color:#666;font-size:14px;margin-top:8px}.order-result-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#999;margin-top:8px}.order-result-meta b{color:#f07837;font-size:14px}.order-result-meta>span:last-child{flex-basis:100%}.order-demo-note{font-size:12px;color:#999;margin:8px 6px}.order-search-results strong{font-size:16px;font-weight:500}
+.order-drug-config-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:88dvh;border:0;border-radius:12px 12px 0 0;padding:0;background:#fff;overflow:auto;color:#333}.order-drug-config-sheet::backdrop,.order-unit-picker::backdrop{background:rgba(0,0,0,.45)}.order-drug-sheet-head{position:sticky;top:0;background:#fff;z-index:2}.order-sheet-grabber{display:block;width:36px;height:4px;border-radius:2px;background:#ddd;margin:8px auto 0}.order-drug-sheet-head header{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-bottom:1px solid #eee}.order-drug-sheet-head h2{margin:0;font-size:18px;font-weight:500}.order-drug-sheet-head button{min-width:44px;min-height:44px;color:var(--wdm-brand);font-size:16px}.order-create form.order-drug-sheet-content{padding:0 16px 100px;margin:0;border-radius:0}.order-drug-summary{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid #eee}.order-drug-summary strong{font-size:18px;font-weight:500}.order-drug-summary span{font-size:14px;color:#666}.order-drug-summary small{font-size:12px;color:#999}.order-drug-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eee;font-size:16px}.order-drug-field>label{flex-shrink:0}.order-drug-field em{color:#f33;font-style:normal}.order-drug-stepper{display:flex;align-items:center;justify-content:flex-end;gap:0}.order-drug-stepper button{width:44px;min-height:44px;background:#f6f6f6;border:1px solid #e7e7e7;font-size:22px;color:var(--wdm-brand)}.order-create .order-drug-stepper input{width:64px;flex:none;height:44px;text-align:center;border-top:1px solid #e7e7e7;border-bottom:1px solid #e7e7e7;border-radius:0;padding:0;font-size:16px}.order-drug-stepper input::-webkit-inner-spin-button{appearance:none}.order-drug-stepper small{font-size:14px;color:#666;margin-left:8px;min-width:24px}.order-drug-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:75%}.order-drug-chips button{min-height:44px;padding:0 12px;background:#f6f6f6;border:1px solid #eee;border-radius:4px;font-size:14px;color:#666}.order-drug-chips button[aria-pressed=true]{color:var(--wdm-brand);background:#edf4ff;border-color:var(--wdm-brand)}.order-drug-select{display:flex;align-items:center;gap:12px;min-height:44px;color:#333;font-size:16px}.order-drug-select span{color:#999;font-size:22px}.order-drug-field textarea{min-width:0;width:70%;min-height:68px;border:0;text-align:right;font:inherit;resize:vertical;padding:8px 0}.order-drug-checks{display:flex;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:12px;color:#999}.order-drug-checks strong{flex-basis:100%;font-size:14px;color:#666;font-weight:500}.order-drug-checks i{font-style:normal;color:#999;margin-right:4px}.order-drug-config-sheet>footer{position:sticky;bottom:0;left:auto;transform:none;width:100%;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eee}.order-drug-config-sheet>footer .primary-button{width:100%;font-size:16px;min-height:44px}
+
+/* 药品目录两行：名称＋规格；价格＋库存＋厂家。 */
+.order-search-results>button{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding:16px 60px 16px 16px;min-height:84px;align-content:center;}
+.order-search-results>button>strong{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:24px;}
+.order-search-results>button>.order-result-spec{display:block;min-width:0;max-width:150px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:24px;text-align:right;}
+.order-search-results>button>.order-result-meta{grid-column:1 / -1;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;min-width:0;margin:0;line-height:20px;}
+.order-search-results>button>.order-result-meta>b,.order-search-results>button>.order-result-meta>span:first-of-type{flex:none;white-space:nowrap;}
+.order-search-results>button>.order-result-meta>span:last-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.order-search-results>button::after{top:50%;transform:translateY(-50%);}
+@media(max-width:360px){.order-search-results>button{column-gap:8px;padding-left:12px;padding-right:52px;}.order-search-results>button>.order-result-spec{max-width:120px;font-size:12px;}.order-search-results>button>.order-result-meta{gap:8px;}}
+
+/* 名称与规格紧邻，第二行元信息保持独立。 */
+.order-search-results>button{grid-template-columns:auto minmax(0,1fr);column-gap:8px;}
+.order-search-results>button>strong{max-width:220px;}
+.order-search-results>button>.order-result-spec{max-width:none;text-align:left;}
+@media(max-width:360px){.order-search-results>button>strong{max-width:170px;}}
+
+/* Popup：单一关闭入口、对称标题栏；属性顺序与原系统一致。 */
+.order-drug-sheet-head header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;min-height:56px;padding:0 12px;}
+.order-drug-sheet-head h2{text-align:center;font-size:18px;line-height:24px;font-weight:500;}
+.order-drug-sheet-head header>button{font-size:24px;color:#999;}
+.order-drug-select.is-placeholder{color:#999;}
+.order-drug-field>span{min-width:0;text-align:right;overflow-wrap:anywhere;color:#666;}
+.order-drug-sheet-content .order-drug-field input[type=datetime-local]{font-size:14px;}
+.order-drug-config-sheet .order-drug-summary{gap:8px;}
+
+.order-drug-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.order-drug-title>span{font-size:14px;color:#666}.order-drug-config-sheet{max-height:76dvh}.wm-order-picker{max-height:360px;padding:0 0 env(safe-area-inset-bottom);overflow:hidden}.wm-order-picker>header{display:grid;grid-template-columns:60px 1fr 60px;padding:0 12px;border-bottom:1px solid #eee;min-height:52px}.wm-order-picker>header h2{text-align:center;font-size:16px;font-weight:500}.wm-order-options{height:264px;overflow:auto;overscroll-behavior:contain}.wm-order-picker .order-picker-option{color:#333;min-height:44px;font-size:16px}.wm-order-picker [aria-selected=true]{color:var(--wdm-brand);background:#edf4ff}.wm-order-wheels{display:flex;height:240px;padding:0 12px}.wm-order-wheel{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:88px 0}.wm-order-wheel>button{display:block;width:100%;min-height:44px;scroll-snap-align:center;color:#666;font-size:16px}.order-drug-select>[data-date-label]{color:#333;font-size:16px}.order-drug-select svg{flex:none;color:#999}
+
+/* 底部按钮已在文档流中，无需额外预留整块占位。 */
+.order-create form.order-drug-sheet-content{padding-bottom:0;}
+
+/* 属性摘要与目录使用相同的两行信息结构。 */
+.order-drug-summary .order-result-meta{flex-wrap:nowrap;gap:12px;margin:0;line-height:20px;min-width:0;}
+.order-drug-summary .order-result-meta>b,.order-drug-summary .order-result-meta>span:first-of-type{flex:none;white-space:nowrap;}
+.order-drug-summary .order-result-meta>span:last-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.order-drug-field:has(>textarea[name=note]){border-bottom:0;}
+.order-drug-config-sheet>footer{border-top:0;}
+.order-pharmacy-trigger{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;padding:0 16px;min-height:48px;margin-bottom:12px;font-size:16px}.order-pharmacy-trigger>span{color:var(--wdm-brand)}.order-text-add{display:block;width:100%;min-height:44px;color:var(--wdm-brand);background:#fff;margin-bottom:12px;font-size:16px}.order-text-content{flex-wrap:wrap}.order-text-content input{flex-basis:100%!important;width:100%!important;text-align:left!important;}
+.herb-header{background:#fff;padding:16px;margin-bottom:12px;border-radius:4px}.herb-header h3{font-size:16px;margin:0 0 8px}.herb-header>label{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid #eee;font-size:16px}.herb-header select,.herb-header input:not([type=checkbox]){margin-left:auto;min-width:0;width:65%;min-height:44px;border:0;text-align:right;background:#fff;font:inherit}.herb-header em{color:red}.herb-header label>span{margin-left:auto}.herb-header input[type=checkbox]{accent-color:var(--wdm-brand);width:18px;height:18px}.herb-order-summary{font-size:14px;color:#666;line-height:24px;margin-bottom:12px}.herb-order-items p{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-bottom:1px solid #eee;padding:12px 0;margin:0}.herb-order-items strong{font-size:16px;font-weight:500}.herb-order-items span,.herb-order-items small{font-size:14px;color:#666}.herb-order-items small{flex-basis:100%}
+
+/* WinDesign Mobile 项目封装：Cell p9 / Checkbox p16 / Input p19 / Picker p22 / Stepper p28. */
+.herb-header .herb-cell{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;border-bottom:1px solid #e7e7e7;font-size:16px;line-height:24px}
+.herb-field-label{position:relative;flex:none}.herb-field-label .wm-required{position:absolute;right:100%;margin-right:4px;color:#ff0f0f}
+.herb-header .herb-picker-trigger{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:1;min-width:0;min-height:48px;text-align:right;font:inherit;color:#000;background:transparent;border:0}.herb-picker-trigger.is-placeholder{color:#999}.herb-picker-trigger svg{width:16px;height:16px;flex:none;fill:none;stroke:#999;stroke-width:1.7}
+.herb-header .herb-stepper{display:flex;align-items:center;gap:2px}.herb-stepper button{width:36px;height:36px;border:0;border-radius:4px;background:#f3f3f3;color:#000;font-size:22px}.herb-stepper button:disabled{color:#c9c9c9;background:#fafbfd}.herb-header .herb-stepper input{width:48px;min-height:36px;margin:0;text-align:center;background:#f3f3f3;border-radius:4px;appearance:textfield;-moz-appearance:textfield}.herb-stepper input::-webkit-inner-spin-button{appearance:none}.herb-stepper small{color:#666;font-size:14px;margin-left:6px}
+.herb-checkbox-group{display:flex;gap:20px}.herb-checkbox{position:relative;display:flex;align-items:center;gap:6px;min-height:48px;cursor:pointer}.herb-header .herb-checkbox input{position:absolute;opacity:0;width:100%;height:100%;margin:0}.herb-checkbox-icon{width:20px;height:20px;box-sizing:border-box;border:1px solid #c9c9c9;border-radius:3px;pointer-events:none}.herb-checkbox input:checked+.herb-checkbox-icon{background:#4081f7;border-color:#4081f7}.herb-checkbox input:checked+.herb-checkbox-icon:after{content:'';display:block;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(6px,2px) rotate(45deg)}.herb-checkbox input:focus-visible+.herb-checkbox-icon{outline:2px solid #4081f7;outline-offset:3px}
+.herb-header .herb-note{position:relative;flex-wrap:wrap;gap:8px;padding:14px 0 24px;border:0}.herb-note>label{width:100%}.herb-note textarea{box-sizing:border-box;width:100%;resize:vertical;border:0;background:#fafbfd;border-radius:4px;padding:10px 12px;font:inherit;line-height:24px;color:#000}.herb-note textarea::placeholder{color:#999}.herb-note>small{position:absolute;bottom:0;right:0;color:#999;font-size:12px}
+@media(max-width:360px){.herb-header .herb-cell{gap:8px}.herb-checkbox-group{gap:12px}.herb-stepper button{width:32px}.herb-header .herb-stepper input{width:40px}}
+
+.order-reference-popup[open]{display:flex;flex-direction:column;background:#f2f4f8}
+.order-reference-popup>header{flex:none;z-index:1}
+.order-reference-content{flex:1;min-height:0;overflow:auto;padding:0 10px 12px}
+.order-reference-popup>footer{position:static;transform:none;flex:none}
+.order-reference-popup>footer .primary-button,.order-bed-picker>.primary-button{border-radius:999px}
+.order-reference-toolbar{display:flex;align-items:center;gap:8px;background:#fff;padding:8px 0}
+.order-reference-toolbar .wm-standard-search{flex:1;min-width:0;margin:0}
+.order-reference-toolbar .order-kind-tabs{flex:none;margin:0;background:#eef1f5;border-radius:999px;padding:2px}
+.order-reference-toolbar .order-kind-tabs button{min-height:36px;padding:0 10px;border:0;border-radius:999px}
+.order-reference-toolbar button[aria-pressed=true]{background:var(--wdm-brand);color:white}
+.order-template-strip{display:flex;gap:8px;overflow:auto;padding-block:10px}
+.order-template-strip button{flex:0 0 40%;text-align:left;background:white;border-radius:10px;min-height:56px}
+.order-template-strip button[aria-pressed=true]{background:#e8efff}
+.order-template-heading,.order-cite-card>div:not(.order-reference-medication){display:flex;justify-content:space-between;align-items:center}
+.order-template-heading h3{margin:0}
+.order-template-heading button{border:0}
+.order-cite-card{padding:12px;background:white;border-radius:12px;margin-top:8px}
+.order-cite-card p{font-size:16px;line-height:24px;overflow-wrap:anywhere;margin:0 0 4px}
+.order-cite-card small{color:#687b98}
+.order-cite-card button{border-radius:999px}
+.order-cite-card button[aria-pressed=true],.order-bed-picker [aria-pressed=true]{background:#e8efff}
+.order-bed-picker .wm-order-options{height:auto;max-height:32dvh}
+.order-bed-picker [data-reference-bed-index]{display:block;width:100%}
+.order-bed-picker>.primary-button{color:#fff;margin:8px auto 0}
+
+/* 引用页面统一使用移动端规范尺寸。 */
+.order-reference-popup .order-reference-content{padding-inline:10px}
+.order-reference-popup .order-cite-card{border-radius:4px;padding:16px;margin-top:12px;box-shadow:none}
+.order-reference-popup .order-cite-card p{color:#000;font-weight:400;line-height:24px}
+.order-reference-popup .order-cite-card button{min-height:36px;border-radius:4px;font-size:16px;padding-inline:16px}
+.order-reference-popup .order-template-strip button{border-radius:4px;border:1px solid #e7e7e7;padding:12px 16px;min-height:64px}
+.order-reference-popup .order-template-strip button[aria-pressed=true]{border-color:#4081f7;color:#4081f7;background:#e9f3fe}
+.order-reference-popup .order-template-heading{min-height:48px}
+.order-reference-popup .order-template-heading button{font-size:16px}
+.order-reference-popup>footer{min-height:68px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e7e7e7;background:#fff}
+.order-reference-popup>footer .primary-button{min-height:44px;border-radius:4px;font-size:16px}
+
+.order-bed-picker [data-picker-index]{display:block;width:100%;min-height:44px;font-size:16px;color:#000;text-align:center;border:0;background:white}
+.order-bed-picker [aria-selected=true]{background:#e9f3fe;color:#4081f7}
+.order-reference-popup>header.wm-mobile-navbar{height:44px;min-height:44px;grid-template-columns:44px minmax(0,1fr) 44px;padding:0 8px}
+.order-reference-popup .wm-navbar-back{display:grid;place-items:center;padding:0}
+.order-reference-popup>header h2{min-width:0;font-size:18px;line-height:26px}
+.order-reference-popup>header h2 button{max-width:100%;padding:0 4px;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-bed-picker>header{min-height:52px}
+.order-bed-picker>header h2{font-size:16px;font-weight:500}
+.order-bed-picker>.primary-button{border-radius:4px;min-height:44px;width:calc(100% - 32px);margin:12px 16px}
+
+.order-reference-popup [data-reference-bed]{display:inline-flex;align-items:center;justify-content:center;gap:8px;vertical-align:middle}
+.order-reference-popup [data-reference-bed] .wm-dropdown-icon{display:block;flex:none;width:16px;height:16px;color:inherit}
+
+/* 模板左侧一级导航与右侧医嘱独立滚动，顶部搜索保持可见。 */
+.order-template-popup .order-reference-content{display:flex;flex-direction:column;overflow:hidden;padding:0;}
+.order-template-popup .order-reference-toolbar{flex:none;padding:8px 10px;gap:10px;border-bottom:1px solid #e7e7e7;}
+.order-template-popup .order-reference-toolbar .wm-standard-search{min-height:44px;border-radius:4px;}
+.order-template-popup .order-reference-toolbar .order-kind-tabs{display:flex;min-height:36px;border:1px solid #4081f7;border-radius:4px;padding:0;overflow:hidden;background:#fff;}
+.order-template-popup .order-kind-tabs button{border-radius:0;min-width:48px;font-size:16px;color:#4081f7;}
+.order-template-popup .order-kind-tabs button[aria-pressed=true]{background:#4081f7;color:#fff;}
+.order-template-popup .order-reference-list{display:grid;grid-template-columns:150px minmax(0,1fr);flex:1;min-height:0;overflow:hidden;}
+.wm-mobile-sidebar{overflow-y:auto;background:#f3f3f3;border-right:1px solid #e7e7e7;}
+.wm-mobile-sidebar button{display:block;width:100%;min-height:50px;padding:12px 16px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:17px;line-height:25px;border:0;border-radius:0;color:#000;background:transparent;}
+.wm-mobile-sidebar button[aria-current=page]{color:#fff;background:#4081f7;}
+.order-template-popup .order-template-detail{min-width:0;overflow-y:auto;margin:0;padding:0 10px 12px;background:#f3f3f3;border-radius:0;}
+.order-template-popup .order-template-heading{gap:4px;flex-wrap:wrap;min-height:52px;}
+.order-template-popup .order-template-heading h3{margin:0;font-size:16px;}
+.order-template-popup .order-template-heading button{padding:0;min-height:36px;}
+.order-template-popup .order-cite-card{padding:12px;margin-top:0;margin-bottom:12px;}
+.order-template-popup .order-cite-card>div{flex-wrap:wrap;gap:8px;}
+.order-template-popup .order-cite-card>div button{margin-left:auto;}
+
+/* 与新建申请单共用 TreeSelect 一级菜单外观及页面间距。 */
+.order-template-popup .order-reference-list{grid-template-columns:min(150px,40%) minmax(0,1fr)}
+.order-template-popup .wm-category-nav{width:100%;min-width:0;overflow-y:auto;background:#f6f6f6;border:0}
+.order-template-popup .wm-category-nav button{position:relative;display:block;width:100%;min-height:50px;padding:12px 16px;border:0;border-radius:0;text-align:left;background:transparent;color:#333;font-size:16px;line-height:24px;overflow-wrap:anywhere}
+.order-template-popup .wm-category-nav button[aria-current=page]{background:#fff;color:var(--wdm-brand)}
+.order-template-popup .wm-category-nav button[aria-current=page]::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:2px;height:24px;border-radius:2px;background:var(--wdm-brand)}
+.order-template-popup .order-template-detail{padding:0 12px 12px;background:#fff}
+.order-template-popup .order-template-heading{min-height:50px;gap:8px}
+.order-template-popup .order-cite-card{padding:12px 0;margin:0;border-radius:0;border-bottom:1px solid #e7e7e7}
+.order-template-popup .order-cite-card p{margin-bottom:8px}
+.order-template-popup .order-cite-card>div{gap:8px}
+.order-template-popup .order-reference-toolbar{padding:8px 10px;gap:8px}
+.order-template-popup>footer{gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+
+/* 全屏业务页顶部统一展示时间、信号、Wi-Fi 和电量。 */
+dialog>.wm-dialog-statusbar{position:sticky;top:0;z-index:40;box-sizing:border-box;min-height:calc(var(--wdm-statusbar-height,44px) + env(safe-area-inset-top));width:100%;}
+.order-create>.order-create-head,.ap-create-popup>.wm-mobile-navbar{top:calc(var(--wdm-statusbar-height,44px) + env(safe-area-inset-top));}
+.order-reference-popup>.wm-dialog-statusbar{flex:none;}
+.order-reference-popup>header{top:calc(var(--wdm-statusbar-height,44px) + env(safe-area-inset-top));}
+
+/* 引用模板沿用新建医嘱画板的左右10px、区块12px间距。 */
+.order-template-popup .order-reference-content{padding:12px 10px 0;gap:12px;background:#f3f3f3;}
+.order-template-popup .order-reference-toolbar{padding:8px;background:#fff;border:0;border-radius:4px;gap:8px;}
+.order-template-popup .order-reference-list{background:#fff;}
+.order-template-popup .order-template-detail{padding:0 12px 12px;}
+.order-template-popup>footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+
+/* 新建医嘱复用移动端 NavBar：对称操作区确保标题居中。 */
+.order-create>.wm-mobile-navbar{position:sticky;top:calc(var(--wdm-statusbar-height,44px) + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;height:44px;padding:0 16px;background:var(--wdm-brand);color:#fff;box-sizing:border-box}
+.order-create>.wm-mobile-navbar h2{margin:0;text-align:center;font-size:18px;line-height:26px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.order-create>.wm-mobile-navbar .wm-navbar-back{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;color:inherit;border:0}
+
+/* 引用计数与待开立医嘱保持一致的蓝色数量徽标。 */
+.order-reference-count{display:inline-flex;align-items:center;gap:4px;font-size:16px;line-height:24px;color:#333;white-space:nowrap}
+.order-reference-count [data-reference-count]{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--wdm-brand);color:#fff;font-size:16px;line-height:24px;font-weight:600;box-sizing:border-box}
+
+.order-staged-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:80dvh;padding:0;border:0;border-radius:12px 12px 0 0;background:#fff;overflow:hidden}
+.order-staged-sheet[open]{display:flex;flex-direction:column}
+.order-staged-sheet::backdrop{background:rgba(0,0,0,.6)}
+.order-staged-sheet>header{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;flex:none}
+.order-staged-sheet>header h2{flex:1;margin:0;font-size:18px;font-weight:500;text-align:left}
+.order-staged-sheet>header button{min-height:44px;color:var(--wdm-brand);font-size:16px}
+.order-staged-content{overflow:auto;min-height:0;flex:1;padding:0 16px 12px}
+.order-staged-content .order-cite-card{margin:0;padding:12px 0;border-bottom:1px solid #e7e7e7;border-radius:0}
+.order-staged-content [data-staged-remove]{color:#ff0f0f;font-size:24px;min-width:44px;min-height:44px;border:0;background:transparent}
+.order-staged-sheet>footer{position:static;transform:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e7e7e7;flex:none}
+.order-staged-sheet .order-reference-count b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--wdm-brand);color:white}
+.order-staged-sheet .primary-button{width:auto;margin:0;padding:0 24px;min-height:44px;border-radius:4px}
+.order-reference-popup>footer>[data-reference-staged]{border:0;background:transparent;padding:0;min-height:44px}
+
+/* 共享 Popup 外观用于待录入列表。 */
+.wm-bottom-popup{box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:80dvh;padding:0;border:0;border-radius:12px 12px 0 0;background:#fff;overflow:hidden}
+.wm-bottom-popup[open]{display:flex;flex-direction:column}
+.wm-bottom-popup::backdrop{background:rgba(0,0,0,.6)}
+.wm-bottom-popup>.wm-popup-header{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-bottom:1px solid #e7e7e7;flex:none}
+.wm-popup-header h2{flex:1;margin:0;font-size:18px;line-height:26px;font-weight:500}
+.wm-popup-actions{display:flex;align-items:center;gap:12px}
+.wm-popup-actions button{min-width:44px;min-height:44px;padding:0;color:#4081f7;font-size:16px}
+.wm-popup-actions [data-staged-close]{font-size:24px;color:#999}
+.order-staged-sheet .order-staged-content{padding:0 16px;overscroll-behavior:contain}
+.order-staged-sheet .order-cite-card{padding:16px 0}
+.order-staged-sheet .order-cite-card p{font-size:16px;line-height:24px;margin:0 0 8px}
+.order-staged-sheet .order-cite-card small{font-size:14px;line-height:20px;color:#999}
+.order-staged-sheet [data-staged-remove]{display:grid;place-items:center;line-height:1}
+.order-staged-sheet>footer{min-height:68px;box-sizing:border-box}
+
+/* 待录入列表采用移动端卡片式内容分组。 */
+.order-staged-sheet.wm-bottom-popup{background:#f3f3f3;border-radius:12px 12px 0 0;}
+.order-staged-sheet.wm-bottom-popup>.wm-popup-header{background:#fff;min-height:56px;border-bottom:0;}
+.order-staged-sheet.wm-bottom-popup .order-staged-content{padding:12px 10px;}
+.order-staged-sheet.wm-bottom-popup .order-cite-card{padding:16px;margin:0 0 12px;border:0;border-radius:4px;background:#fff;}
+.order-staged-sheet.wm-bottom-popup .order-cite-card:last-child{margin-bottom:0;}
+.order-staged-sheet.wm-bottom-popup .order-cite-card p{margin:0 0 8px;font-size:16px;line-height:24px;}
+.order-staged-sheet.wm-bottom-popup [data-staged-remove]{width:36px;min-width:36px;height:36px;min-height:36px;background:#fee9e9;color:#ff0f0f;border-radius:4px;font-size:24px;}
+.order-staged-sheet.wm-bottom-popup>footer{background:#fff;border-top:1px solid #e7e7e7;padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+
+/* 参照待开立列表：白色列表、名称与摘要分层、右侧文字操作。 */
+.order-staged-sheet.wm-bottom-popup{background:#fff}
+.order-staged-sheet.wm-bottom-popup>.wm-popup-header{margin:0 16px;padding:0;border-bottom:1px solid #e7e7e7}
+.order-staged-sheet .wm-popup-actions [data-staged-close]{font-size:16px;color:var(--wdm-brand)}
+.order-staged-sheet.wm-bottom-popup .order-staged-content{padding:0 16px}
+.order-staged-sheet.wm-bottom-popup .order-cite-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0;margin:0;border-radius:0;border-bottom:1px solid #e7e7e7}
+.order-staged-name{grid-column:1;font-size:16px;line-height:24px;font-weight:600}
+.order-staged-sheet.wm-bottom-popup .order-cite-card p{grid-column:1;font-size:14px;line-height:21px;color:#666;margin:8px 0 0}
+.order-staged-sheet .order-cite-card>div{grid-column:2;grid-row:1 / 3;align-self:center}
+.order-staged-sheet.wm-bottom-popup [data-staged-remove]{width:auto;min-width:44px;background:transparent;color:var(--wdm-brand);font-size:16px;line-height:24px}
+
+/* 引用历史、模板共用名称与明细两行布局。 */
+.order-reference-popup .order-reference-name{display:block;font-size:16px;line-height:24px;font-weight:600;color:#000;overflow-wrap:anywhere;}
+.order-reference-popup .order-reference-medication .order-reference-summary{display:block;margin:4px 0 8px;font-size:14px;line-height:21px;font-weight:400;color:#666;overflow-wrap:anywhere;}
+
+/* 引用操作使用共享 WmButton 的原生禁用状态。 */
+.order-reference-popup .order-cite-card button:disabled{color:#999;border-color:#e7e7e7;background:#eee;cursor:not-allowed;opacity:1}
+.order-template-popup .order-template-heading{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
+.order-template-popup .order-template-heading h3{flex:1;min-width:0}
+.order-template-popup .order-template-heading [data-cite-all]{flex:none;white-space:nowrap;width:auto;min-width:64px;padding:0 4px;box-sizing:border-box}
+
+/* 引用全部与单项引用统一按钮尺寸。 */
+.order-reference-popup [data-cite-index],
+.order-template-popup .order-template-heading [data-cite-all]{display:inline-flex;align-items:center;justify-content:center;flex:none;width:96px;min-width:96px;height:36px;min-height:36px;padding:0 12px;border:1px solid var(--wdm-brand);border-radius:4px;font-size:16px;line-height:24px;white-space:nowrap;box-sizing:border-box;}
+.order-template-popup .order-template-heading [data-cite-all]:disabled{border-color:#e7e7e7;background:#eee;color:#999;}
+
+.order-reference-popup .order-reference-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.order-reference-popup .order-reference-title .order-reference-name{display:inline;}
+.order-reference-spec{font-size:14px;line-height:21px;color:#666;}
+
+.order-reference-popup .order-cite-card>.order-reference-medication{display:block;width:100%;}
+
+/* 引用历史及模板卡片的操作按钮统一靠右。 */
+.order-reference-popup .order-cite-card>div:not(.order-reference-medication){display:flex;justify-content:flex-end;width:100%;}
+.order-reference-popup .order-cite-card [data-cite-index]{margin-left:auto;}
+
+/* 文字区与右侧引用按钮垂直居中。 */
+.order-reference-popup .order-cite-card{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;column-gap:12px;}
+.order-reference-popup .order-cite-card>.order-reference-medication{min-width:0;width:auto;}
+.order-reference-popup .order-cite-card>div:not(.order-reference-medication){width:auto;align-self:center;}
+.order-reference-popup .order-reference-medication .order-reference-summary{margin-bottom:0;}

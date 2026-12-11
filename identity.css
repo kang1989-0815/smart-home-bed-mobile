@@ -52,3 +52,10 @@
 /* 身份卡片图标与文案间距。 */
 .identity-card{gap:20px}
 @media(max-width:350px){.identity-card{gap:16px}}
+
+/* 身份选择主体整体居中，版权占独立底部空间。 */
+.identity-page{padding:24px 16px;min-height:100dvh}
+.identity-selection{width:100%;margin:auto 0}
+.identity-copyright{margin:0;padding-top:24px;flex-shrink:0}
+@media(max-width:350px){.identity-page{padding:20px 12px}}
+@media(max-height:700px){.identity-page{padding-top:20px}.identity-selection{margin:auto 0}}

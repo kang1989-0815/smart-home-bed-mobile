@@ -1,10 +1,11 @@
 // 项目封装：按用户提供的 winPAD 日期滚轮视觉实现；不冒充官方组件 API。
-export function openDatetimePicker(input){
+export function openDatetimePicker(input,{dateOnly=false,title='选择日期'}={}){
  const initial=new Date(input.value||input.dataset.value);const chosen=Number.isNaN(initial.getTime())?new Date():initial;
  const state={year:chosen.getFullYear(),month:chosen.getMonth()+1,day:chosen.getDate(),hour:chosen.getHours(),minute:chosen.getMinutes()};
+ if(dateOnly){delete state.hour;delete state.minute;}
  const rowHeight=44,pad=n=>String(n).padStart(2,'0');
- const dialog=document.createElement('dialog');dialog.className='wm-datetime-picker winpad-date-picker';dialog.dataset.component='WmDatetimePicker';dialog.setAttribute('aria-label','选择日期');
- dialog.innerHTML='<div class="datetime-toolbar"><button type="button" data-date-cancel>取消</button><h2>选择日期</h2><button type="button" data-date-confirm>完成</button></div><div class="winpad-wheels"><div class="winpad-selection" aria-hidden="true"></div></div>';
+ const dialog=document.createElement('dialog');dialog.className='wm-datetime-picker winpad-date-picker';dialog.dataset.component='WmDatetimePicker';dialog.setAttribute('aria-label',title);if(dateOnly)dialog.classList.add('date-only');
+ dialog.innerHTML=`<div class="datetime-toolbar"><button type="button" data-date-cancel>取消</button><h2>${title}</h2><button type="button" data-date-confirm>完成</button></div><div class="winpad-wheels"><div class="winpad-selection" aria-hidden="true"></div></div>`;
  const wheels=dialog.querySelector('.winpad-wheels'),columns=new Map(),timers=new Map();
  function values(key){if(key==='year')return Array.from({length:101},(_,i)=>2000+i);if(key==='month')return Array.from({length:12},(_,i)=>i+1);if(key==='day')return Array.from({length:new Date(state.year,state.month,0).getDate()},(_,i)=>i+1);return Array.from({length:key==='hour'?24:60},(_,i)=>i);}
  const labels={year:'年',month:'月',day:'日',hour:'时',minute:'分'};
@@ -22,8 +23,8 @@ export function openDatetimePicker(input){
   if(e.target.closest('[data-date-cancel]'))dialog.close();
   if(e.target.closest('[data-date-confirm]')){
    Object.keys(state).forEach(commit);
-   input.value=`${state.year}-${pad(state.month)}-${pad(state.day)}T${pad(state.hour)}:${pad(state.minute)}`;
-   const display=input.parentElement.querySelector('[data-date-display]');if(display)display.textContent=`${state.year}/${pad(state.month)}/${pad(state.day)} ${pad(state.hour)}:${pad(state.minute)}`;
+   input.value=`${state.year}-${pad(state.month)}-${pad(state.day)}${dateOnly?'':`T${pad(state.hour)}:${pad(state.minute)}`}`;
+   const display=input.parentElement.querySelector('[data-date-display]');if(display)display.textContent=`${state.year}/${pad(state.month)}/${pad(state.day)}${dateOnly?'':` ${pad(state.hour)}:${pad(state.minute)}`}`;
    input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));dialog.close();
   }
  });
