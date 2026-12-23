@@ -1,0 +1,14 @@
+/* Win Sketch text Cell 686 × 100; PDF Cell p9, Typography p5. */
+#app .wm-sketch-readonly-cell{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:12px 0;border-bottom:1px solid #e7e7e7;background:#fff;font-size:16px;line-height:24px;box-sizing:border-box;}
+#app .wm-sketch-readonly-cell:last-child{border-bottom:0;}
+#app .wm-sketch-readonly-cell>dt{flex:0 0 auto;max-width:40%;margin:0;color:#666;font-size:16px;font-weight:400;line-height:24px;}
+#app .wm-sketch-readonly-cell>dd{flex:1;min-width:0;margin:0;color:#000;font-size:16px;font-weight:400;line-height:24px;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;}
+
+.wm-sketch-tag{display:inline-flex;align-items:center;min-height:22px;padding:1px 6px;border-radius:3px;font-size:14px;line-height:20px;font-weight:400;white-space:normal;text-align:left;}
+.wm-sketch-tag.info{background:#e9f3fe;color:#0075f5;}.wm-sketch-tag.success{background:#e5f9f1;color:#0e8f65;}.wm-sketch-tag.warning{background:#fff5e7;color:#d78a26;}.wm-sketch-tag.danger{background:#fee9e9;color:#ff0f0f;}
+.wm-sketch-timeline{list-style:none;margin:16px 0 0;padding:0;}
+.wm-timeline-node{position:relative;display:flex;gap:12px;min-height:64px;padding:0 0 20px;}
+.wm-timeline-node:not(:last-child)::before{content:'';position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:#dbe1ed;}
+.wm-timeline-dot{position:relative;z-index:1;flex:0 0 9px;width:9px;height:9px;margin-top:7px;border-radius:50%;background:#8599c0;}
+.wm-timeline-node.is-current .wm-timeline-dot{background:#0075f5;box-shadow:0 0 0 3px #e9f3fe;}
+.wm-timeline-copy{flex:1;min-width:0;}.wm-timeline-copy strong{font-size:16px;line-height:24px;font-weight:500;color:#333;}.wm-timeline-copy p{font-size:14px;line-height:20px;color:#999;margin:6px 0 0;overflow-wrap:anywhere;}.wm-timeline-copy .wm-timeline-description{color:#666;}.wm-timeline-node:last-child{min-height:0;padding-bottom:0;}

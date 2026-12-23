@@ -128,7 +128,7 @@
 
 /* WinDesign Mobile 项目封装：Cell p9 / Checkbox p16 / Input p19 / Picker p22 / Stepper p28. */
 .herb-header .herb-cell{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;border-bottom:1px solid #e7e7e7;font-size:16px;line-height:24px}
-.herb-field-label{position:relative;flex:none}.herb-field-label .wm-required{position:absolute;right:100%;margin-right:4px;color:#ff0f0f}
+.herb-field-label{display:inline-flex;align-items:center;gap:4px;flex:none}.herb-field-label .wm-required{position:static;order:1;margin:0;color:#ff0f0f}
 .herb-header .herb-picker-trigger{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:1;min-width:0;min-height:48px;text-align:right;font:inherit;color:#000;background:transparent;border:0}.herb-picker-trigger.is-placeholder{color:#999}.herb-picker-trigger svg{width:16px;height:16px;flex:none;fill:none;stroke:#999;stroke-width:1.7}
 .herb-header .herb-stepper{display:flex;align-items:center;gap:2px}.herb-stepper button{width:36px;height:36px;border:0;border-radius:4px;background:#f3f3f3;color:#000;font-size:22px}.herb-stepper button:disabled{color:#c9c9c9;background:#fafbfd}.herb-header .herb-stepper input{width:48px;min-height:36px;margin:0;text-align:center;background:#f3f3f3;border-radius:4px;appearance:textfield;-moz-appearance:textfield}.herb-stepper input::-webkit-inner-spin-button{appearance:none}.herb-stepper small{color:#666;font-size:14px;margin-left:6px}
 .herb-checkbox-group{display:flex;gap:20px}.herb-checkbox{position:relative;display:flex;align-items:center;gap:6px;min-height:48px;cursor:pointer}.herb-header .herb-checkbox input{position:absolute;opacity:0;width:100%;height:100%;margin:0}.herb-checkbox-icon{width:20px;height:20px;box-sizing:border-box;border:1px solid #c9c9c9;border-radius:3px;pointer-events:none}.herb-checkbox input:checked+.herb-checkbox-icon{background:#4081f7;border-color:#4081f7}.herb-checkbox input:checked+.herb-checkbox-icon:after{content:'';display:block;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(6px,2px) rotate(45deg)}.herb-checkbox input:focus-visible+.herb-checkbox-icon{outline:2px solid #4081f7;outline-offset:3px}
@@ -321,3 +321,50 @@ dialog>.wm-dialog-statusbar{position:sticky;top:0;z-index:40;box-sizing:border-b
 .order-reference-popup .order-cite-card>.order-reference-medication{min-width:0;width:auto;}
 .order-reference-popup .order-cite-card>div:not(.order-reference-medication){width:auto;align-self:center;}
 .order-reference-popup .order-reference-medication .order-reference-summary{margin-bottom:0;}
+
+.herbal-results .herbal-search-status{margin:0;padding:16px;text-align:center;font-size:14px;line-height:22px;color:#999;background:#fff;}
+
+dialog.herbal-item-sheet{padding:0;width:min(100%,480px);max-height:85dvh;overflow:auto;border:0;border-radius:12px 12px 0 0;}
+dialog.herbal-item-sheet>.herbal-card{margin:0;padding:0 16px 16px;}
+dialog.herbal-item-sheet .herbal-card>h3{padding:16px 0 0;margin:0;}
+dialog.herbal-item-sheet [data-herbal-add]{width:100%;min-height:44px;margin-top:12px;}
+
+dialog.herbal-item-sheet>header{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border-bottom:1px solid #e7e7e7;}
+dialog.herbal-item-sheet>header h2{margin:0;font-size:18px;line-height:26px;font-weight:500;}
+dialog.herbal-item-sheet>header button{min-height:44px;}
+dialog.herbal-item-sheet [data-herbal-add]{position:sticky;bottom:0;}
+/* 按用户参考图使用左侧方括号连接，同组保持单张卡片。 */
+#app .order-group-card{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:16px;background:#fff;}
+.order-group-bracket{position:relative;min-width:0;padding-left:16px;}
+.order-group-bracket::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:9px;border:solid #4081f7;border-width:1px 0 1px 1px;pointer-events:none;}
+.order-group-heading{display:flex;align-items:center;gap:8px;color:#999;font-size:12px;line-height:18px;margin-bottom:8px;}
+.order-group-tag{background:#e9f3fe;color:#0075f5;padding:1px 5px;border-radius:3px;}
+.order-group-member{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;}
+.order-group-member p{margin:0;color:#333;font-size:16px;line-height:24px;overflow-wrap:anywhere;}
+.order-group-member small{grid-column:1/-1;font-size:14px;color:#999;}
+.order-group-meta{grid-column:2;margin:0!important;}
+.order-basket-group{background:#fff;margin:12px 0;padding:12px;border-radius:4px;}
+.order-basket-group.is-grouped{border:1px solid #e7e7e7;}
+dialog .order-basket-group .order-basket-row{display:flex;gap:10px;align-items:center;padding:12px 0;}
+.order-basket-copy{flex:1;min-width:0;}.order-basket-copy p{font-size:14px;line-height:22px;color:#666;margin:4px 0 0;}
+.order-basket-actions{display:flex;flex-direction:column;flex-shrink:0;}
+.order-basket-actions button{min-height:36px;}
+
+/* Keep row actions anchored to the trailing edge, overriding generic row flex. */
+dialog.order-basket-sheet .order-basket-row>.order-basket-copy{flex:1 1 0;min-width:0;}
+dialog.order-basket-sheet .order-basket-row>.order-basket-actions{flex:0 0 auto;margin-left:auto;align-items:flex-end;}
+dialog.order-basket-sheet .order-basket-actions button{padding-left:8px;padding-right:0;text-align:right;}
+.order-basket-feedback{flex:none;margin:0;padding:10px 16px;background:#fff2f0;color:var(--wdm-danger,#f56c6c);font-size:14px;line-height:22px;}
+.order-basket-feedback[hidden]{display:none;}
+/* Align selection with the name line; connect first and last checkbox centres. */
+dialog.order-basket-sheet .order-basket-group .order-basket-row{align-items:flex-start;position:relative;}
+dialog.order-basket-sheet .order-basket-row>label{flex:0 0 20px;display:flex;align-items:center;justify-content:center;height:24px;margin:0;}
+dialog.order-basket-sheet .order-basket-row>label input{margin:0;}
+dialog.order-basket-sheet .order-basket-copy strong{display:block;line-height:24px;}
+dialog.order-basket-sheet .order-group-bracket::before{display:none;}
+dialog.order-basket-sheet .order-group-bracket>.order-basket-row::before{content:'';position:absolute;left:-16px;top:24px;bottom:-24px;border-left:1px solid #4081f7;pointer-events:none;}
+dialog.order-basket-sheet .order-group-bracket>.order-basket-row:last-child::before{bottom:auto;height:0;}
+dialog.order-basket-sheet .order-group-bracket>.order-basket-row:first-child::after,dialog.order-basket-sheet .order-group-bracket>.order-basket-row:last-child::after{content:'';position:absolute;left:-16px;top:24px;width:9px;border-top:1px solid #4081f7;pointer-events:none;}
+
+/* Keep the original prescribed-order blue surface. */
+#app .order-card.order-prescribed{background:#e9f3fe;}

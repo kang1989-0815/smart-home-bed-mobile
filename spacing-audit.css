@@ -96,3 +96,7 @@
 .patient-detail-page .order-filter[aria-checked=true] .order-switch-track::before{transform:translateX(20px);}
 .patient-detail-page .wm-input-field{min-height:50px;box-sizing:border-box;}
 .patient-detail-page .primary-button{border-radius:4px;font-size:16px;min-height:44px;}
+
+/* WmEmpty already provides the illustration; suppress legacy decorative duplicates. */
+[data-component="WmEmpty"].wm-empty>.wm-icon,[data-component="WmEmpty"].wm-empty>svg,[data-component="WmEmpty"].wm-empty>.wm-empty-symbol{display:none}
+[data-component="WmEmpty"].wm-empty:has(>img)::before{display:none}

@@ -1,0 +1,17 @@
+/* 项目封装的列表结束提示，采用移动端辅助文字层级。 */
+#app .wm-list-end,
+dialog .wm-list-end {
+ display: block;
+ flex: 0 0 auto;
+ grid-column: 1 / -1;
+ width: 100%;
+ box-sizing: border-box;
+ margin: 0;
+ padding: 16px 12px 20px;
+ color: #999;
+ font: 400 14px/22px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+ text-align: center;
+ white-space: nowrap;
+ background: transparent;
+ border: 0;
+}

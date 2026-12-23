@@ -1,0 +1,355 @@
+/* Win Mobile V2.1: Cell p9, Button p7, Badge p42, NavBar p60. CSS units = design / 2. */
+.wb-page{min-height:calc(100dvh - 24px);padding-bottom:calc(76px + env(safe-area-inset-bottom));background:#f3f5f9;color:#333;}
+.wb-nav{height:44px;background:var(--wdm-brand);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 16px;position:relative;}
+.wb-nav h1{font-size:18px;line-height:26px;font-weight:500;}
+.wb-nav>button{position:absolute;right:12px;display:flex;align-items:center;gap:4px;min-height:40px;font-size:14px;color:white;}
+.wb-nav .wm-icon{width:16px;height:16px;}
+.wb-content{padding:12px 10px 16px;}
+.wb-greeting{padding:8px 6px 20px;}
+.wb-greeting h2{font-size:20px;line-height:28px;font-weight:500;margin:0 0 6px;}
+.wb-greeting p{font-size:14px;color:#999;line-height:20px;}
+.wb-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;}
+.wb-section-heading h2,.wb-card>h2{font-size:16px;line-height:24px;font-weight:500;margin:0;}
+.wb-section-heading>span{font-size:14px;color:#999;}
+.wb-entry-list{border-radius:4px;background:white;padding:0 16px;}
+.wb-entry{display:flex;align-items:center;gap:12px;width:100%;min-height:84px;padding:14px 0;text-align:left;border-bottom:1px solid #e7e7e7;}
+.wb-entry:last-child{border-bottom:0;}
+.wb-entry-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:4px;background:#e9f3fe;color:var(--wdm-brand);}
+.wb-entry-icon.cancellations{background:#fff5e7;color:#d78a26;}.wb-entry-icon.messages{background:#e5f9f1;color:#0e8f65;}
+.wb-entry-icon .wm-icon{width:22px;height:22px;}
+.wb-entry-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
+.wb-entry-copy strong{font-size:16px;line-height:24px;font-weight:500;}
+.wb-entry-copy small{font-size:14px;line-height:20px;color:#999;overflow-wrap:anywhere;}
+.wb-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:12px;line-height:20px;background:#ff0f0f;color:white;flex:none;}
+.wb-badge.quiet{background:#f3f5f9;color:#999;}
+.wb-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;color:#8599c0;}
+.wb-chevron .wm-icon{width:20px;height:20px;transform:rotate(-90deg);}
+.wb-tabs{display:flex;background:white;border-bottom:1px solid #e7e7e7;}
+.wb-tabs>button{flex:1;min-width:0;min-height:44px;padding:0 8px;font-size:16px;line-height:24px;color:#666;position:relative;}
+.wb-tabs>button[aria-selected=true]{color:var(--wdm-brand);font-weight:500;}
+.wb-tabs>button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:var(--wdm-brand);}
+.wb-count{font-size:14px;line-height:20px;color:#999;margin:12px 6px;}
+.wb-record{background:white;border-radius:4px;padding:12px 16px;margin:0 0 10px;}
+.wb-record-open{display:block;width:100%;padding:0;text-align:left;}
+.wb-patient-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+.wb-page .avatar{flex:0 0 40px;width:40px;height:40px;margin:0;}
+.wb-patient-top strong{font-size:18px;line-height:26px;font-weight:500;}
+.wb-patient-top>span:not(.avatar):not(.wb-tag):not(.wb-chevron){font-size:14px;color:#666;}
+.wb-patient-top .wb-tag{margin-left:auto;}
+.wb-tag{display:inline-flex;align-items:center;min-height:20px;padding:0 6px;line-height:20px;font-size:12px;border-radius:3px;color:#d78a26;background:#fff5e7;}
+.wb-tag.success{color:#0e8f65;background:#e5f9f1;}.wb-tag.danger{color:#ff0f0f;background:#fff0f0;}
+.wb-record-meta{display:block;font-size:14px;line-height:22px;color:#666;margin-top:4px;overflow-wrap:anywhere;}
+.wb-record-actions{display:flex;justify-content:flex-end;border-top:1px solid #e7e7e7;margin-top:10px;padding-top:8px;}
+.wb-outline{border:1px solid var(--wdm-brand);background:white;color:var(--wdm-brand);border-radius:4px;padding:0 12px;min-height:32px;font-size:14px;}
+.wb-danger{border-color:#ff0f0f;color:#ff0f0f;}
+.wb-card{background:white;border-radius:4px;padding:16px;margin-bottom:12px;}
+.wb-content>[data-component=WmPatientBanner]{margin:0 0 12px;padding:12px 16px;border-radius:4px;}
+.wb-card dl{margin:8px 0 0;}
+.wb-card .info-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;min-height:44px;padding:10px 0;border-bottom:1px solid #e7e7e7;font-size:16px;line-height:24px;}
+.wb-card .info-row:last-child{border-bottom:0;}
+.wb-card dt{flex:none;color:#666;}.wb-card dd{margin:0;text-align:right;overflow-wrap:anywhere;}
+.wb-field{display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:24px;}
+.wb-field textarea{width:100%;min-height:100px;border:0;background:#f3f5f9;border-radius:4px;padding:12px;font:inherit;resize:vertical;}
+.wb-muted{color:#999;font-size:14px;margin-top:12px;}.wb-history{padding:12px 0;border-bottom:1px solid #eee;}.wb-history:last-child{border-bottom:0;}.wb-history strong{font-size:16px;font-weight:500;}.wb-history p{font-size:14px;color:#999;line-height:22px;margin-top:4px;}
+.wb-empty{display:flex;align-items:center;flex-direction:column;gap:10px;padding:48px 16px;color:#999;text-align:center;}
+.wb-empty>.wm-icon{width:44px;height:44px;color:#b2cdfc;}.wb-empty strong{font-size:16px;font-weight:400;}.wb-empty p{font-size:14px;line-height:22px;}
+.wb-dual-actions{display:flex;gap:16px;}.wb-dual-actions>button{flex:1;min-width:0;height:44px;min-height:44px;font-size:16px;margin:0;}.wb-page .primary-button{min-height:44px;}
+.wb-error{font-size:14px;line-height:22px;color:#ff0f0f;}.wb-error:not(:empty){margin:10px 0;}
+.wb-conversations{margin-top:12px;background:white;border-radius:4px;padding:0 16px;}
+.wb-conversation{display:flex;align-items:center;width:100%;gap:10px;padding:14px 0;border-bottom:1px solid #eee;text-align:left;}.wb-conversation:last-child{border-bottom:0;}
+.wb-conversation-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;}.wb-conversation-copy strong{font-size:16px;font-weight:500;}.wb-conversation-copy small,.wb-conversation-copy>span{font-size:14px;color:#999;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.wb-chat-page{padding-bottom:calc(100px + env(safe-area-inset-bottom));}.wb-chat-context{padding:8px 16px;background:white;text-align:center;font-size:14px;color:#999;}
+.wb-chat-messages{padding:16px 12px;}.wb-message{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:16px;}.wb-message small{font-size:12px;line-height:18px;color:#999;margin-bottom:6px;}.wb-message p{max-width:88%;background:#fff;border-radius:4px;padding:10px 12px;font-size:16px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;}.wb-message.is-mine{align-items:flex-end;}.wb-message.is-mine p{background:#e9f3fe;color:#333;}
+.wb-chat-compose{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:12px 10px calc(12px + env(safe-area-inset-bottom));background:white;border-top:1px solid #e7e7e7;z-index:20;}
+.wb-chat-compose textarea{flex:1;min-width:0;min-height:44px;max-height:120px;resize:vertical;padding:10px;border:0;border-radius:4px;background:#f3f5f9;font-size:16px;line-height:24px;}.wb-chat-compose .primary-button{width:auto;padding:0 16px;margin:0;height:44px;}.wb-chat-compose .wb-error{width:100%;}
+.wb-account-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;border:0;border-radius:12px 12px 0 0;background:white;padding:8px 16px calc(16px + env(safe-area-inset-bottom));}.wb-account-dialog::backdrop{background:#0009;}.wb-account-dialog h2{font-size:18px;font-weight:500;line-height:26px;text-align:center;padding:12px 0;}.wb-account-dialog>button{display:block;width:100%;min-height:50px;border-top:1px solid #eee;font-size:16px;}.wb-account-dialog [data-account-logout]{color:#ff0f0f;}
+@media(max-width:360px){.wb-entry-list{padding-inline:12px;}.wb-entry{gap:8px;}.wb-patient-top{gap:4px;}.wb-record{padding:12px;}.wb-patient-top strong{font-size:16px;}.wb-dual-actions{gap:12px;}}
+
+/* Greeting card shares the task group's edges and inset. */
+.wb-greeting{background:#fff;border-radius:4px;padding:16px;margin:0 0 16px;}
+
+.wb-account-actions{margin-top:16px;padding:0 16px;background:#fff;border-radius:4px;}
+.wb-account-actions>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:12px 0;border-bottom:1px solid #e7e7e7;text-align:left;font-size:16px;line-height:24px;}
+.wb-account-actions>button:last-child{border-bottom:0;color:#ff0f0f;}
+
+.wb-account-actions>button{justify-content:center;text-align:center;}
+
+.wb-search-panel{padding:12px 16px;background:#fff;border-radius:4px;}
+
+/* Bed application cards mirror the original list's field hierarchy. */
+.wb-application-card{position:relative;}
+.wb-application-open{display:block;width:100%;padding:0;text-align:left;}
+.wb-application-top{display:flex;align-items:center;gap:8px;min-height:26px;margin-bottom:6px;}
+.wb-application-top>strong{font-size:18px;line-height:26px;font-weight:500;}
+.wb-application-top>span:not(.wb-tag){font-size:14px;color:#666;}
+.wb-application-top>.wb-tag{margin-left:auto;flex:none;}
+.wb-application-summary{display:flex;align-items:center;gap:8px;min-height:24px;min-width:0;}
+.wb-application-summary.has-claim{padding-right:92px;}
+.wb-application-type{flex:none;max-width:58%;padding:0 6px;border-radius:3px;background:#e5f9f1;color:#0e8f65;font-size:14px;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wb-application-description{flex:1;min-width:0;font-size:14px;line-height:22px;color:#666;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.wb-application-meta{display:block;margin-top:4px;font-size:14px;line-height:22px;color:#999;overflow-wrap:anywhere;}
+.wb-application-claim{position:absolute;right:16px;top:43px;min-height:32px;padding:0;font-size:14px;line-height:22px;color:var(--wdm-brand);background:none;}
+@media(max-width:360px){.wb-application-claim{right:12px;}.wb-application-top>strong{font-size:16px;}.wb-application-summary{gap:4px;}.wb-application-summary.has-claim{padding-right:86px;}.wb-application-type{max-width:66%;font-size:12px;}}
+
+.wb-application-top{min-height:36px;}
+.wb-page .wb-application-avatar{width:32px;height:32px;flex:0 0 32px;}
+.wb-application-card .wb-application-claim{top:53px;}
+
+/* Application action stays aligned with the summary row without absolute offsets. */
+.wb-application-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:4px;}
+.wb-application-card>.wb-application-open{display:contents;}
+.wb-application-top{grid-column:1 / -1;margin-bottom:2px;}
+.wb-application-summary{grid-column:1;grid-row:2;}
+.wb-application-card:not(.has-action) .wb-application-summary{grid-column:1 / -1;}
+.wb-application-meta{grid-column:1 / -1;grid-row:3;margin-top:0;}
+.wb-application-card .wb-application-claim{position:static;grid-column:2;grid-row:2;align-self:center;min-height:32px;padding:0 4px;border:0;border-radius:4px;background:transparent;color:var(--wdm-brand);font-size:14px;font-weight:500;line-height:22px;white-space:nowrap;}
+.wb-application-card>.wb-application-open:focus-visible .wb-application-top{outline:2px solid var(--wdm-brand);outline-offset:2px;}
+
+/* Patient header and separate application action row. */
+.wb-application-card{grid-template-columns:minmax(0,1fr);row-gap:2px;}
+.wb-application-top{grid-column:1;min-height:44px;gap:6px;margin-bottom:0;flex-wrap:wrap;}
+.wb-page .wb-application-avatar{width:40px;height:40px;flex:0 0 40px;}
+.wb-application-top>.wb-application-type{max-width:none;font-size:12px;line-height:20px;}
+.wb-application-card .wb-application-summary{grid-column:1;grid-row:2;min-height:22px;padding:0;}
+.wb-application-description{white-space:nowrap;}
+.wb-application-meta{grid-column:1;grid-row:3;}
+.wb-application-card .wb-application-claim{grid-column:1;grid-row:4;justify-self:end;margin-top:8px;min-height:32px;padding:0 12px;border:1px solid var(--wdm-brand);border-radius:4px;background:var(--wdm-brand);color:#fff;font-size:14px;line-height:22px;font-weight:400;}
+@media(max-width:360px){.wb-application-top{gap:4px;}.wb-application-top>.wb-application-type{padding-inline:4px;font-size:11px;}.wb-application-top>span:not(.wb-tag):not(.wb-application-type):not(.avatar){font-size:12px;}}
+
+/* Summary sits beneath the name; divide the secondary action from the content. */
+.wb-application-card .wb-application-summary{margin-left:46px;margin-top:-8px;min-height:22px;}
+.wb-application-card.has-action::after{content:'';grid-column:1;grid-row:4;display:block;height:1px;background:#e7e7e7;margin-top:8px;}
+.wb-application-card .wb-application-claim{grid-row:5;margin-top:6px;background:#fff;color:var(--wdm-brand);border:1px solid var(--wdm-brand);}
+@media(max-width:360px){.wb-application-card .wb-application-summary{margin-left:44px;}}
+
+.wb-application-card .wb-application-meta{margin-left:46px;}
+@media(max-width:360px){.wb-application-card .wb-application-meta{margin-left:44px;}}
+
+/* Avatar spans the name and description rows and centers against both. */
+.wb-application-card{grid-template-columns:40px minmax(0,1fr);column-gap:6px;row-gap:2px;}
+.wb-application-top{display:contents;}
+.wb-page .wb-application-avatar{grid-column:1;grid-row:1 / 3;align-self:center;justify-self:start;width:40px;height:40px;}
+.wb-application-top>strong,.wb-application-top>span:not(.avatar){grid-row:1;}
+.wb-application-card>.wb-application-open{display:contents;}
+.wb-application-card .wb-application-summary{grid-column:2;grid-row:2;margin:0;}
+.wb-application-card .wb-application-meta{grid-column:2;grid-row:3;margin-left:0;}
+.wb-application-card.has-action::after{grid-column:1 / -1;}
+.wb-application-card .wb-application-claim{grid-column:1 / -1;}
+
+.wb-application-card .wb-application-top{display:flex;grid-column:2;grid-row:1;align-items:center;min-height:26px;gap:6px;margin:0;flex-wrap:wrap;}
+.wb-application-top>strong,.wb-application-top>span:not(.avatar){grid-row:auto;}
+
+.wb-application-card{grid-template-columns:48px minmax(0,1fr);column-gap:8px;}
+.wb-page .wb-application-avatar{width:48px;height:48px;flex-basis:48px;}
+
+.wb-application-description-full{font-size:16px;line-height:24px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.wb-review-nodes{list-style:none;padding:0 0 0 16px;margin:12px 0 0;border-left:1px solid #dbe1ed;}
+.wb-review-nodes .wb-history{position:relative;}.wb-review-nodes .wb-history::before{content:'';position:absolute;left:-21px;top:18px;width:8px;height:8px;background:var(--wdm-brand);border-radius:50%;}
+.wb-approval-footer{position:fixed;bottom:calc(54px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:16px;width:min(100%,480px);padding:12px 16px;background:#fff;border-top:1px solid #e7e7e7;z-index:15;}
+.wb-approval-footer>button{flex:1;min-width:0;min-height:44px;height:44px;margin:0;font-size:18px;border-radius:4px;}.wb-application-detail{padding-bottom:84px;}
+.wb-review-dialog{width:min(calc(100% - 40px),360px);max-height:85dvh;overflow:auto;border:0;border-radius:8px;padding:20px;background:#fff;}.wb-review-dialog::backdrop{background:#0009;}.wb-review-dialog h2{font-size:18px;text-align:center;margin:0 0 16px;}.wb-review-dialog .wb-dual-actions{margin-top:16px;}
+
+/* Shared approval/rejection width; long form scrolls within fixed actions. */
+.wb-review-dialog{width:min(calc(100vw - 40px),400px);max-width:calc(100vw - 40px);max-height:85dvh;padding:0;border-radius:8px;overflow:hidden;box-sizing:border-box;}
+.wb-review-dialog>form{display:flex;flex-direction:column;max-height:85dvh;min-height:0;}
+.wb-review-dialog h2{flex:none;margin:0;padding:20px 24px 16px;font-size:18px;line-height:26px;border-bottom:1px solid #e7e7e7;}
+.wb-review-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 24px;}
+.wb-review-dialog .wb-dual-actions{flex:none;margin:0;padding:12px 24px;border-top:1px solid #e7e7e7;gap:16px;background:#fff;}
+.wb-review-dialog .wb-dual-actions>button{height:44px;min-height:44px;font-size:16px;}
+.wb-review-group{border:0;padding:0;margin:0 0 20px;min-width:0;}
+.wb-review-group legend{font-size:16px;line-height:24px;margin-bottom:8px;padding:0;}.wb-required{color:#ff0f0f;}
+.wb-review-choice{display:flex;align-items:flex-start;gap:8px;min-height:36px;padding:6px 0;font-size:14px;line-height:22px;}
+.wb-review-choice input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--wdm-brand);}
+.wb-review-dialog .wb-field{margin-bottom:16px;}.wb-review-dialog input.wm-mobile-input{min-height:36px;width:100%;padding:8px 10px;border:0;border-radius:4px;background:#f3f5f9;font-size:16px;box-sizing:border-box;}
+.wb-review-count{margin-top:-12px;text-align:right;font-size:12px;color:#999;line-height:18px;}
+
+/* Approval and rejection bottom sheets match the mobile page width. */
+.wb-review-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;max-height:85dvh;border-radius:12px 12px 0 0;padding:0;}
+.wb-review-dialog .wb-dual-actions{padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+
+/* Stable card layout: avoid display:contents and accumulated row overrides. */
+#app .wb-application-card{display:block;}
+#app .wb-application-card>.wb-application-open{display:grid;width:100%;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:8px;row-gap:4px;padding:0;text-align:left;}
+#app .wb-application-open>.wb-application-avatar{grid-column:1;grid-row:1 / 3;align-self:center;width:48px;height:48px;margin:0;}
+#app .wb-application-open>.wb-application-top{display:flex;grid-column:2;grid-row:1;align-items:center;flex-wrap:wrap;min-height:24px;gap:4px 6px;margin:0;}
+#app .wb-application-open>.wb-application-summary{display:block;grid-column:2;grid-row:2;min-width:0;min-height:22px;margin:0;padding:0;}
+#app .wb-application-summary>.wb-application-description{display:block;min-width:0;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#app .wb-application-open>.wb-application-meta{display:block;grid-column:2;grid-row:3;margin:0;line-height:22px;}
+#app .wb-application-card.has-action::after{display:none;}
+#app .wb-application-card>.wb-application-claim{display:block;position:static;width:max-content;margin:10px 0 0 auto;}
+#app .wb-application-card.has-action>.wb-application-open{border-bottom:1px solid #e7e7e7;padding-bottom:10px;}
+
+.wb-tab-count{display:inline-block;margin-left:6px;font-size:14px;font-weight:400;line-height:20px;}
+.wb-approval-list{margin-top:12px;}
+
+.wb-filter-panel{background:#fff;}
+.wb-filter-panel>.wb-search-panel{border-radius:0;padding:12px 16px;}
+.wb-filter-panel+.wb-content .wb-approval-list{margin-top:0;}
+
+.wm-sketch-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-height:280px;padding:32px 16px;text-align:center;}
+.wm-sketch-empty>img{display:block;width:160px;max-width:100%;height:auto;aspect-ratio:5 / 6;object-fit:contain;flex-shrink:0;}
+.wm-sketch-empty>strong{font-size:16px;line-height:24px;font-weight:400;color:#666;}
+.wm-sketch-empty>p{font-size:14px;line-height:20px;color:#999;margin:0;}
+
+/* Secondary scope tabs follow the supplied filled-tab reference. */
+.wb-secondary-tabs{padding:8px 16px 0;background:#fff;}
+.wb-secondary-tabs>.wb-tabs{padding:0;background:#fff;border:0;border-radius:0;gap:16px;}
+.wb-secondary-tabs .wb-tabs>button{min-height:32px;padding:4px 8px;border:0;border-radius:3px;background:#f3f5f9;font-size:14px;line-height:24px;font-weight:400;color:#666;box-shadow:none;}
+.wb-secondary-tabs .wb-tabs>button[aria-selected=true]{background:#e8f3ff;color:var(--wdm-brand);font-weight:400;box-shadow:none;}
+.wb-secondary-tabs .wb-tabs>button[aria-selected=true]::after{display:none;}
+.wb-filter-panel>.wb-secondary-tabs+.wb-search-panel{padding:8px 16px 12px;}
+
+.wb-discharge-separator{display:inline-block;padding-inline:6px;color:#8599c0;}
+.wb-discharged-card .wb-patient-top{margin-bottom:6px;}
+
+/* Completed discharges use the source system's full-width bottom detail sheet. */
+.wb-discharge-sync{font-size:14px;line-height:22px;color:#999;margin:0;padding:0 6px 8px;}
+
+/* Discharged cards use one secondary text tier, with no extra record tag. */
+#app .wb-discharged-card .wb-application-open{row-gap:4px;}
+#app .wb-discharged-card .wb-application-description,#app .wb-discharged-card .wb-application-meta{font-size:14px;line-height:22px;color:#666;font-weight:400;}
+#app .wb-discharged-card .wb-application-meta{display:flex;flex-direction:column;gap:4px;margin:0;}
+#app .wb-discharged-card .wb-application-meta>span{display:block;}
+
+#app .wb-discharged-card .wb-application-meta{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:12px;row-gap:2px;}
+#app .wb-discharged-card .wb-application-meta>span{white-space:nowrap;}
+
+#app .wb-discharged-card .wb-application-meta{column-gap:0;}
+#app .wb-discharged-card .wb-application-meta>span+span{display:inline-flex;align-items:center;}
+#app .wb-discharged-card .wb-application-meta>span+span::before{content:'';display:inline-block;width:1px;height:12px;margin:0 12px;background:#dbe1ed;flex:none;}
+
+/* Both metadata rows use identical drawn separators. */
+#app .wb-discharged-card .wb-discharge-separator{display:inline-block;width:1px;height:12px;margin:0 12px;padding:0;background:#dbe1ed;vertical-align:middle;}
+#app .wb-discharged-card .wb-application-meta>span+span::before{width:1px;height:12px;margin:0 12px;background:#dbe1ed;}
+
+/* Keep the discharge detail affordance beside the status tag. */
+/* Drill-down icons align with the full content area, independent of text rows. */
+#app .wb-discharged-card>.wb-application-open{grid-template-columns:48px minmax(0,1fr) 20px;}
+#app .wb-discharged-card .wb-application-open>.wb-chevron{display:inline-flex;grid-column:3;grid-row:1 / 4;align-self:center;align-items:center;justify-content:center;width:20px;height:20px;color:#8599c0;}
+.wb-entry>.wb-chevron,.wb-conversation>.wb-chevron{align-self:center;width:20px;height:20px;}
+.wb-record-open{position:relative;padding-right:28px;}
+.wb-record-open .wb-chevron{position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px;}
+
+.wb-cancellation-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;}
+.wb-cancellation-actions>.wb-outline{line-height:22px;font-weight:400;}
+
+/* Patient metadata shares one line; the latest message occupies its own row. */
+.wb-conversation-copy>.wb-conversation-info{display:flex;align-items:baseline;gap:8px;min-width:0;color:#666;line-height:24px;}
+.wb-conversation-info>strong{flex:none;color:#333;white-space:nowrap;}
+.wb-conversation-info>small{flex:1;min-width:0;color:#666;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:22px;}
+.wb-conversation-copy>.wb-conversation-preview{display:block;line-height:22px;color:#999;}
+
+.wb-communication-content>.wb-conversations{margin-top:0;}
+
+.wb-cancel-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;border:1px solid #dbe1ed;border-radius:4px;padding:8px 12px;background:#fff;font-size:16px;line-height:24px;text-align:left;}.wb-cancel-trigger .wm-icon{flex:none;color:#8599c0;}.wb-cancel-warning{padding:12px;border-radius:4px;background:#fff5e7;color:#a36110;font-size:14px;line-height:22px;margin:0 0 12px;}.wb-cancel-count{text-align:right;color:#999;font-size:14px;margin:4px 0 0;}.wb-cancel-actions{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;}.wb-cancel-actions>button{flex:1;min-height:44px;margin:0;padding:8px;font-size:14px;line-height:22px;}.wb-cancel-actions>button:disabled{opacity:.45;cursor:not-allowed;}
+
+.wb-cancel-application-fields>dl{margin-top:0;}
+
+.wb-cancel-field{gap:8px;}
+.wb-cancel-label{display:flex;align-items:center;gap:4px;color:#666;line-height:24px;}
+.wb-cancel-label>.wb-danger{display:inline;color:#ff0f0f;}
+.wb-cancel-trigger{box-sizing:border-box;}
+.wb-cancel-field+.wb-field{margin-top:12px;}
+
+/* Discharge form: labels and controls share a row. */
+.wb-cancel-field{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;column-gap:12px;row-gap:0;}
+.wb-cancel-field+.wb-cancel-field{margin-top:16px;}
+.wb-cancel-field .wb-cancel-label{white-space:nowrap;}
+.wb-cancel-field .wb-cancel-trigger{min-width:0;font-size:16px;line-height:24px;}
+.wb-cancel-field .wb-cancel-trigger>span{min-width:0;overflow-wrap:anywhere;}
+.wb-cancel-readonly{color:#333;background:#f3f5f9;}
+@media(max-width:360px){.wb-cancel-field{grid-template-columns:76px minmax(0,1fr);column-gap:8px;}.wb-cancel-field .wb-cancel-trigger{padding-inline:8px;font-size:14px;gap:6px;}}
+
+/* Discharge review actions: consistent sizing and a wider primary action. */
+.wb-cancel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.wb-cancel-actions>button{box-sizing:border-box;min-width:0;height:44px;min-height:44px;padding:0 8px;border-radius:4px;font-size:16px;font-weight:400;line-height:24px;white-space:nowrap;}
+.wb-cancel-actions>button:disabled{opacity:1;background:#f3f5f9;border:1px solid #e7e7e7;color:#b7bfce;cursor:not-allowed;box-shadow:none;}
+@media(max-width:360px){.wb-cancel-actions{gap:8px;}.wb-cancel-actions>button{padding-inline:4px;font-size:14px;}}
+
+.wb-cancel-actions>.wb-outline{background:#fff;border-width:1px;border-style:solid;box-shadow:none;}
+.wb-cancel-actions>.primary-button:not(:disabled){background:var(--wdm-brand);border:1px solid var(--wdm-brand);color:#fff;box-shadow:none;}
+
+#app .wb-cancel-actions>.primary-button:disabled{background:var(--wdm-brand-disabled);border:1px solid var(--wdm-brand-disabled);color:#fff;opacity:1;box-shadow:none;}
+.wb-cancel-actions>button{white-space:normal;overflow-wrap:anywhere;height:auto;min-height:44px;padding:6px 4px;}
+
+.wb-cancel-diagnosis{grid-template-columns:max-content minmax(0,1fr);}
+.wb-cancel-diagnosis>.wb-cancel-trigger{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+
+.wb-cancel-reject-dialog .wb-review-body{padding:16px;overflow-y:auto;min-height:0;}
+.wb-cancel-reject-dialog .wb-field{margin:0;gap:8px;}
+.wb-cancel-reject-dialog textarea{box-sizing:border-box;display:block;width:100%;min-height:104px;max-height:35dvh;resize:none;border:0;border-radius:4px;background:#f3f5f9;padding:12px;font:inherit;}
+.wb-cancel-reject-dialog .wb-dual-actions{display:flex;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+.wb-cancel-reject-dialog .wb-dual-actions>button{flex:1;min-width:0;width:auto;margin:0;height:44px;font-size:16px;line-height:24px;}
+
+#app .wb-cancellation-card>.wb-application-open{grid-template-columns:48px minmax(0,1fr) 20px;}
+#app .wb-cancellation-card .wb-application-open>.wb-chevron{display:inline-flex;grid-column:3;grid-row:1 / 4;align-self:center;align-items:center;justify-content:center;width:20px;height:20px;color:#8599c0;}
+
+.wb-tabs>button>.wb-unread-badge{margin-left:6px;vertical-align:middle;}
+.wb-conversation>.wb-unread-badge{align-self:center;}
+
+/* Familiar chat rhythm with project brand colors and shared patient avatars. */
+.wb-chat-page{background:#ededed;min-height:calc(100dvh - 28px);padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+.wb-chat-context{margin:0;padding:8px 16px;background:#f7f7f7;border-bottom:1px solid #e7e7e7;color:#888;font-size:13px;line-height:20px;}
+.wb-chat-messages{padding:8px 12px 20px;}
+.wb-chat-time{margin:16px 0 18px;text-align:center;color:#999;font-size:12px;line-height:18px;}
+.wb-message{display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin:0 0 20px;}
+.wb-message.is-mine{flex-direction:row-reverse;align-items:flex-start;}
+.wb-message>.wb-chat-avatar,.wb-chat-staff-avatar{flex:0 0 40px;width:40px;height:40px;border-radius:6px;overflow:hidden;}
+.wb-chat-staff-avatar{display:flex;align-items:center;justify-content:center;background:#dceaff;color:#4081f7;font-size:18px;font-weight:500;}
+.wb-message>p{position:relative;max-width:calc(100% - 100px);min-height:40px;margin:0;padding:9px 12px;background:#fff;border-radius:5px;font-size:16px;line-height:24px;color:#222;overflow-wrap:anywhere;white-space:pre-wrap;}
+.wb-message>p::before{content:'';position:absolute;top:14px;left:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);}
+.wb-message.is-mine>p{background:#dceeff;color:#222;}
+.wb-message.is-mine>p::before{left:auto;right:-5px;}
+.wb-chat-compose{box-sizing:border-box;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#f7f7f7;}
+.wb-chat-compose textarea{box-sizing:border-box;min-height:40px;max-height:120px;padding:8px 10px;background:#fff;resize:none;font:inherit;font-size:16px;line-height:24px;border-radius:5px;}
+.wb-chat-compose .primary-button{height:40px;min-height:40px;padding:0 16px;border-radius:5px;font-size:16px;}
+.wb-chat-compose .primary-button:disabled{background:#e7e7e7;border-color:#e7e7e7;color:#aaa;opacity:1;}
+
+.wb-chat-page{background:var(--wdm-bg,#f3f5f9);}
+.wb-chat-messages{background:transparent;}
+.wb-message>.wb-chat-doctor{background:transparent;}
+.wb-message>.wb-chat-avatar .w3-avatar{width:40px!important;height:40px!important;}
+
+/* Empty-state captions must keep the available width instead of shrink-wrapping. */
+#app .wb-page .wm-sketch-empty{box-sizing:border-box;width:100%;min-width:0;align-self:stretch;}
+#app .wb-page .wm-sketch-empty>strong,#app .wb-page .wm-sketch-empty>p{box-sizing:border-box;display:block;align-self:stretch;width:100%;max-width:none;min-width:0;height:auto;margin:0;text-align:center;white-space:normal;word-break:normal;overflow-wrap:break-word;flex-shrink:0;}
+
+/* Hide the caption baked into the original empty illustration. */
+#app .wb-page .wm-sketch-empty>img{height:136px;aspect-ratio:auto;object-fit:cover;object-position:center top;}
+
+.wb-approve-page>form{background:#fff;border-radius:4px;overflow:hidden;}
+.wb-approve-page .wb-review-body{padding:16px;}
+.wb-approve-page .wb-field{margin-bottom:16px;}
+.wb-approve-page .wm-mobile-input{box-sizing:border-box;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:4px;background:#f3f5f9;font:inherit;}
+.wb-approve-page .wb-dual-actions{padding:12px 16px;border-top:1px solid #e7e7e7;}
+
+/* Approval form uses two equal columns. */
+.wb-approve-page .wb-review-body{display:flex;flex-direction:column;gap:20px;align-items:stretch;}
+.wb-approve-page .wb-review-body>.wb-field,.wb-approve-page .wb-review-body>.wb-review-group{min-width:0;margin:0;}
+.wb-approve-page .wb-review-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;}
+.wb-approve-page .wb-review-group>legend{margin-bottom:10px;}
+.wb-approve-page .wb-review-group>.wm-mobile-input{grid-column:1 / -1;}
+.wb-approve-page .wb-review-choice{min-width:0;align-items:flex-start;}
+.wb-approve-page .wb-review-choice>input{flex:none;margin-top:3px;}
+.wb-approve-page .wb-review-choice>span{min-width:0;overflow-wrap:anywhere;}
+.wb-approve-page .wb-review-body>.wb-field:has(textarea),.wb-approve-page .wb-review-count,.wb-approve-page .wb-review-body>.wb-error{grid-column:1 / -1;}
+.wb-approve-page .wb-review-count{margin:0;text-align:right;}
+
+.wb-approve-page{padding-bottom:96px;}
+.wb-approve-page .wb-review-group{width:100%;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;}
+.wb-approve-page .wb-review-body>.wb-field{width:100%;}
+.wb-approve-page>form>.wb-dual-actions{position:fixed;bottom:calc(54px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(100%,480px);display:flex;gap:16px;padding:12px 16px;background:#fff;border-top:1px solid #e7e7e7;z-index:15;}
+.wb-approve-page>form>.wb-dual-actions>button{flex:1;min-width:0;height:44px;min-height:44px;margin:0;font-size:16px;}
+
+/* Approval typography: system font, readable body and explicit text hierarchy. */
+#app .wb-approve-page{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#000;font-size:16px;line-height:24px;}
+#app .wb-approve-page :is(input,textarea,button){font-family:inherit;}
+#app .wb-approve-page .wb-review-group legend{font-size:16px;line-height:24px;font-weight:500;color:#000;}
+#app .wb-approve-page .wb-field{font-size:16px;line-height:24px;font-weight:400;color:#666;}
+#app .wb-approve-page .wb-review-choice{font-size:16px;line-height:24px;font-weight:400;color:#000;}
+#app .wb-approve-page .wm-mobile-input{font-size:16px;line-height:24px;font-weight:400;color:#000;}
+#app .wb-approve-page .wm-mobile-input::placeholder{color:#999;opacity:1;}
+#app .wb-approve-page .wb-review-count{font-size:12px;line-height:18px;color:#999;}
+#app .wb-approve-page .wb-required,#app .wb-approve-page .wb-error{color:#ff0f0f;}
+
+#app .wb-approve-page .wb-approval-field-title{font-size:16px;line-height:24px;font-weight:600;color:#000;}

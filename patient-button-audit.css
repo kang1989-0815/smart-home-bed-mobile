@@ -43,3 +43,8 @@ dialog.order-template-popup .order-template-heading button[data-cite-all]:disabl
 :is(#app,dialog).order-template-popup .order-reference-toolbar .order-kind-tabs button+button{border-left:1px solid #0075f5;}
 :is(#app,dialog).order-reference-popup button:is([data-cite-index],[data-cite-all]){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 80px;width:80px;min-width:80px;max-width:80px;height:36px;min-height:36px;max-height:36px;margin:0;padding:0 6px;border:1px solid #0075f5;border-radius:4px;background:#fff;color:#0075f5;font-size:14px;line-height:20px;white-space:nowrap;}
 :is(#app,dialog).order-reference-popup button:is([data-cite-index],[data-cite-all]):disabled{background:#f3f5f9;border-color:#e7e7e7;color:#b8bfca;}
+
+/* 分类页签使用独立视觉，优先于通用按钮规则。 */
+#app .patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button[data-button-purpose]{height:32px;min-height:32px;max-height:32px;padding:0 4px;border:0;border-radius:6px;background:#f7f7f7;color:#666;font-size:16px;line-height:24px;font-weight:400;box-shadow:none;}
+#app .patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button[data-button-purpose][aria-pressed=true]{background:#0075f5;color:#fff;font-weight:600;}
+@media(max-width:360px){#app .patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button[data-button-purpose]{font-size:14px;}}

@@ -1,0 +1,373 @@
+/* WinDesign Mobile Library 2.0.2 — source units / 2, once.
+ * Tabs 8E91F959; Card 71C14268; Button 9F73150C; Timeline D407B584.
+ * Project implementations of Sketch symbols; no official mobile package API. */
+.sc-overview{--sc-blue:#0075f5;--sc-muted:#8599c0;background:#f3f5f9;padding-bottom:0;min-height:calc(100dvh - 76px)}
+.sc-overview .sc-nav{height:44px;min-height:44px;padding:0 16px;background:#0075f5;display:flex;justify-content:center}
+.sc-overview .sc-nav h1{font-size:18px;line-height:27px;font-weight:500;letter-spacing:0}
+.sc-overview .sc-nav>span{right:16px;font-size:12px;opacity:.85}
+.sc-tabs{display:flex;height:40px;background:#fff;border-bottom:1px solid #e7ebf3}
+.sc-tabs button{position:relative;flex:1;min-width:0;padding:0 10px;color:#666;font-size:16px;line-height:24px}
+.sc-tabs button[aria-selected=true]{color:#0075f5;font-weight:500}
+.sc-tabs button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;border-radius:2px;background:#0075f5}
+.sc-overview .sc-datebar{padding:8px 10px;gap:0;height:60px;background:#fff;justify-content:space-between}
+.sc-datebar label{flex:1;min-width:0}
+.sc-overview .sc-datebar label button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;white-space:nowrap;font-size:16px;padding:0;font-weight:500}
+.sc-overview .sc-datebar>button:first-child,.sc-overview .sc-datebar>button:nth-child(3){width:32px;padding:0;font-size:28px;color:#8599c0}
+.sc-overview .sc-datebar>[data-sc-today]{margin-left:8px;border:1px solid #aed2f9;background:#fff;color:#0075f5;border-radius:4px;min-height:32px;padding:0 10px;font-size:14px}
+.sc-day-summary{display:flex;align-items:center;justify-content:space-between;margin:16px 16px 0;gap:12px}
+.sc-day-summary>div{display:flex;align-items:baseline;gap:10px;color:#666;font-size:14px}
+.sc-day-summary strong{font-size:24px;line-height:32px;color:#000;font-weight:500;font-variant-numeric:tabular-nums}
+.sc-day-summary small{font-size:12px;font-weight:400;color:#999;margin-left:4px}
+.sc-day-summary p{display:flex;align-items:center;gap:6px;font-size:12px;color:#666}
+.sc-day-summary b{font-size:14px;color:#000;font-weight:500}
+.sc-day-summary i{height:12px;width:1px;background:#c9d1e1;margin:0 4px}
+#app .sc-overview .sc-book.wm-booking-button{width:calc(100% - 32px);margin:12px 16px 4px;height:44px;min-height:44px;border-radius:4px;font-size:16px;font-weight:500;background:#0075f5;color:#fff}
+.sc-overview .sc-list{padding:12px 16px 16px}
+.sc-overview .sc-group>h2{font-size:14px;color:#666;font-weight:400;gap:8px;line-height:22px;margin:0 0 10px}
+.sc-group>h2 span{font-size:12px;min-width:20px;line-height:20px;border-radius:3px;background:#e2f0ff;text-align:center;color:#0075f5}
+.sc-group.is-done>h2 span{background:#e5f9f1;color:#0e8f65}
+.sc-overview .sc-group>h2 i{width:6px;height:6px;background:#0075f5}
+.sc-overview .sc-group.is-done>h2 i{background:#02c586}
+.sc-overview .sc-group+.sc-group{margin-top:20px}
+.sc-overview .sc-day-card{border-radius:4px;margin-bottom:12px;overflow:visible;background:#fff;box-shadow:none;border:0}
+.sc-overview .sc-time-rail{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 66px;padding:16px 4px;border-radius:4px 0 0 4px;background:#f1f7fe;line-height:24px;font-weight:500;color:#0075f5}
+.sc-time-rail time{font-size:16px;font-variant-numeric:tabular-nums}
+.sc-time-rail>span{font-size:12px;color:#8599c0;font-weight:400}
+.sc-time-rail i{width:6px;height:6px;border-radius:50%;border:2px solid #0075f5;margin-top:8px;box-sizing:content-box}
+.sc-overview .sc-day-card.is-done .sc-time-rail{background:#e5f9f1;color:#0e8f65}
+.sc-day-card.is-done .sc-time-rail i{border-color:#02c586;background:#02c586}
+.sc-overview .sc-day-body{padding:12px;min-width:0}
+.sc-overview .sc-card-top{gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.sc-overview .sc-card-top strong{font-size:18px;line-height:27px;font-weight:500}
+.sc-overview .sc-card-top>span{font-size:14px;color:#666}
+.sc-overview .sc-card-top em,.sc-overview .sc-task-top em{margin-left:auto;line-height:20px;padding:0 6px;font-size:12px;background:#e9f3fe;color:#0075f5;border-radius:3px;font-weight:400}
+.sc-overview em.done{background:#e5f9f1;color:#0e8f65}
+.sc-overview .sc-day-body p{font-size:14px;line-height:21px;color:#666;margin:4px 0}
+.sc-overview .sc-day-body .sc-service{font-size:16px;line-height:24px;color:#333;margin-top:8px}
+.sc-overview .sc-day-body .sc-address{font-size:12px;color:#8599c0;display:flex;gap:4px;align-items:flex-start}
+.sc-address .wm-icon{width:16px;height:18px}
+#app .sc-overview .sc-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #e7ebf3;margin-top:12px}
+#app .sc-overview .sc-actions button{height:32px;min-height:32px;font-size:14px;line-height:20px;padding:0 10px;border-radius:4px;border:0;background:#e9f3fe;color:#0075f5}
+#app .sc-overview .sc-actions .sc-delete{background:#fff;color:#666;border:1px solid #dbe1ed}
+#app .sc-overview .sc-actions .sc-execute{background:#0075f5;color:#fff}
+.sc-overview .sc-filters{padding:12px 16px;background:#fff}
+.sc-overview .sc-filters>div{gap:8px;margin-bottom:10px}
+.sc-overview .sc-filters>div:last-child{margin-bottom:0}
+.sc-overview .sc-filters .sc-filter-select{background:#fff;border:1px solid #dbe1ed;min-height:36px;gap:4px;padding:0 8px;font-size:12px;line-height:18px;border-radius:4px}
+.sc-overview .sc-filters [data-sc-reset]{font-size:14px;min-height:36px;padding:0 0 0 2px}
+.sc-result-count{font-size:12px;color:#8599c0;padding:12px 16px 0;line-height:18px}
+.sc-overview .sc-task-card{padding:16px;border-radius:4px;margin-bottom:12px;box-shadow:none}
+.sc-overview .sc-task-top{gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sc-overview .sc-task-top strong{font-size:18px;line-height:27px;font-weight:500}
+.sc-overview .sc-task-top>span{font-size:14px;color:#666}
+.sc-overview .sc-task-main p{font-size:14px;line-height:21px;margin:6px 0;color:#666}
+.sc-task-bed{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-task-bed>span{font-size:12px;line-height:18px;padding:0 6px;background:#f3f5f9;border-radius:3px;color:#8599c0}
+.sc-overview .sc-task-main .sc-task-time{color:#0075f5;font-size:16px;line-height:24px;margin:10px 0}
+.sc-task-service{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:10px 12px;background:#fafbfd;border-radius:4px;font-size:14px;line-height:21px}
+.sc-task-service>span{color:#8599c0;flex-shrink:0}
+.sc-task-service>strong{font-weight:400;color:#333;overflow-wrap:anywhere}
+#app .sc-overview .sc-task-actions{justify-content:flex-end;border-color:#e7ebf3;margin-top:12px;padding-top:12px}
+#app .sc-overview .sc-task-actions button{height:32px;min-height:32px;line-height:20px;padding:0 12px;font-size:14px;border:0;border-radius:4px;background:#0075f5;color:#fff}
+.sc-overview .sc-list-end{font-size:12px;color:#999;padding:8px 0}
+.sc-empty{display:flex;flex-direction:column;align-items:center;padding:48px 12px!important;gap:12px}
+.sc-empty-calendar{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#e7ebf3;color:#9caccc}
+.sc-empty-calendar .wm-icon{width:36px;height:36px}
+.sc-empty strong{font-size:16px;font-weight:400;color:#666}
+.sc-empty p{font-size:12px;color:#999;line-height:18px}
+.sc-empty button{color:#0075f5;font-size:14px;min-height:44px;padding:0 16px}
+.sc-overview .sc-mask{background:rgba(0,0,0,.6)}
+.sc-overview .sc-sheet{border-radius:8px 8px 0 0;padding-inline:16px}
+.sc-overview .sc-sheet header{height:56px;position:sticky;top:0;background:#fff;z-index:1}
+.sc-overview .sc-sheet header strong{font-size:18px;font-weight:500}
+.sc-overview .sc-sheet p{font-size:14px;line-height:21px;color:#999;margin:12px 0}
+.sc-overview .sc-sheet .sc-option{font-size:16px;min-height:50px;gap:12px;justify-content:flex-start}
+.sc-overview .sc-sheet .sc-option input{margin:0;width:20px;height:20px;accent-color:#0075f5}
+.sc-overview .sc-sheet button.sc-option{justify-content:space-between}
+@media(max-width:360px){.sc-overview .sc-list{padding-inline:10px}.sc-day-summary{margin-inline:10px}.sc-overview .sc-filters{padding-inline:10px}.sc-overview .sc-filters .sc-filter-select{padding-inline:6px;font-size:12px}.sc-overview .sc-datebar label button{font-size:14px}.sc-overview .sc-time-rail{flex-basis:58px}.sc-overview .sc-day-body{padding:10px}.sc-overview .sc-task-card{padding:12px}.sc-overview .sc-task-top{gap:6px}.sc-overview .sc-task-top strong{font-size:16px}.sc-overview .sc-card-top strong{font-size:16px}}
+
+#app .sc-overview .sc-actions .sc-delete{background:#fff;color:#fe2b2b;border:1px solid #fca6a6}
+#app .sc-overview .sc-delete-overlay{align-items:center;padding:20px}
+#app .sc-overview .sc-delete-dialog{width:311px;max-width:100%;padding:24px 24px 0;border-radius:8px;overflow:hidden;background:#fff}
+.sc-delete-dialog h2{margin:0 0 16px;font-size:18px;font-weight:500;line-height:26px;text-align:center;color:#000}
+.sc-delete-target{display:flex;flex-direction:column;gap:4px;background:#fafbfd;border-radius:4px;padding:12px;font-size:14px;line-height:21px;overflow-wrap:anywhere}
+.sc-delete-target strong{font-size:16px;font-weight:500}
+#app .sc-delete-dialog #sc-delete-description{margin:16px 0 24px;font-size:15px;line-height:21px;color:#666}
+.sc-delete-buttons{display:flex;margin:0 -24px;border-top:1px solid #dbe1ed}
+#app .sc-delete-buttons button{flex:1;min-height:50px;padding:8px 12px;font-size:18px;line-height:26px;color:#666;background:#fff;border-radius:0;margin:0;border:0}
+#app .sc-delete-buttons [data-sc-delete-confirm]{color:#fe2b2b;border-left:1px solid #dbe1ed}
+
+/* Card schedule with fixed booking action above the existing Tabbar. */
+.sc-overview.sc-card-view{padding-bottom:92px}
+#app .sc-card-view .sc-list{padding-top:16px}
+#app .sc-card-view .sc-day-card{display:flex;background:#fff;border-radius:4px;overflow:hidden;margin-bottom:12px}
+#app .sc-card-view .sc-time-rail{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 76px;width:76px;min-width:76px;padding:12px 6px;background:#f1f7fe;gap:0;border-radius:0}
+#app .sc-card-view .sc-time-rail time{display:block;flex:none;min-width:52px;max-width:none;width:auto;height:auto;overflow:visible;white-space:nowrap;text-overflow:clip;text-align:center;line-height:24px;letter-spacing:0;font-variant-numeric:tabular-nums}
+#app .sc-card-view .sc-time-start{font-size:16px;font-weight:500;color:#0075f5}
+#app .sc-card-view .sc-time-end{font-size:14px;font-weight:400;color:#666}
+#app .sc-card-view .sc-time-rail .sc-time-caption{font-size:12px;font-weight:400;color:#8599c0;line-height:18px}
+#app .sc-card-view .sc-time-rail .sc-time-separator{font-size:12px;line-height:16px;color:#9caccc}
+#app .sc-card-view .sc-time-rail i{display:none}
+#app .sc-card-view .sc-day-card.is-done .sc-time-rail{background:#e5f9f1}
+#app .sc-card-view .sc-day-card.is-done .sc-time-start{color:#0e8f65}
+#app .sc-card-view .sc-day-body{flex:1;min-width:0;padding:12px}
+.sc-booking-footer{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(54px + env(safe-area-inset-bottom));width:min(100%,480px);padding:12px 16px;background:#fff;border-top:1px solid #e7ebf3}
+#app .sc-overview .sc-booking-footer .sc-book.wm-booking-button{width:100%;height:44px;min-height:44px;margin:0;border-radius:4px}
+@media(max-width:360px){#app .sc-card-view .sc-list{padding-inline:10px}#app .sc-card-view .sc-time-rail{flex-basis:68px;width:68px;min-width:68px;padding-inline:4px}#app .sc-card-view .sc-day-body{padding:10px}#app .sc-card-view .sc-actions{gap:6px}#app .sc-card-view .sc-actions button{padding-inline:8px}.sc-booking-footer{padding-inline:10px}}
+
+/* Keep the last schedule card 16px clear of the fixed booking action. */
+#app .sc-card-view .sc-list{padding-bottom:16px}
+
+/* Schedule edit uses the same patient banner and Win Mobile selection icons. */
+.sc-edit-page #sc-edit-form>.patient-banner{margin:0 0 12px;border-radius:4px}
+.sc-edit-page .bed-history-label{white-space:nowrap;flex-shrink:0}
+#app .sc-edit-page .wm-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding-inline:12px}
+.sc-edit-page .wm-date-trigger>span{min-width:0;overflow-wrap:anywhere}
+#app .sc-edit-page .wm-dropdown-icon{flex:0 0 20px;width:20px;height:20px;color:#8599c0;transform:none}
+.sc-edit-people-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 8px}
+#app .sc-edit-people-heading .sc-edit-people-title{margin:0!important;font-size:16px;line-height:24px}
+.sc-edit-people-heading>span{font-size:12px;line-height:18px;color:#999;white-space:nowrap}
+.sc-edit-people{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;width:100%}
+#app .sc-edit-page .sc-edit-person{display:flex;align-items:center;justify-content:flex-start;flex:0 0 calc((100% - 32px)/3);min-width:0;min-height:44px;padding:0;gap:8px;white-space:nowrap;font-size:16px;line-height:24px}
+.sc-edit-person input{flex:none;width:20px;height:20px;margin:0;accent-color:#0075f5}
+@media(max-width:360px){.sc-edit-people{column-gap:16px}#app .sc-edit-page .sc-edit-person{flex-basis:calc((100% - 16px)/2)}.sc-edit-page .bed-history-label{font-size:12px}}
+
+/* Match the medical-record Search surface, including pointer focus/pressed states. */
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-width:0;height:36px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:#f3f5f9;box-shadow:none;outline:none;font-size:16px;line-height:24px;}
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search::before{display:none;}
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search .wm-standard-search-icon{flex:none;width:20px;height:20px;color:#8599c0;}
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search input{box-sizing:border-box;flex:1;min-width:0;width:0;height:36px;min-height:36px;padding:0;border:0;border-radius:0;background:transparent;color:#000;outline:none;box-shadow:none;font:inherit;font-size:16px;line-height:24px;}
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search input::placeholder{color:#999;opacity:1;}
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search:is(:focus,:focus-within,:active){outline:none;box-shadow:none;border:0;background:#f3f5f9;filter:none;}
+#app :is(.booking-page,.sc-overview,.wb-page) .wm-standard-search input:is(:focus,:focus-visible){outline:none;box-shadow:none;border:0;}
+#app :is(.booking-page,.sc-overview,.wb-page) button.wm-search-trigger{font-weight:400;color:#999;text-align:left;}
+#app :is(.booking-page,.sc-overview,.wb-page) button.wm-search-trigger:focus-visible{outline:2px solid #0075f5;outline-offset:2px;}
+
+/* All appointment detail/form headers use the shared patient banner. */
+.sc-list>[data-component=WmPatientBanner]{margin:0 0 12px;border-radius:4px;}
+.sc-banner-context{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-4px 0 12px;padding:0 6px;}
+.ex-patient-header{margin:12px 10px 0;}
+.ex-patient-header>[data-component=WmPatientBanner]{border-radius:4px;}
+.ex-appointment-time{font-size:14px;line-height:21px;color:#666;padding:8px 6px 0;}
+#app .booking-patient-section>[data-component=WmPatientBanner]{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #e7ebf3;border-radius:0;}
+#app .booking-success>[data-component=WmPatientBanner]{margin:0 0 12px;padding:12px 0;border-radius:0;}
+#app .booking-success .patient-banner p{margin:0;font-size:14px;line-height:21px;}
+
+/* Execution uses the same card edges and Win Mobile radio/picker patterns. */
+#app .ex-patient-header>[data-component="WmPatientBanner"]{margin:0;width:100%;box-sizing:border-box;}
+.ex-footer{flex-wrap:wrap;gap:12px;padding-inline:10px;}
+.ex-roles{flex:1 0 100%;flex-wrap:nowrap;justify-content:flex-start;gap:20px;}
+.ex-roles label{min-height:44px;font-size:16px;gap:6px;}
+.ex-roles button{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;min-height:44px;font-size:16px;color:#333;}
+.ex-roles .wm-icon{flex:none;color:#8599c0;}
+.ex-footer>.primary-button{width:100%;}
+.ex-page{padding-bottom:calc(152px + env(safe-area-inset-bottom));}
+.ex-person-picker{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;max-height:80dvh;border:0;border-radius:12px 12px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));background:#fff;color:#333;}
+.ex-person-picker::backdrop{background:#0007;}
+.ex-person-picker header{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #eee;}
+.ex-person-picker h2{font-size:18px;margin:0;}
+.ex-person-picker header button{min-height:44px;color:var(--wdm-brand);font-size:16px;}
+.ex-person-option{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid #eee;font-size:16px;}
+.ex-roles input[type=radio],.ex-person-option input[type=radio]{appearance:none;width:20px;height:20px;margin:0;border:1px solid #c9c9c9;border-radius:50%;background:#fff;flex-shrink:0;}
+.ex-roles input[type=radio]:checked,.ex-person-option input[type=radio]:checked{border:6px solid var(--wdm-brand);}
+.booking-remote-row button{display:flex;align-items:center;justify-content:flex-end;gap:8px;}
+.booking-remote-row .wm-icon{flex-shrink:0;color:#8599c0;}
+
+.ex-appointment-field{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;font-size:16px;border-bottom:1px solid #eee;}.ex-appointment-field:last-child{border-bottom:0;}.ex-appointment-field>span{flex-shrink:0;color:#666;}.ex-appointment-field output{text-align:right;color:#333;overflow-wrap:anywhere;}.ex-appointment-form h2{margin-bottom:4px;}
+
+/* Shared Win Mobile select triggers for schedule filters. */
+#app .sc-overview .sc-filters .wm-select-trigger{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;min-height:36px;padding:0 8px;gap:6px;border:1px solid #dbe1ed;border-radius:4px;background:#f3f5f9;font-size:16px;line-height:24px;color:#666;}
+.wm-select-copy{display:flex;align-items:center;min-width:0;white-space:nowrap;}
+.wm-select-copy>span:last-child{overflow:hidden;text-overflow:ellipsis;}
+.wm-select-trigger>.wm-icon{width:20px;height:20px;flex:0 0 20px;color:#8599c0;}
+@media(max-width:360px){#app .sc-overview .sc-filters>div:first-child{flex-wrap:wrap;}#app .sc-overview .sc-filters .wm-select-trigger{flex-basis:calc(50% - 4px);}#app .sc-overview .sc-filters [data-sc-reset]{margin-left:auto;}}
+
+.wm-single-picker{position:fixed;inset:auto 0 0;width:min(100%,480px);max-width:100%;margin:0 auto;border:0;border-radius:12px 12px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));background:white;color:#000;}
+.wm-single-picker::backdrop{background:#0009;}
+.wm-single-picker header{display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:1px solid #e7e7e7;}
+.wm-single-picker header h2{font-size:18px;line-height:26px;margin:0;font-weight:500;}
+.wm-single-picker header button{color:var(--wdm-brand);font-size:16px;min-height:44px;padding:0 6px;}
+.wm-picker-window{position:relative;height:220px;overflow:hidden;}
+.wm-picker-highlight{position:absolute;left:0;right:0;top:88px;height:44px;background:#f3f5f9;border-block:1px solid #e7e7e7;pointer-events:none;}
+.wm-picker-wheel{position:relative;height:220px;overflow-y:auto;padding:88px 0;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;}
+.wm-picker-wheel::-webkit-scrollbar{display:none;}
+.wm-single-picker .wm-picker-wheel>button[role=option]{display:block;width:100%;height:44px;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font-size:16px;line-height:44px;color:#999;scroll-snap-align:center;}
+.wm-single-picker .wm-picker-wheel>button[aria-selected=true]{color:#000;font-weight:500;}
+.wm-single-picker .wm-picker-wheel>button::before,.wm-single-picker .wm-picker-wheel>button::after{display:none;}
+
+#app .sc-overview .sc-filters>div:first-child{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;align-items:end;}
+.wm-select-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.wm-select-label{font-size:14px;line-height:20px;color:#666;}
+#app .sc-overview .sc-filters .wm-select-field>.wm-select-trigger{width:100%;flex:none;min-width:0;}
+#app .sc-overview .sc-filters .wm-select-copy{overflow:visible;text-overflow:clip;white-space:nowrap;}
+@media(max-width:360px){#app .sc-overview .sc-filters>div:first-child{grid-template-columns:76px minmax(0,1fr);gap:8px;}#app .sc-overview .sc-filters [data-sc-reset]{grid-column:2;justify-self:end;margin-left:0;}#app .sc-overview .sc-filters .wm-select-trigger{padding-inline:6px;gap:4px;}}
+
+/* Keep both filter fields and reset together at all mobile widths. */
+#app .sc-overview .sc-filters>div:first-child{grid-template-columns:72px minmax(0,1fr) auto;gap:6px;flex-wrap:nowrap;}
+#app .sc-overview .sc-filters [data-sc-reset]{grid-column:auto;justify-self:end;margin-left:0;white-space:nowrap;}
+#app .sc-overview .sc-filters .wm-select-field>.wm-select-trigger{padding-inline:6px;gap:4px;}
+@media(max-width:360px){#app .sc-overview .sc-filters>div:first-child{grid-template-columns:60px minmax(0,1fr) auto;gap:4px;}#app .sc-overview .sc-filters .wm-select-trigger>.wm-icon{width:16px;height:16px;flex-basis:16px;}}
+
+/* Labels and selected values share one line. Date gets the remaining width. */
+#app .sc-overview .sc-filters>div:first-child{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;}
+#app .sc-overview .sc-filters .wm-select-field{flex-direction:row;align-items:center;gap:4px;}
+#app .sc-overview .sc-filters .wm-select-label{white-space:nowrap;flex:none;font-size:14px;line-height:20px;}
+#app .sc-overview .sc-filters .wm-select-field>.wm-select-trigger{width:auto;flex:1;min-width:0;padding-inline:4px;font-size:14px;line-height:20px;gap:2px;}
+#app .sc-overview .sc-filters .wm-select-field:first-child>.wm-select-trigger{flex:none;min-width:48px;}
+#app .sc-overview .sc-filters .wm-select-trigger>.wm-icon{width:16px;height:16px;flex-basis:16px;}
+@media(max-width:360px){#app .sc-overview .sc-filters>div:first-child{gap:4px;}#app .sc-overview .sc-filters .wm-select-field{gap:2px;}#app .sc-overview .sc-filters .wm-select-field:first-child>.wm-select-trigger{min-width:40px;}#app .sc-overview .sc-filters .wm-select-trigger>.wm-icon{width:12px;height:12px;flex-basis:12px;}#app .sc-overview .sc-filters .wm-select-field>.wm-select-trigger{padding-inline:2px;}}
+
+#app .sc-overview .sc-filters>div:first-child{grid-template-columns:72px minmax(0,1fr) auto;gap:6px;}
+#app .sc-overview .sc-filters .wm-select-field>.wm-select-trigger{width:100%;flex:1;min-width:0;font-size:16px;line-height:24px;padding-inline:6px;}
+#app .sc-overview .sc-filters .wm-select-copy.is-placeholder{color:#999;}
+@media(max-width:360px){#app .sc-overview .sc-filters>div:first-child{grid-template-columns:60px minmax(0,1fr) auto;gap:4px;}}
+
+/* Equal-width task filter fields at every mobile width. */
+#app .sc-overview .sc-filters>div:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
+#app .sc-overview .sc-filters .wm-select-field{width:100%;min-width:0;}
+#app .sc-overview .sc-filters .wm-select-field>.wm-select-trigger{width:100%;min-width:0;flex:1;}
+
+#app .sc-list>[data-component="WmPatientBanner"]:has(.sc-banner-context){padding-right:16px;flex-wrap:wrap;}
+#app .sc-list .patient-bed-line:has(.sc-banner-context){display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;}
+#app .sc-list .patient-bed-line>.sc-banner-context{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0;padding:0;}
+#app .sc-list [data-component="WmPatientBanner"]:has(.sc-banner-context) .patient-info{min-width:0;flex:1;}
+#app .sc-list [data-component="WmPatientBanner"]:has(.sc-banner-context) .bed-history-label{position:static;flex-shrink:0;margin-left:auto;}
+
+/* Dense schedule cards: preserve readable text and action sizes. */
+#app .sc-card-view .sc-list{padding-top:8px;}
+#app .sc-card-view .sc-day-card{margin-bottom:8px;}
+#app .sc-card-view .sc-day-body{padding:8px 10px;}
+#app .sc-card-view .sc-card-top{margin-bottom:2px;}
+#app .sc-card-view .sc-card-top strong{font-size:18px;line-height:24px;}
+#app .sc-card-view .sc-day-body p{font-size:14px;line-height:20px;margin:2px 0;}
+#app .sc-card-view .sc-day-body .sc-service{font-size:16px;line-height:22px;margin-top:4px;margin-bottom:0;}
+#app .sc-card-view .sc-time-rail{flex-basis:68px;width:68px;min-width:68px;padding:6px 4px;}
+#app .sc-card-view .sc-time-rail time{line-height:22px;}
+#app .sc-card-view .sc-time-rail .sc-time-caption{line-height:14px;}
+#app .sc-card-view .sc-time-rail .sc-time-separator{line-height:10px;}
+#app .sc-card-view .sc-actions{margin-top:6px;padding-top:6px;gap:6px;}
+#app .sc-card-view .sc-group>h2{margin-bottom:6px;}
+#app .sc-card-view .sc-group+.sc-group{margin-top:12px;}
+
+#app .sc-card-view .sc-day-body .sc-card-meta{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;}
+#app .sc-card-view .sc-card-meta>span{min-width:0;overflow-wrap:anywhere;}
+
+#app .sc-overview .sc-detail-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;margin-left:2px;color:#8599c0;}
+#app .sc-overview .sc-detail-chevron>.wm-icon{width:20px;height:20px;transform:rotate(-90deg);}
+
+/* Task cards follow the original system's three compact information rows. */
+#app .sc-overview .sc-task-card{padding:12px;margin-bottom:10px;}
+#app .sc-overview .sc-task-top{gap:6px;margin-bottom:6px;}
+#app .sc-overview .sc-task-top em{margin-left:2px;}
+#app .sc-overview .sc-task-top .sc-detail-chevron{margin-left:auto;}
+#app .sc-overview .sc-task-main .sc-task-summary{display:block;font-size:14px;line-height:22px;margin:2px 0;color:#666;overflow-wrap:anywhere;}
+#app .sc-overview .sc-task-divider{padding-inline:4px;color:#8599c0;}
+#app .sc-overview .sc-task-actions{justify-content:flex-start;border-top:0;margin-top:8px;padding-top:0;}
+
+/* Task status and execution actions stay aligned to the right. */
+#app .sc-overview .sc-task-top em{margin-left:auto;}
+#app .sc-overview .sc-task-top .sc-detail-chevron{margin-left:2px;}
+#app .sc-overview .sc-task-actions{justify-content:flex-end;}
+
+#app .sc-card-view .sc-card-top .sc-day-win-avatar{width:28px;height:28px;min-width:28px;flex:0 0 28px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;}
+#app .sc-card-view .sc-card-top .sc-day-win-avatar img,#app .sc-card-view .sc-card-top .sc-day-win-avatar svg{width:28px;height:28px;}
+
+/* Match day-card content spacing to task cards. */
+#app .sc-card-view .sc-day-card{margin-bottom:10px;}
+#app .sc-card-view .sc-day-body{padding:12px;}
+#app .sc-card-view .sc-card-top{gap:6px;margin-bottom:6px;}
+#app .sc-card-view .sc-day-body p,
+#app .sc-card-view .sc-day-body .sc-service{line-height:22px;margin:2px 0;}
+#app .sc-card-view .sc-day-body .sc-card-meta{gap:2px 12px;}
+#app .sc-card-view .sc-actions{margin-top:8px;padding-top:8px;}
+
+.ex-submit-actions{display:flex;gap:12px;width:100%;}.ex-submit-actions>.primary-button{flex:1;margin:0;height:44px;}.ex-submit-actions>.ex-cancel{min-width:80px;min-height:44px;border:1px solid #dbe1ed;border-radius:4px;color:#666;}.ex-required{color:#ff0f0f;}.ex-date-range{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;font-size:14px;color:#666;}.ex-date-range .wm-icon{width:20px;height:20px;color:#8599c0;}
+
+/* Execution project rows follow the source layout, using mobile component sizes. */
+#app .ex-heading{align-items:center;gap:8px;}
+#app .ex-heading h2{flex:1;min-width:0;font-size:16px;line-height:24px;margin:0;}
+#app .ex-heading>[data-ex-add]{flex:none;border:1px solid #dbe1ed;border-radius:4px;padding:0 10px;min-height:32px;line-height:22px;font-size:14px;}
+#app .ex-item{padding:14px 0 12px;}
+#app .ex-item-top{align-items:flex-start;gap:12px;}
+#app .ex-item-top>label{flex:1;align-items:flex-start;gap:8px;min-width:0;line-height:24px;}
+#app .ex-item-top input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;}
+#app .ex-item-top strong{font-size:16px;line-height:24px;}
+#app .ex-stepper{gap:0;}
+#app .ex-stepper button{width:28px;height:32px;line-height:32px;border-radius:0;font-size:18px;}
+#app .ex-stepper input.wm-mobile-input{width:36px;height:32px;min-height:32px;padding:0;text-align:center;}
+#app .ex-stepper button:disabled,#app .ex-stepper input:disabled{color:#bbb;background:#f7f8fa;cursor:default;}
+#app .ex-item .ex-item-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:6px 0 8px 28px;font-size:14px;line-height:20px;color:#999;}
+#app .ex-item-meta .ex-state{display:inline-flex;align-items:center;gap:5px;padding:0;background:none;border:0;font-size:14px;line-height:20px;color:#e68b32;}
+#app .ex-item-meta .ex-state::before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:currentColor;}
+#app .ex-item-meta .ex-state.is-complete{color:#0e8f65;}
+#app .ex-item-meta .ex-state.is-partial{color:#0075f5;}
+#app .ex-item .ex-remove{margin-left:28px;padding:0 12px;min-height:32px;font-size:14px;line-height:22px;border:1px solid #dbe1ed;border-radius:4px;background:#fff;color:#666;}
+@media(max-width:360px){#app .ex-heading{flex-wrap:wrap;}#app .ex-heading>[data-ex-add]{margin-left:auto;}#app .ex-item-top{gap:6px;}#app .ex-stepper button{width:24px;}#app .ex-stepper input.wm-mobile-input{width:32px;}}
+
+/* Win Mobile PDF p7: small 32px, regular 44px, 4px radius, 16px group gap. */
+#app .ex-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:8px;align-items:center;}
+#app .ex-item-top{grid-column:1 / -1;}
+#app .ex-item .ex-item-meta{margin:0 0 0 28px;}
+#app .ex-item .ex-remove{justify-self:end;align-self:center;margin:0;min-width:52px;height:32px;min-height:32px;padding:0 12px;color:#ff0f0f;border:1px solid #ff0f0f;border-radius:4px;background:#fff;font-size:14px;line-height:20px;font-weight:400;}
+#app .ex-item .ex-remove:active{background:#fff0f0;}
+#app .ex-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+#app .ex-submit-actions{display:flex;align-items:stretch;gap:16px;width:100%;}
+#app .ex-submit-actions>.ex-cancel,#app .ex-submit-actions>.primary-button{display:flex;align-items:center;justify-content:center;flex:1 1 0;width:0;min-width:0;height:44px;min-height:44px;margin:0;padding:0 16px;border-radius:4px;font-size:18px;font-weight:500;line-height:26px;white-space:nowrap;box-sizing:border-box;}
+#app .ex-submit-actions>.ex-cancel{border:1px solid #dbe1ed;background:#fff;color:#666;}
+#app .ex-submit-actions>.primary-button{border:1px solid var(--wdm-brand);background:var(--wdm-brand);color:#fff;}
+
+/* Compact project summary, with a separate divided delete action row. */
+#app .ex-item{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:10px 0 0;align-items:start;}
+#app .ex-item-top{grid-column:1;align-items:center;}
+#app .ex-item .ex-item-meta{grid-column:1;min-height:20px;margin:0 0 0 28px;line-height:20px;gap:4px 10px;}
+#app .ex-item-actions{grid-column:1;display:flex;align-items:center;justify-content:flex-end;width:100%;margin-top:4px;padding:8px 0;border-top:1px solid #e7e7e7;}
+#app .ex-item-actions>.ex-remove{margin:0;}
+
+/* Quantity and deletion share the divided project action row. */
+#app .ex-item-actions{justify-content:space-between;gap:12px;}
+#app .ex-item-actions>.ex-stepper{flex:none;}
+#app .ex-item-actions>.ex-remove{flex:none;margin-left:auto;}
+
+.ex-executor-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e7e7e7;font-size:16px;color:#666;}
+.ex-executor-field>button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:112px;min-height:36px;padding:0 12px;border:1px solid #dbe1ed;border-radius:4px;font-size:16px;background:white;color:#333;}
+.ex-executor-field .wm-icon{width:20px;height:20px;color:#8599c0;}
+
+/* Stable-height project popup; only the results scroll. */
+#app .ex-project-picker{height:min(600px,82dvh);max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;padding:0 16px calc(12px + env(safe-area-inset-bottom));outline:none;}
+#app .ex-project-picker>header{flex:0 0 56px;min-height:56px;}
+#app .ex-project-picker>.ex-date-range{flex:0 0 44px;min-height:44px;font-size:16px;line-height:24px;gap:8px;}
+#app .ex-project-picker>.ex-period-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none;margin:4px 0 12px;}
+#app .ex-period-presets button{min-width:0;min-height:36px;padding:4px;border:1px solid #dbe1ed;border-radius:4px;background:#f3f5f9;font-size:14px;line-height:22px;color:#666;}
+#app .ex-period-presets button[aria-pressed=true]{color:var(--wdm-brand);border-color:var(--wdm-brand);background:#e9f3fe;}
+#app .ex-project-picker>.wm-standard-search{flex:0 0 36px;min-height:36px;}
+#app .ex-project-picker>.ex-status-tabs{display:flex;flex:none;gap:0;margin:8px 0 0;border-bottom:1px solid #e7e7e7;}
+#app .ex-status-tabs button[role=tab]{position:relative;flex:1;min-width:0;min-height:44px;padding:0 3px;border:0;border-radius:0;background:transparent;font-size:14px;line-height:22px;color:#666;}
+#app .ex-status-tabs button[aria-selected=true]{color:var(--wdm-brand);font-weight:500;}
+#app .ex-status-tabs button[aria-selected=true]::after{content:'';display:block;position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:var(--wdm-brand);}
+#app .ex-project-picker>#ex-add-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+#app .ex-project-picker .ex-option{min-height:60px;}.ex-project-picker .ex-option:has(input:disabled){color:#999;}
+@media(max-height:550px){#app .ex-project-picker{height:92dvh;max-height:92dvh;}#app .ex-project-picker>header{flex-basis:44px;min-height:44px;}#app .ex-project-picker>.ex-period-presets{margin-bottom:4px;}}
+
+/* Week calendar: project Win mobile calendar presentation. */
+.sc-week-calendar{padding:0 16px 8px;background:#fff;margin-bottom:12px}
+.sc-week-calendar>header{display:flex;justify-content:space-between;align-items:center;height:40px}
+.sc-week-calendar header button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;min-height:36px;padding:0 6px;font-size:14px;color:#666}
+.sc-week-calendar header .sc-month-trigger{padding-left:0;font-size:16px;color:#333;font-weight:500}.sc-month-trigger svg{width:16px;height:16px}
+.sc-week-calendar header [data-sc-today]{color:var(--wdm-brand)}
+.sc-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));touch-action:pan-y}
+.sc-week-days>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:68px;padding:4px 0;color:#333}
+.sc-week-days>button>span{font-size:12px;line-height:18px;color:#999}
+.sc-week-days strong{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:24px;font-weight:400}
+.sc-week-days [aria-current=date] strong{color:var(--wdm-brand);box-shadow:inset 0 0 0 1px #b2cdfc}
+.sc-week-days [aria-pressed=true] strong{background:var(--wdm-brand);color:#fff;box-shadow:none;font-weight:500}
+.sc-week-days i{height:4px;width:4px;border-radius:50%;background:transparent}.sc-week-days .has-schedule{background:var(--wdm-brand)}
+.sc-month-calendar .wm-calendar-days button{position:relative}.sc-month-calendar .wm-calendar-days button>i{position:absolute;bottom:7px;width:4px;height:4px;border-radius:50%;background:var(--wdm-brand)}.sc-month-calendar .wm-calendar-days .is-endpoint>i{background:#fff}
+.sc-month-calendar .wm-calendar-days [aria-current=date]:not(.is-endpoint){color:var(--wdm-brand);font-weight:500}
+
+.sc-week-calendar>header{height:auto;min-height:52px;gap:8px;flex-wrap:wrap;padding:4px 0}
+.sc-week-calendar>header>div{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sc-week-calendar header button[data-sc-week]{min-height:44px;min-width:64px;padding:0 8px;gap:2px;border-radius:6px;background:#f3f6fb;color:#526884;font-size:14px;line-height:22px}
+.sc-week-calendar [data-sc-week]>svg{width:16px;height:16px;flex:none}
+.sc-week-calendar header button[data-sc-week]:active{background:#e9f3fe;color:var(--wdm-brand)}
+.sc-week-calendar header [data-sc-today]{min-height:44px;padding:0 4px}
+@media(max-width:350px){.sc-week-calendar>header>div{gap:4px}.sc-week-calendar header button[data-sc-week]{min-width:56px;padding:0 4px}}

@@ -446,3 +446,289 @@ dialog.herbal-prescribing>footer [data-herbal-staged] .order-basket-icon{flex:0 
 .sc-page .sc-filters .wm-standard-search input{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;height:36px;min-height:36px;padding:0;border:0;background:transparent;outline:none;box-shadow:none;font:inherit;font-size:16px;line-height:24px;}
 .sc-page .sc-filters .wm-standard-search .wm-standard-search-icon{flex:none;width:20px;height:20px;color:#999;}
 .sc-page .sc-filters .wm-standard-search [data-wm-search-clear]{flex:none;display:grid;place-items:center;width:28px;min-width:28px;height:36px;min-height:36px;padding:0;}
+
+/* 临时医嘱六分类自然排列，申请单沿用既有业务组件。 */
+.orders-workspace .orders-categories{display:flex;flex-wrap:wrap;gap:8px;}
+.orders-workspace .orders-categories>button:not(.order-new){flex:0 0 auto;}
+.orders-workspace .orders-term .order-filter[hidden]{display:none;}
+.orders-workspace>.ap-work{margin:0;padding:12px 16px 140px;}
+
+/* 所有医嘱的新建入口统一在分类下方，同位置同尺寸。 */
+.patient-detail-page .orders-create-toolbar{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;min-height:52px;padding:8px 16px;background:#fff;border-top:1px solid #f3f5f9;margin-bottom:12px;}
+.patient-detail-page .orders-create-toolbar>.order-new{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;height:36px;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--wdm-brand);border-radius:4px;background:#fff;color:var(--wdm-brand);font-size:14px;line-height:24px;}
+/* 已开立检查检验与其他医嘱共用工作区宽度，去掉旧申请页二次内缩。 */
+.patient-detail-page .orders-workspace>.ap-issued-list{display:block;width:100%;min-width:0;margin:0;padding:0 0 80px;box-sizing:border-box;}
+.ap-issued-group{width:100%;min-width:0;margin:0 0 10px;padding:0;border-radius:8px;background:#fff;overflow:hidden;box-sizing:border-box;}
+.ap-issued-project{min-width:0;padding:12px 16px;}
+.ap-issued-project.is-continuation{margin:0 12px 10px;padding:12px;background:#fafbfd;border-radius:6px;}
+.ap-issued-title{display:flex;align-items:center;gap:8px;min-width:0;}
+.ap-issued-title>strong{flex:1;min-width:0;font-size:16px;line-height:24px;font-weight:500;overflow-wrap:anywhere;}
+.ap-issued-check{display:flex;align-items:center;justify-content:center;flex:none;min-width:24px;min-height:28px;}
+.ap-issued-check input{width:20px;height:20px;margin:0;accent-color:var(--wdm-brand);}
+.ap-issued-title>.ap-tag{flex:none;white-space:nowrap;font-size:12px;line-height:20px;padding:0 6px;}
+.ap-issued-meta{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:6px;color:#8599ad;font-size:13px;line-height:20px;overflow-wrap:anywhere;}
+.ap-issued-meta time{white-space:nowrap;}
+.ap-issued-urgent{color:#ff0f0f;}
+.patient-detail-page .ap-issued-list>.ap-list-actions{min-height:68px;padding:12px 16px;gap:0;}
+
+/* 所有新建临时医嘱共用分类栏尺寸与状态。 */
+:is(.order-create,.ap-create-popup) .order-kind-tabs.wm-sketch-tabs{display:flex;flex:none;align-items:stretch;height:44px;min-height:44px;width:100%;margin:0;padding:0;background:#fff;border:0;overflow-x:auto;}
+:is(.order-create,.ap-create-popup) .order-kind-tabs.wm-sketch-tabs>button{position:relative;flex:1 1 0;min-width:0;height:44px;min-height:44px;padding:0 4px;border:0;border-radius:0;background:transparent;color:#666;font-family:inherit;font-size:16px;font-weight:400;line-height:24px;text-align:center;white-space:nowrap;}
+:is(.order-create,.ap-create-popup) .order-kind-tabs.wm-sketch-tabs>button[aria-selected=true]{color:var(--wdm-brand);font-weight:500;}
+:is(.order-create,.ap-create-popup) .order-kind-tabs.wm-sketch-tabs>button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:var(--wdm-brand);}
+
+/* 新建医嘱分类栏底部分割线，与选中指示线共享底边。 */
+:is(.order-create,.ap-create-popup) .order-kind-tabs.wm-sketch-tabs{box-shadow:inset 0 -1px 0 var(--wdm-line,#e7e7e7);}
+
+/* 治疗项：页签与工具栏分区，搜索和引用同排。 */
+.order-create[data-create-category="治疗项"] .order-search-toolbar{display:flex;flex-direction:row;align-items:center;gap:8px;margin:12px 0;padding:12px 8px;background:#fff;border-radius:4px;}
+.order-create[data-create-category="治疗项"] .order-search-toolbar>.wm-standard-search{order:0;flex:1;min-width:0;width:auto;min-height:36px;}
+.order-create[data-create-category="治疗项"] .order-search-toolbar>.order-reference-actions{order:1;flex:none;justify-content:flex-end;width:auto;}
+/* 中草药：页签与整方属性分别置于独立白色区块。 */
+.order-create[data-create-category="中草药"] .order-create-body>.herb-header{margin-top:12px;border-radius:4px;}
+
+/* 草药整方开立：统一入口、药房工具行与可收起处方设置。 */
+.herbal-prescribing .herbal-body{min-height:0;flex:1;background:var(--wdm-bg);}
+.herbal-top-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 8px;background:#fff;}
+.herbal-top-tools>[data-herbal-pharmacy]{min-width:0;min-height:36px;padding:0;text-align:left;color:var(--wdm-brand);font-size:15px;}
+.herbal-top-tools .herbal-reference-actions{display:flex;flex:none;gap:8px;}
+.herbal-top-tools .herbal-reference-actions button{padding:0;font-size:14px;min-height:36px;color:var(--wdm-brand);}
+.herbal-pharmacy-warning{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#fff5e7;color:#a66308;font-size:13px;line-height:20px;border-radius:4px;}
+.herbal-pharmacy-warning[hidden]{display:none;}
+.herbal-pharmacy-warning button{color:var(--wdm-brand);white-space:nowrap;min-height:36px;padding:0;}
+.herbal-setting-card{margin-top:12px;padding-top:8px;}
+.herbal-setting-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:36px;padding:0;font-size:14px;color:#666;}
+.herbal-setting-toggle>span:last-child{color:var(--wdm-brand);}
+.herbal-setting-summary{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:4px;}
+.herbal-setting-summary>strong{font-size:16px;line-height:24px;font-weight:500;}
+.herbal-pharmacy-tag{padding:2px 8px;background:#e9f3fe;color:var(--wdm-brand);font-size:13px;border-radius:4px;}
+.herbal-setting-summary>[data-herbal-required]{align-self:stretch;margin:0;padding:8px 10px;border:1px solid #ffbaba;border-radius:4px;background:#fff5f5;color:#ff4545;font-size:14px;line-height:20px;}
+.herbal-setting-summary>[data-herbal-required][hidden]{display:none;}
+.herbal-setting-fields[hidden]{display:none;}
+.herbal-setting-fields{margin-top:12px;border-top:1px solid #e7e7e7;}
+.herbal-prescribing .herbal-search-toolbar{display:block;margin:12px 0;padding:0;}
+.herbal-search-toolbar .wm-standard-search{width:100%;height:36px;min-height:36px;}
+.herbal-search-toolbar .wm-standard-search:focus-within{outline:none;box-shadow:none;}
+.herbal-search-toolbar input:is(:focus,:focus-visible){outline:none;box-shadow:none;}
+.herbal-search-guide{padding:20px 16px;text-align:center;color:#999;font-size:14px;line-height:22px;}
+.herbal-search-guide strong{font-weight:400;}
+.herbal-search-guide p{margin:8px 0;}
+.herbal-note-shortcuts{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;}
+.herbal-note-shortcuts button{min-height:32px;padding:4px 8px;font-size:14px;}
+.herbal-pharmacy-options{overflow:auto;padding:0 16px;}
+.herbal-pharmacy-options>button{display:block;text-align:left;width:100%;min-height:48px;border-bottom:1px solid #eee;}
+.herbal-pharmacy-options>button[aria-pressed=true]{color:var(--wdm-brand);}
+.herbal-prescribing .herbal-prescription-list{margin-top:12px;}
+
+/* 草药药房与药品共用字段样式，搜索及引用同排，主区仅显示目录。 */
+.herbal-prescribing .herbal-body>.order-pharmacy-trigger{width:100%;margin:0 0 12px;}
+.herbal-prescribing .herbal-search-toolbar.order-search-toolbar{display:flex;flex-direction:row;align-items:center;gap:8px;margin:12px 0;padding:8px;background:#fff;}
+.herbal-prescribing .herbal-search-toolbar.order-search-toolbar>.wm-standard-search{order:0;flex:1;min-width:0;width:auto;height:36px;min-height:36px;}
+.herbal-prescribing .herbal-search-toolbar.order-search-toolbar>.order-reference-actions{order:1;display:flex;flex:none;gap:6px;margin:0;}
+.herbal-prescribing .herbal-search-toolbar.order-search-toolbar>.order-reference-actions>button{height:36px;min-height:36px;padding:0 8px;font-size:14px;white-space:nowrap;}
+.herbal-prescribing .herbal-prescription-list[hidden]{display:none;}
+
+/* 药材目录复用药品两行结构与同款蓝色圆形添加入口。 */
+.herbal-prescribing .herbal-results.order-search-results>.herbal-product-result{display:grid;position:relative;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:8px;align-content:center;min-height:84px;margin:0 0 8px;padding:16px 60px 16px 16px;border:0;border-radius:4px;background:#fff;}
+.herbal-prescribing .herbal-product-result>.order-result-spec{font-size:14px;line-height:24px;}
+.herbal-prescribing .herbal-product-result>.order-result-meta{font-size:12px;line-height:20px;}
+.herbal-prescribing .herbal-product-result::after{top:50%;transform:translateY(-50%);}
+
+/* 草药搜索提示限制在输入框可用宽度，超出直接裁切。 */
+.herbal-prescribing .herbal-search-toolbar>.wm-standard-search{overflow:hidden;}
+.herbal-prescribing .herbal-search-toolbar>.wm-standard-search input{display:block;flex:1 1 0;min-width:0;width:0;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;}
+.herbal-prescribing .herbal-search-toolbar>.wm-standard-search input::placeholder{text-overflow:clip;white-space:nowrap;}
+/* 药材目录合并为同一白色区块，条目之间以细线分隔。 */
+.herbal-prescribing .herbal-results.order-search-results{background:#fff;border-radius:4px;overflow:hidden;}
+.herbal-prescribing .herbal-results.order-search-results>.herbal-product-result{margin:0;border-radius:0;border-bottom:1px solid #e7e7e7;}
+.herbal-prescribing .herbal-results.order-search-results>.herbal-product-result:last-child{border-bottom:0;}
+
+/* 文字医嘱的引用操作放在表单内、开具时间之前。 */
+.order-create .order-text-inline-form>.order-text-reference-toolbar{display:flex;flex:none;align-items:center;justify-content:flex-end;width:100%;min-height:36px;margin:0;padding:0;background:#fff;}
+.order-create .order-text-inline-form>.order-text-reference-toolbar>.order-reference-actions{display:flex;gap:8px;margin:0;}
+
+/* 文字医嘱：引用操作与添加按钮同排，开具时间从表单顶部开始。 */
+.order-create .order-text-inline-form{padding-top:8px;}
+.order-create .order-text-form-actions{display:flex;align-items:center;gap:16px;width:100%;min-width:0;}
+.order-create .order-text-form-actions>.order-text-reference-toolbar{display:flex;flex:0 0 auto;align-items:center;width:auto;min-height:44px;margin:0;padding:0;background:#fff;}
+.order-create .order-text-form-actions .order-reference-actions{display:flex;gap:8px;margin:0;}
+.order-create .order-text-form-actions .order-reference-actions>button{padding:0 8px;height:36px;min-height:36px;font-size:14px;white-space:nowrap;}
+.order-create .order-text-form-actions>button[type=submit]{flex:1;min-width:0;width:auto;height:44px;min-height:44px;margin:0;padding:0 8px;font-size:14px;white-space:nowrap;}
+@media(max-width:360px){.order-create .order-text-form-actions{gap:12px;}.order-create .order-text-form-actions .order-reference-actions{gap:6px;}.order-create .order-text-form-actions .order-reference-actions>button{padding-inline:6px;}}
+
+/* 文字医嘱添加按钮与引用按钮等高，按文案宽度靠右显示。 */
+.order-create .order-text-form-actions>button[type=submit]{flex:0 0 auto;width:auto;height:36px;min-height:36px;margin-left:auto;padding:0 12px;}
+.order-create .order-text-form-actions>.order-text-reference-toolbar{min-height:36px;}
+
+/* 新建工具栏已提供12px区块间距，草药列表不再重复增加顶部留白。 */
+.patient-detail-page .orders-create-toolbar+.herbal-order-workspace{padding-top:0;}
+
+/* 引用历史中的成组医嘱使用括号连接，组内条目纵向排列。 */
+.order-reference-popup .order-cite-card>.order-reference-group{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-width:0;padding-left:16px;}
+.order-reference-popup .order-reference-group>.order-reference-medication{display:block;width:100%;min-width:0;}
+
+/* 医嘱分类复用WmTabs，按用户指定的卡片样式等宽铺满整行。 */
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs{box-sizing:border-box;display:flex;flex-wrap:nowrap;gap:8px;width:100%;padding:12px 16px;background:#fff;}
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:0;height:32px;min-height:32px;margin:0;padding:0 4px;border:0;border-radius:6px;background:#f3f3f3;color:#666;font-size:14px;line-height:20px;white-space:nowrap;}
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button[aria-pressed=true]{background:var(--wdm-brand);color:#fff;font-weight:600;}
+@media(max-width:360px){.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs{gap:6px;padding-inline:10px;}}
+
+/* 医嘱页签采用用户指定的矩形底色样式，取消旧胶囊及下划线装饰。 */
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button{height:32px;min-height:32px;border-radius:6px;background:#f7f7f7;color:#666;font-size:16px;line-height:24px;font-weight:400;box-shadow:none;}
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button[aria-pressed=true]{background:#0075f5;color:#fff;font-weight:600;}
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button::after,.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button::before{display:none;content:none;}
+@media(max-width:360px){.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button{font-size:14px;}}
+
+/* 分类下方统一操作行：左侧有效筛选、右侧新建。 */
+.patient-detail-page .orders-workspace .orders-term-tabs{flex:1;width:100%;}
+.patient-detail-page .orders-create-toolbar{gap:16px;}
+.patient-detail-page .orders-create-toolbar>.order-filter{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;width:auto;min-width:0;height:36px;min-height:36px;margin:0 auto 0 0;padding:0;border:0;border-radius:0;background:transparent;color:#666;font-size:14px;line-height:24px;white-space:nowrap;}
+.patient-detail-page .orders-create-toolbar>.order-filter[hidden]{display:none;}
+.patient-detail-page .orders-create-toolbar>.order-new{margin-left:auto;}
+.patient-detail-page .orders-create-toolbar .order-switch-track{box-sizing:border-box;flex:none;width:34px;height:20px;padding:2px;}
+.patient-detail-page .orders-create-toolbar .order-switch-track::before{width:16px;height:16px;}
+
+/* 已开立医嘱编辑与批量操作。 */
+.order-issued-editor .order-issued-edit-form{flex:1;min-height:0;overflow:auto;padding:12px 16px;background:#f3f5f9;}
+.order-issued-editor fieldset{min-width:0;margin:0 0 12px;padding:12px 16px;border:0;border-radius:4px;background:#fff;}
+.order-issued-editor legend{padding:4px 0;font-size:16px;font-weight:500;}
+.order-issued-editor .order-issued-field{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #eee;font-size:16px;}
+.order-issued-editor .order-issued-field>span{flex:0 0 80px;color:#666;}
+.order-issued-editor .order-issued-field em{color:#f56c6c;font-style:normal;}
+.order-issued-editor .order-issued-field>.wm-mobile-input{flex:1;min-width:0;width:0;margin:0;padding:8px 0;border:0;background:#fff;font:inherit;text-align:right;}
+.order-issued-editor .order-issued-field>textarea.wm-mobile-input{text-align:left;resize:vertical;}
+.order-issued-editor [data-issued-error]{color:#e5484d;font-size:14px;}
+.patient-detail-page .order-actions{gap:8px;box-sizing:border-box;}
+.patient-detail-page .order-actions>span{flex:none;font-size:12px;white-space:nowrap;}
+.patient-detail-page .order-actions>button{flex:none;padding:0 8px;font-size:14px;white-space:nowrap;}
+
+.order-issued-editor .order-issued-picker{flex:1;min-width:0;min-height:44px;margin:0;padding:8px 0;border:0;background:transparent;color:#333;font-size:16px;line-height:24px;text-align:right;}
+.order-issued-editor .order-issued-field>input[hidden]{display:none;}
+
+/* 生成处方先编辑后确认，复用Win移动端导航、选择器和步进器结构。 */
+dialog.prescription-generation .rx-generation-body{flex:1;min-height:0;overflow:auto;margin:0;padding:12px 10px;background:#f3f5f9;}
+.prescription-generation .rx-generation-card{margin:0 0 12px;padding:12px 16px;border-radius:4px;background:#fff;}
+.prescription-generation .rx-generation-card h3{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:16px;line-height:24px;}
+.prescription-generation .rx-generation-card h3 small{font-size:14px;font-weight:400;color:#999;}
+.prescription-generation .rx-generation-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid #eee;font-size:16px;}
+.prescription-generation .rx-generation-field>span{flex:none;color:#666;}
+.prescription-generation .rx-generation-field em{color:#f56c6c;font-style:normal;}
+.prescription-generation .rx-generation-field>button{min-width:0;min-height:44px;padding:8px 0;border:0;background:transparent;color:#0075f5;font-size:16px;text-align:right;overflow-wrap:anywhere;}
+.prescription-generation .rx-generation-item{padding:12px 0;border-bottom:1px solid #eee;}
+.prescription-generation .rx-generation-item:last-child{border-bottom:0;}
+.prescription-generation .rx-generation-item strong{font-size:16px;line-height:24px;}
+.prescription-generation .rx-generation-item p{margin:6px 0;color:#666;font-size:14px;line-height:22px;overflow-wrap:anywhere;}
+.prescription-generation .rx-generation-quantities{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:14px;color:#666;}
+.prescription-generation .rx-generation-stepper{display:flex;align-items:center;gap:8px;}
+.prescription-generation .rx-generation-stepper>div{display:flex;align-items:center;gap:2px;}
+.prescription-generation .rx-generation-stepper button{width:28px;height:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:4px;background:#f3f5f9;color:#666;font-size:20px;}
+.prescription-generation .rx-generation-stepper input{box-sizing:border-box;min-width:0;width:44px;height:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:#f3f5f9;font:inherit;text-align:center;appearance:textfield;}
+.prescription-generation .rx-generation-stepper input::-webkit-inner-spin-button{appearance:none;}
+.prescription-generation .rx-generation-error{color:#e5484d;font-size:14px;line-height:22px;}
+.prescription-generation>footer{gap:12px;}
+.prescription-generation .wm-mobile-picker .wm-standard-search{box-sizing:border-box;display:flex;align-items:center;flex:none;height:36px;min-height:36px;margin:0 0 12px;padding:0 12px;background:#f3f5f9;}
+.prescription-generation .wm-mobile-picker .wm-standard-search input{height:36px;min-height:36px;margin:0;padding:0;}
+.prescription-generation .wm-mobile-picker .wm-order-options [hidden]{display:none;}
+
+/* 期限与有效筛选同排，新建统一放到底部最右侧。 */
+.patient-detail-page .orders-workspace .orders-term{align-items:center;gap:12px;padding:0 16px;}
+.patient-detail-page .orders-workspace .orders-term .orders-term-tabs{flex:1;min-width:0;width:auto;}
+.patient-detail-page .orders-workspace .orders-term>.order-filter{box-sizing:border-box;display:flex;align-items:center;gap:8px;flex:none;width:auto;height:44px;min-height:44px;margin:0;padding:0;border:0;background:transparent;color:#666;font-size:14px;white-space:nowrap;}
+.patient-detail-page .orders-workspace .orders-term .order-switch-track{box-sizing:border-box;flex:none;width:34px;height:20px;padding:2px;}
+.patient-detail-page .orders-workspace>.herbal-order-workspace{padding-top:12px;}
+.patient-detail-page .order-actions.herbal-bottom-actions{justify-content:flex-end;}
+#app .patient-detail-page .orders-workspace :is(.order-actions,.ap-list-actions) [data-bottom-new]{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:56px;width:auto;height:44px;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--wdm-brand);border-radius:4px;background:var(--wdm-brand);color:#fff;font-size:16px;font-weight:400;line-height:24px;white-space:nowrap;}
+.patient-detail-page .ap-list-actions .ap-selection-actions{display:flex;align-items:center;gap:8px;width:100%;min-width:0;}
+@media(max-width:390px){.patient-detail-page .order-actions{gap:6px;padding-inline:10px;}.patient-detail-page .order-actions>button{padding-inline:6px;}.patient-detail-page .orders-workspace .orders-term{gap:8px;padding-inline:10px;}.patient-detail-page .orders-workspace .orders-term>.order-filter{gap:6px;font-size:12px;}}
+.patient-detail-page .orders-workspace .orders-term>.order-filter>.order-switch-track::before{box-sizing:border-box;width:16px;height:16px;min-width:16px;min-height:16px;margin:0;}
+.patient-detail-page .orders-workspace .orders-term>.order-filter[aria-checked=true]>.order-switch-track::before{transform:translateX(14px);}
+
+/* 底部操作按钮统一固定间距，剩余空间留在已选数量之后。 */
+.patient-detail-page .orders-workspace .order-actions,.patient-detail-page .orders-workspace .ap-list-actions .ap-selection-actions{gap:8px;}
+.patient-detail-page .orders-workspace .order-actions>span{margin-right:auto;}
+
+/* 期限页签左对齐，不再等分占用剩余宽度。 */
+.patient-detail-page .orders-workspace .orders-term .orders-term-tabs{display:flex;justify-content:flex-start;flex:1;gap:24px;min-width:0;width:auto;}
+.patient-detail-page .orders-workspace .orders-term .orders-term-tabs>button{flex:0 0 auto;width:auto;min-width:0;margin:0;padding:8px 0;}
+
+/* 生成处方复用WmStepperField：字段标签左侧，标准36px步进器及单位右侧。 */
+.prescription-generation .rx-generation-quantities{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:12px;}
+.prescription-generation .rx-generation-quantities>.wm-stepper-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0;padding:8px 0;box-sizing:border-box;}
+.prescription-generation .rx-generation-quantities>.wm-stepper-field+.wm-stepper-field{border-top:1px solid #eee;}
+.prescription-generation .rx-generation-quantities .wm-field-label{margin:0;color:#666;font-size:16px;line-height:24px;}
+.prescription-generation .rx-generation-quantities .wm-stepper{display:grid;grid-template-columns:36px 62px 36px;gap:2px;align-items:center;}
+.prescription-generation .rx-generation-quantities .wm-stepper>button,.prescription-generation .rx-generation-quantities .wm-stepper>input{box-sizing:border-box;width:100%;height:36px;min-height:36px;margin:0;padding:0;border:0;background:#f3f5f9;text-align:center;box-shadow:none;}
+.prescription-generation .rx-generation-quantities .wm-stepper>button{border-radius:4px;color:#666;font-size:22px;line-height:36px;}
+.prescription-generation .rx-generation-quantities .wm-stepper>input{border-radius:0;color:#333;font-size:16px;line-height:24px;appearance:textfield;}
+.prescription-generation .rx-generation-quantities .wm-stepper>input::-webkit-inner-spin-button{appearance:none;}
+.prescription-generation .rx-generation-quantities .wm-stepper>button:disabled{background:#f7f8fa;color:#c9c9c9;}
+.prescription-generation .rx-generation-quantities .wm-stepper-with-unit{gap:8px;}
+.prescription-generation .rx-generation-quantities .wm-stepper-with-unit>small{min-width:16px;color:#666;font-size:14px;line-height:24px;}
+
+/* 处方时间、诊断共用Win移动端表单选择字段。 */
+.prescription-generation .wm-form-select-field.rx-generation-field{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:52px;margin:0;padding:0;border-bottom:1px solid #eee;}
+.prescription-generation .wm-form-select-field>.wm-field-label{flex:0 0 80px;margin:0;font-size:16px;line-height:24px;color:#666;}
+.prescription-generation .wm-form-select-field .wm-required{position:static;display:inline;margin:0 0 0 4px;color:#f56c6c;font-size:14px;}
+.prescription-generation .wm-form-select-field>.wm-picker-cell{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0;min-height:44px;margin:0;padding:8px 0;border:0;background:transparent;color:#333;font-size:16px;line-height:24px;text-align:right;}
+.prescription-generation .wm-form-select-field>.wm-picker-cell.is-placeholder{color:#999;}
+.prescription-generation .wm-form-select-field [data-picker-label]{min-width:0;overflow-wrap:anywhere;}
+.prescription-generation .wm-form-select-field .wm-dropdown-icon{display:block;flex:none;width:16px;height:16px;color:#999;transform:rotate(-90deg);}
+/* Shared Win Mobile form rows in issued-order editing. */
+.order-issued-editor .wm-stepper-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0;padding:0;border-bottom:1px solid #eee;}
+.order-issued-editor .wm-stepper-field>.wm-field-label{flex:0 0 80px;color:#666;font-size:16px;}
+.order-issued-editor .wm-stepper-with-unit{display:flex;align-items:center;min-width:0;}
+.order-issued-editor .wm-stepper{display:flex;align-items:center;gap:2px;}
+.order-issued-editor .wm-stepper>button,.order-issued-editor .wm-stepper>input{box-sizing:border-box;height:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:3px;background:#f5f6f9;text-align:center;}
+.order-issued-editor .wm-stepper>button{width:36px;min-width:36px;font-size:22px;}
+.order-issued-editor .wm-stepper>input{width:64px;font-size:16px;}
+.order-issued-editor .wm-stepper>button:disabled{color:#ccc;}
+.order-issued-editor .order-issued-more{margin-top:12px;}
+.order-issued-editor .order-issued-more>summary{padding:12px 0;font-size:14px;color:#666;cursor:pointer;}
+.order-issued-editor [data-quantity-hint]{display:block;margin-top:10px;color:#999;line-height:20px;}
+/* Drug editing follows the source field hierarchy. */
+.order-issued-editor .issued-drug-heading{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.order-issued-editor .issued-drug-heading>div{flex:1;min-width:0;}
+.order-issued-editor .issued-drug-heading h3{margin:0;font-size:20px;line-height:28px;color:#202838;overflow-wrap:anywhere;}
+.order-issued-editor .issued-drug-heading p{margin:5px 0 0;font-size:14px;line-height:20px;color:#71809a;}
+.order-issued-editor .issued-term-tag{flex:none;margin-top:3px;padding:3px 8px;border-radius:12px;background:#eaf2ff;color:#4a83ff;font-size:12px;white-space:nowrap;}
+.order-issued-editor .issued-drug-heading>button{min-width:24px;min-height:28px;margin:0;padding:0;color:#b9c3d2;font-size:26px;}
+.order-issued-editor .issued-dose-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee;}
+.order-issued-editor .issued-dose-row>.wm-stepper-field{flex:1;min-width:0;border:0;}
+.order-issued-editor .issued-dose-unit{display:flex;align-items:center;flex:none;}
+.order-issued-editor .issued-dose-unit .order-issued-picker{color:#397cff;white-space:nowrap;}
+.order-issued-editor .wm-stepper-with-unit>small{margin-left:8px;font-size:16px;color:#333;}
+.order-issued-editor .order-issued-field>span em{margin-right:2px;}
+.order-issued-editor .issued-total-value{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:1;min-width:0;}
+.order-issued-editor .issued-total-value output{font-size:16px;color:#333;}
+.order-issued-editor .issued-total-value [data-quantity-hint]{display:inline;margin:0;padding:3px 6px;border-radius:4px;background:#eaf2ff;color:#397cff;font-size:12px;line-height:18px;}
+.order-issued-editor .issued-total-value [data-quantity-hint].is-unresolved{color:#b36b00;background:#fff5df;}
+.order-issued-editor .order-issued-more>summary{display:flex;align-items:center;gap:8px;list-style:none;line-height:22px;}
+.order-issued-editor .order-issued-more>summary::-webkit-details-marker{display:none;}
+.order-issued-editor .order-issued-more>summary>span:first-child{flex:1;}
+.order-issued-editor .order-issued-more summary time{color:#8b9ab3;font-size:12px;white-space:nowrap;}
+/* Win Mobile bottom action groups: 32 design px = 16 CSS px. */
+dialog.order-create>footer,
+dialog.order-drug-config-sheet>footer{
+ box-sizing:border-box;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:16px;
+ padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+dialog.order-create>footer>button,
+dialog.order-drug-config-sheet>footer>button{
+ box-sizing:border-box;flex:0 0 auto;width:auto;min-width:80px;max-width:none;height:44px;min-height:44px;margin:0;padding:0 16px;white-space:nowrap;
+}
+dialog.order-create>footer>.order-cart-trigger,
+dialog.order-create>footer>[data-open-cart],
+dialog.herbal-prescribing>footer>[data-herbal-staged]{margin-right:auto;}
+dialog.order-create>footer>.order-cart-trigger,
+dialog.order-create>footer>[data-open-cart]{min-width:44px;padding:0;}
+dialog.order-drug-config-sheet>footer>button:only-child{flex:1;width:100%;}
+/* WmInput: optional instruction field in the issued-order editor. */
+.order-issued-editor .order-issued-more>.wm-input-field.order-issued-note{display:flex;align-items:center;gap:12px;min-height:52px;margin:0;padding:0;border-bottom:1px solid #eee;}
+.order-issued-editor .order-issued-note>.wm-field-label{flex:0 0 80px;margin:0;color:#666;font-size:16px;line-height:24px;}
+.order-issued-editor .order-issued-note>input.wm-mobile-input{box-sizing:border-box;flex:1;min-width:0;width:0;height:36px;min-height:36px;margin:8px 0;padding:6px 12px;border:1px solid transparent;border-radius:4px;background:#f5f6f9;color:#333;font-size:16px;line-height:22px;text-align:left;box-shadow:none;}
+.order-issued-editor .order-issued-note>input.wm-mobile-input::placeholder{color:#999;}
+.order-issued-editor .order-issued-note>input.wm-mobile-input:focus{border-color:var(--wdm-brand);outline:none;box-shadow:none;}
+.order-issued-editor .order-issued-note>input.wm-mobile-input:disabled{color:#999;background:#f5f6f9;}
+/* Long-term categories retain the same six-column sizing as temporary orders. */
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:start;}
+.patient-detail-page .orders-workspace .orders-categories.wm-order-category-tabs>button{width:100%;min-width:0;}

@@ -7,10 +7,10 @@
 .wm-mobile-picker>header h2{font-size:18px;line-height:26px;font-weight:500;margin:0;}
 .wm-mobile-picker>.wm-order-options{flex:1;min-height:0;overflow-y:auto;}
 .wm-mobile-picker>[data-picker-confirm]{flex:none;width:100%;height:44px;min-height:44px;margin:12px 0 0;}
-:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel) :is([role=option],[data-picker-index]){box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 0;border:0;border-bottom:1px solid #eee;border-radius:0;background:#fff;color:#333;text-align:left;font:inherit;font-size:16px;line-height:24px;white-space:normal;}
-:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel) [role=option]::after{content:'';box-sizing:border-box;flex:none;width:20px;height:20px;border:1px solid #c9c9c9;border-radius:50%;}
-:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel) [role=option][aria-selected=true]{color:#0075f5;background:#fff;}
-:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel) [role=option][aria-selected=true]::after{border:6px solid #0075f5;}
+:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel):not(.range-wheel) :is([role=option],[data-picker-index]){box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 0;border:0;border-bottom:1px solid #eee;border-radius:0;background:#fff;color:#333;text-align:left;font:inherit;font-size:16px;line-height:24px;white-space:normal;}
+:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel):not(.range-wheel) [role=option]::after{content:'';box-sizing:border-box;flex:none;width:20px;height:20px;border:1px solid #c9c9c9;border-radius:50%;}
+:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel):not(.range-wheel) [role=option][aria-selected=true]{color:#0075f5;background:#fff;}
+:is(dialog,.sc-sheet,.booking-people-sheet) [role=listbox]:not(.winpad-wheel):not(.range-wheel) [role=option][aria-selected=true]::after{border:6px solid #0075f5;}
 :is(#app,dialog) input:is([type=checkbox],[type=radio]){box-sizing:border-box;flex:none;width:20px;height:20px;min-width:20px;margin:0;accent-color:#0075f5;vertical-align:middle;}
 :is(#app,dialog) input:is([type=checkbox],[type=radio]):disabled{accent-color:#c9c9c9;cursor:not-allowed;}
 :is(.wm-mobile-picker,.wm-bottom-popup) [role=option]:disabled{color:#999;background:#f3f3f3;}
@@ -97,3 +97,123 @@ dialog.wm-mobile-picker>header .wm-picker-close:focus-visible{outline:2px solid 
 
 /* 关闭图标与列表右侧20px单选标记共用中心线；点击区域仍为44px。 */
 dialog.wm-mobile-picker>header button.wm-picker-close{transform:translateX(12px);}
+
+/* 医嘱列表式选择器：Popup + 单选列表，统一边距和固定标题栏。 */
+dialog.wm-order-picker{box-sizing:border-box;max-height:75dvh;padding:0 16px calc(12px + env(safe-area-inset-bottom));border:0;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;}
+dialog.wm-order-picker[open]{display:flex;flex-direction:column;}
+dialog.wm-order-picker::backdrop{background:rgba(0,0,0,.6);}
+dialog.wm-order-picker>header{display:grid;flex:none;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:56px;margin:0;padding:0;border-bottom:1px solid #e7e7e7;background:#fff;}
+dialog.wm-order-picker>header h2{margin:0;text-align:center;color:#000;font-size:18px;line-height:26px;font-weight:500;}
+dialog.wm-order-picker>header button{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0;background:transparent;color:var(--wdm-brand);font-size:16px;line-height:24px;}
+dialog.wm-order-picker>.wm-order-options{flex:0 1 auto;min-height:0;height:auto;max-height:55dvh;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;}
+dialog.wm-order-picker>.wm-order-options::-webkit-scrollbar{display:none;}
+dialog.wm-order-picker>.wm-order-options[role=listbox]>button[role=option]{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 0;font-size:16px;line-height:24px;text-align:left;}
+dialog.wm-order-picker>.wm-order-options>button:last-child{border-bottom:0;}
+
+/* 草药表单：星号独立占位，必填与非必填标题共用文字左边界。 */
+dialog.herbal-prescribing .herbal-field{position:relative;padding-left:10px;}
+dialog.herbal-prescribing .herbal-field>span:first-child,dialog.herbal-prescribing .herbal-field>label{display:inline-flex;align-items:center;flex:none;min-width:64px;min-height:24px;margin:0;font-size:16px;line-height:24px;}
+dialog.herbal-prescribing .herbal-field .herbal-required{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:8px;margin:0;color:#f56c6c;font-size:14px;line-height:24px;font-style:normal;text-align:left;}
+dialog.herbal-prescribing .herbal-field>button[data-herbal-picker]{margin:0;padding-right:0;text-align:right;}
+
+/* 草药引用模板：搜索与范围切换共用一行，留白对齐下方内容。 */
+dialog.herbal-reference-workspace .herbal-cite-toolbar{display:flex;flex:none;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:12px;background:#fff;}
+dialog.herbal-reference-workspace .herbal-cite-toolbar>.wm-standard-search{flex:1 1 0;width:0;min-width:0;max-width:100%;overflow:hidden;}
+dialog.herbal-reference-workspace .herbal-cite-toolbar>.wm-standard-search input{flex:1 1 0;width:0;min-width:0;max-width:100%;text-overflow:clip;}
+dialog.herbal-reference-workspace .herbal-cite-toolbar>.order-kind-tabs{flex:0 0 auto;}
+dialog.herbal-reference-workspace .herbal-cite-toolbar+.herbal-cite-body{margin-top:0;}
+
+/* 与治疗引用模板一致：上下区块同宽，外侧10px，搜索区内部8px。 */
+dialog.herbal-reference-workspace .herbal-cite-toolbar{align-self:stretch;width:auto;max-width:calc(100% - 20px);margin:12px 10px 0;padding:8px;border:0;border-radius:4px;}
+dialog.herbal-reference-workspace .herbal-cite-toolbar+.herbal-cite-body{margin:12px 10px 0;}
+
+/* 全部医嘱共用历史建床筛选；标题独立保留“引用历史”。 */
+dialog .order-history-bed-filter{box-sizing:border-box;display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:0;padding:12px 16px;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;background:#fff;font-size:14px;line-height:24px;text-align:left;}
+dialog .order-history-bed-filter>span:first-child{flex:none;color:#666;}
+dialog .order-history-bed-filter>span:last-child{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;color:#0075f5;overflow-wrap:anywhere;}
+dialog.order-history-bed-picker{box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;height:70dvh;max-height:85dvh;padding:0 16px calc(12px + env(safe-area-inset-bottom));border:0;border-radius:16px 16px 0 0;background:#fff;overflow:hidden;}
+dialog.order-history-bed-picker[open]{display:flex;flex-direction:column;gap:12px;}
+dialog.order-history-bed-picker::backdrop{background:#0006;}
+dialog.order-history-bed-picker>header{display:flex;flex:none;align-items:center;justify-content:center;position:relative;min-height:56px;margin:0;padding:0;border:0;background:#fff;color:#222;}
+dialog.order-history-bed-picker>header h2{margin:0;font-size:18px;line-height:26px;}
+dialog.order-history-bed-picker>header button{position:absolute;right:0;width:44px;min-height:44px;border:0;background:none;color:#999;font-size:28px;}
+dialog.order-history-bed-picker>.wm-standard-search{box-sizing:border-box;flex:none;width:100%;min-width:0;height:36px;min-height:36px;margin:0;padding:0 12px;background:#f3f5f9;border-radius:4px;}
+dialog.order-history-bed-picker .order-history-bed-options{flex:1;min-height:0;overflow:auto;}
+dialog.order-history-bed-picker .order-history-bed-options>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:0 0 8px;padding:12px;border:0;border-radius:4px;background:#fff;text-align:left;font-size:16px;line-height:24px;}
+dialog.order-history-bed-picker .order-history-bed-options>button[aria-selected=true]{background:#edf5ff;color:#0075f5;}
+dialog.order-history-bed-picker>footer{position:static;display:block;flex:none;transform:none;width:100%;margin:0;padding:0;border:0;background:#fff;}
+dialog.order-history-bed-picker>footer>button{width:100%;height:44px;min-height:44px;background:#0075f5;color:#fff;border:0;border-radius:22px;}
+
+/* 屏蔽外层开立页面对内层建床选择弹窗的按钮规则。 */
+dialog dialog.order-history-bed-picker .order-history-bed-options>button{display:flex;justify-content:space-between;width:100%;height:auto;min-height:56px;padding:12px;border:0;border-radius:4px;background:#fff;}
+dialog dialog.order-history-bed-picker .order-history-bed-options>button[aria-selected=true]{background:#edf5ff;color:#0075f5;}
+dialog dialog.order-history-bed-picker .order-history-bed-options>button::after{display:none;content:none;}
+dialog dialog.order-history-bed-picker>footer>button{display:block;box-sizing:border-box;flex:none;width:100%;max-width:none;height:44px;min-height:44px;margin:0;border:0;border-radius:22px;background:#0075f5;color:#fff;}
+
+.order-create .order-text-reference-toolbar .wm-standard-search[hidden]{display:none;}
+.order-create .order-text-reference-toolbar .order-reference-actions{margin-left:auto;}
+/* 引用页的通用操作栏选择器会匹配嵌套弹窗，建床选择保持独立布局。 */
+dialog.order-history-bed-picker>footer{display:block!important;position:static!important;box-sizing:border-box;width:100%!important;max-width:none!important;padding:0!important;transform:none!important;}
+dialog.order-history-bed-picker [data-bed-confirm]{display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;border-radius:22px!important;text-align:center;}
+dialog.order-history-bed-picker .order-history-bed-options [role=option][aria-selected=true]{background:#edf5ff;border-bottom:0;border-radius:4px;}
+
+dialog.order-history-bed-picker .order-history-bed-options [role=option][aria-selected=true]{background:#edf5ff!important;}
+
+/* Win Mobile 基础表单单元格：750稿100px折算50px。 */
+dialog .wm-picker-cell.order-history-bed-filter{box-sizing:border-box;display:flex;flex:none;align-items:center;justify-content:flex-start;gap:12px;width:100%;max-width:100%;height:50px;min-height:50px;margin:0;padding:0 16px;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;background:#fff;font-size:16px;line-height:24px;}
+dialog .wm-picker-cell.order-history-bed-filter>.order-history-bed-label{flex:none;color:#666;text-align:left;}
+dialog .wm-picker-cell.order-history-bed-filter>.order-history-bed-value{flex:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;color:#0075f5;}
+dialog .wm-picker-cell.order-history-bed-filter>svg{display:block;flex:0 0 16px;width:16px;height:16px;color:#999;}
+
+/* 建床筛选与36px搜索框采用相同区域尺寸，上方留出12px。 */
+dialog .wm-picker-cell.order-history-bed-filter{width:calc(100% - 20px);max-width:calc(100% - 20px);height:36px;min-height:36px;margin:12px 10px 0;padding:0 8px;border:0;border-radius:4px;gap:8px;}
+/* 历史建床复用共享WmPicker，搜索与选项共用左右16px留白。 */
+dialog.wm-mobile-picker.order-history-native-picker{box-sizing:border-box;width:100%;max-width:480px;height:60dvh;max-height:75dvh;padding:0 16px calc(12px + env(safe-area-inset-bottom));overflow:hidden;}
+dialog.wm-mobile-picker.order-history-native-picker[open]{display:flex;flex-direction:column;gap:12px;}
+dialog.wm-mobile-picker.order-history-native-picker>header{flex:none;margin:0;min-height:56px;}
+dialog.wm-mobile-picker.order-history-native-picker>.wm-standard-search{box-sizing:border-box;flex:none;width:100%;height:36px;min-height:36px;margin:0;padding:0 12px;overflow:hidden;}
+dialog.wm-mobile-picker.order-history-native-picker>.wm-order-options{box-sizing:border-box;flex:1;min-height:0;width:100%;max-height:none;margin:0;padding:0;overflow:auto;}
+dialog.wm-mobile-picker.order-history-native-picker .wm-order-options>button[hidden],dialog.wm-mobile-picker.order-history-native-picker>[data-bed-empty][hidden]{display:none;}
+dialog.wm-mobile-picker.order-history-native-picker>[data-picker-confirm]{flex:none;width:100%;height:44px;min-height:44px;margin:0;border-radius:22px;}
+
+/* 与搜索工具区域整体等高：36px内容 + 上下各8px留白。 */
+dialog .wm-picker-cell.order-history-bed-filter{height:52px;min-height:52px;padding:8px;}
+
+/* 历史建床使用共享WmInputField表单录入结构，选择结果只读回显。 */
+dialog .wm-picker-cell.order-history-form-field{position:relative;display:block;height:52px;min-height:52px;padding:8px;background:#fff;}
+dialog .order-history-form-field>.wm-input-field{display:flex;align-items:center;gap:12px;width:100%;height:36px;min-height:36px;margin:0;padding:0 24px 0 0;box-sizing:border-box;}
+dialog .order-history-form-field .wm-field-label{flex:none;margin:0;color:#666;font-size:16px;line-height:24px;}
+dialog .order-history-form-field input.wm-mobile-input{flex:1;min-width:0;width:0;height:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#0075f5;font-size:16px;line-height:24px;text-align:right;text-overflow:ellipsis;pointer-events:none;}
+dialog .order-history-form-field>.order-history-field-select{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;width:100%;height:100%;min-height:0;margin:0;padding:0 8px;border:0;background:transparent;color:#999;}
+dialog .order-history-form-field>.order-history-field-select>svg{width:16px;height:16px;flex:none;}
+
+/* 历史建床选择器独立遵循移动端弹层布局，覆盖外层草药表单继承。 */
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;height:auto;min-height:0;max-height:75dvh;padding:0 16px calc(16px + env(safe-area-inset-bottom));border:0;border-radius:12px 12px 0 0;background:#fff;overflow:hidden;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker[open]{display:flex;flex-direction:column;gap:12px;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>header{box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;flex:0 0 56px;width:100%;height:56px;min-height:56px;margin:0;padding:0;border:0;background:#fff;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>header h2{margin:0;font-size:18px;line-height:26px;font-weight:500;text-align:center;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>header .wm-picker-close{position:static;transform:none;width:44px;height:44px;min-height:44px;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>.wm-standard-search{box-sizing:border-box;display:flex;align-items:center;gap:8px;flex:0 0 36px;width:100%;height:36px;min-height:36px;max-height:36px;margin:0;padding:0 12px;border:0;border-radius:4px;background:#f3f5f9;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>.wm-standard-search::before{display:none;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>.wm-standard-search input{box-sizing:border-box;flex:1;min-width:0;width:0;height:36px;min-height:36px;max-height:36px;margin:0;padding:0;border:0;background:transparent;font-size:16px;line-height:24px;box-shadow:none;outline:none;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>.wm-order-options{flex:0 1 auto;width:100%;height:auto;min-height:0;max-height:calc(75dvh - 200px - env(safe-area-inset-bottom));margin:0;padding:0;overflow:auto;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker .wm-order-options>button[role=option]{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;height:auto;min-height:52px;margin:0;padding:12px 0;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;font-size:16px;line-height:24px;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker .wm-order-options>button[hidden]{display:none;}
+dialog.wm-mobile-picker.order-history-native-picker.order-history-native-picker>[data-picker-confirm]{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:100%;height:44px;min-height:44px;max-height:44px;margin:0;padding:0 16px;border:0;border-radius:22px;background:#0075f5;color:#fff;font-size:16px;line-height:24px;}
+
+/* 显式呈现建床表单选择框，标签与录入区分开。 */
+dialog .order-history-form-field>.wm-input-field{padding-right:0;gap:12px;}
+dialog .order-history-form-field .wm-field-label{width:80px;}
+dialog .order-history-form-field input.wm-mobile-input{height:36px;min-height:36px;padding:0 32px 0 12px;border:1px solid #e7e7e7;border-radius:4px;background:#f3f5f9;text-align:left;color:#333;font-size:14px;}
+dialog .order-history-form-field>.order-history-field-select{left:100px;right:8px;width:calc(100% - 108px);padding-right:10px;}
+dialog .order-history-form-field:focus-within input.wm-mobile-input{border-color:#0075f5;}
+
+/* 历史建床采用用法字段同款无框表单选择单元格。 */
+dialog .order-history-form-field input.wm-mobile-input{padding:0 24px 0 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#333;font-size:16px;text-align:right;}
+dialog .order-history-form-field:focus-within input.wm-mobile-input{border:0;}
+dialog .order-history-form-field>.order-history-field-select{padding-right:0;}
+dialog .order-history-form-field>.order-history-field-select>svg{transform:rotate(-90deg);color:#999;}
+
+/* 历史建床表单内容距白色区块左右各16px，保持统一单元格留白。 */
+dialog .wm-picker-cell.order-history-form-field{padding:8px 16px;}
+dialog .order-history-form-field>.order-history-field-select{left:108px;right:16px;width:calc(100% - 124px);padding:0;}

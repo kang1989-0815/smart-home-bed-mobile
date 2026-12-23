@@ -1,0 +1,6 @@
+import {escapeField as esc,WmEmpty} from './mobile-form.js?v=20261223-emr-reference-disabled';
+// Shared demo report results used by Reports and EMR history references.
+const bloodCount=[{code:'WBC',name:'白细胞',result:'6.2 ×10⁹/L',reference:'3.5–9.5 ×10⁹/L'},{code:'HGB',name:'血红蛋白',result:'132 g/L',reference:'115–150 g/L'},{code:'PLT',name:'血小板',result:'220 ×10⁹/L',reference:'125–350 ×10⁹/L'}];
+export function labReportItems(report){return Array.isArray(report.results)?report.results:report.id==='a3'?bloodCount:[];}
+export function renderLabReportDetails(report){const items=labReportItems(report);return items.length?`<div class="pd-report-table-scroll" data-component="WmLabReportDetails"><table class="pd-report-table" aria-label="检验结果"><thead><tr><th scope="col">项目</th><th scope="col">结果</th><th scope="col">参考范围</th></tr></thead><tbody>${items.map(item=>`<tr><th scope="row"><strong>${esc(item.name)}</strong><small>${esc(item.code||'')}</small></th><td>${esc(item.result)}</td><td>${esc(item.reference||'—')}</td></tr>`).join('')}</tbody></table></div>`:WmEmpty({text:'暂无检验结果'});}
+export function labReportText(report){const items=labReportItems(report);return items.length?[report.name,...items.map(item=>`${item.name} ${item.result}（参考范围：${item.reference||'—'}）`)].join('\n'):report.text||report.content||report.name;}

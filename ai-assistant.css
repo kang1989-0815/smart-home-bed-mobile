@@ -1,0 +1,636 @@
+.ai-page{background:#f3f5f9;min-height:calc(100dvh - 28px);padding-bottom:calc(70px + env(safe-area-inset-bottom));font-size:16px;line-height:24px;color:#000}.ai-tabs{display:flex;background:#fff;border-bottom:1px solid #e7e7e7}.ai-tabs>button{position:relative;flex:1;min-height:44px;font-size:16px;color:#666}.ai-tabs>button[aria-selected=true]{color:var(--wdm-brand);font-weight:500}.ai-tabs>button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:var(--wdm-brand)}.ai-nav>button{font-size:14px;white-space:nowrap}.ai-choose{display:flex;align-items:center;gap:10px;width:100%;padding:16px;background:#fff;text-align:left;color:var(--wdm-brand)}.ai-choose>small{flex:1;font-size:12px;line-height:18px;color:#999}.ai-banner{background:#fff;padding:0}.ai-banner>.patient-banner{margin:0;padding:16px;background:#fff}.ai-context{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--ai-warning-text)}.ai-context>button{font-size:14px;color:var(--wdm-brand)}.ai-demo{padding:6px 16px;margin:0;font-size:12px;color:#999}.ai-messages{padding:12px 16px 0;min-height:30dvh}.ai-welcome,.ai-card{background:#fff;border-radius:4px;padding:16px;margin-bottom:12px}.ai-welcome h2,.ai-card h2{font-size:18px;line-height:26px;margin:0 0 12px;font-weight:500}.ai-welcome p{font-size:14px;line-height:22px;color:#666}.ai-message{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:16px}.ai-message>small{font-size:12px;color:#999}.ai-message>div{max-width:100%;background:#fff;padding:12px;border-radius:4px;overflow-wrap:anywhere;white-space:pre-wrap}.ai-message.is-user{align-items:flex-end}.ai-message.is-user>div{background:#e9f3fe}.ai-message p,.ai-card p{margin:0 0 8px}.ai-message h3,.ai-card h3{font-size:16px;line-height:24px;margin:12px 0 8px;font-weight:600}.ai-shortcuts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;margin-bottom:70px}.ai-shortcuts>button{font-size:14px;line-height:22px;padding:6px 12px;border:1px solid #dbe1ed;border-radius:16px;background:#fff;color:var(--wdm-brand)}.ai-compose{position:fixed;bottom:calc(54px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(100%,480px);box-sizing:border-box;display:flex;gap:8px;align-items:flex-end;padding:12px 16px;border-top:1px solid #e7e7e7;background:#fff;z-index:15}.ai-compose textarea{box-sizing:border-box;flex:1;min-width:0;min-height:44px;max-height:120px;border:0;border-radius:4px;padding:10px;background:#f3f5f9;font:inherit;resize:vertical}.ai-compose>.primary-button{width:auto;margin:0;min-height:44px;height:44px;padding:0 16px;font-size:16px}.ai-plan{padding:0 16px 16px}.ai-plan>.ai-tabs{margin-bottom:12px}.ai-muted{font-size:14px;line-height:22px;color:#999}.ai-warning{font-size:14px;line-height:22px;padding:10px;background:var(--ai-warning-bg);color:var(--ai-warning-text);border-radius:4px}.ai-link{font-size:14px;min-height:36px;color:var(--wdm-brand)}.ai-order{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #e7e7e7}.ai-order input{width:20px;height:20px;accent-color:var(--wdm-brand);flex:none}.ai-order small{display:block;color:#999;font-size:14px}.ai-order strong{font-size:16px;font-weight:400}.ai-card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.ai-card dt{color:#666}.ai-card dd{margin:0;text-align:right}.ai-loading{font-size:14px;color:#999}.ai-patient-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;max-height:80dvh;box-sizing:border-box;border:0;border-radius:12px 12px 0 0;background:#fff;padding:16px;overflow:auto}.ai-patient-dialog::backdrop{background:#0009}.ai-patient-dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.ai-patient-dialog h2{font-size:18px;margin:0}.ai-patient-dialog header button{font-size:24px;min-width:40px;min-height:40px}.ai-patient-options>button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border-bottom:1px solid #e7e7e7;text-align:left}.ai-patient-options>button>span{flex:1}.ai-patient-options small{display:block;font-size:14px;color:#666}.ai-plan-empty .primary-button{font-size:16px}.ai-page .wm-sketch-empty img{object-fit:cover;object-position:top;height:136px;width:160px}.ai-page .wm-sketch-empty{min-height:230px}.ai-page .wm-sketch-empty>strong,.ai-page .wm-sketch-empty>p{width:100%;text-align:center}
+
+/* PC Copilot reference adapted to mobile Win component spacing. */
+.ai-page{background:#f7f9fd;}
+.ai-welcome{display:flex;align-items:center;flex-direction:column;padding:28px 20px;background:linear-gradient(160deg,#edf6ff,#fff 70%);border:1px solid #e9eff9;text-align:center;}
+.ai-copilot-mark{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#55cfff,#6374f8);color:#fff;margin-bottom:8px;}
+.ai-copilot-mark .wm-icon{width:28px;height:28px;}
+.ai-copilot-name{font-size:12px;color:#8599c0;margin-bottom:12px;}
+.ai-welcome h2{font-size:20px;line-height:28px;color:#26364f;}
+.ai-welcome p{margin:0;color:#666;}
+.ai-shortcuts{gap:8px;margin-bottom:116px;}
+.ai-shortcuts>button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:4px;background:#eef3fb;color:#4e6388;padding:7px 10px;}
+.ai-shortcut-icon{display:inline-flex;color:#637cf1;}
+.ai-shortcut-icon .wm-icon{width:18px;height:18px;}
+.ai-compose{padding:10px 12px;background:#fff;}
+.ai-input-wrap{flex:1;min-width:0;background:#f3f6fc;border-radius:6px;border:1px solid #e4ebf6;}
+.ai-compose .ai-input-wrap textarea{display:block;width:100%;min-height:56px;background:transparent;resize:none;}
+.ai-input-meta{display:flex;justify-content:space-between;padding:0 10px 8px;color:#999;font-size:11px;line-height:16px;}
+.ai-message>div{box-sizing:border-box;border:1px solid #edf1f7;line-height:26px;}
+.ai-message.is-user>div{border:0;}
+.ai-answer-note{font-size:12px;line-height:18px;color:#999;margin:8px 0;}
+.ai-answer-actions{display:flex;flex-wrap:wrap;gap:4px 12px;}
+.ai-answer-actions>button{min-height:32px;padding:0;color:#8599c0;font-size:12px;line-height:18px;background:transparent;}
+.ai-answer-actions>button[aria-pressed=true]{color:var(--wdm-brand);font-weight:500;}
+.ai-page .ai-nav>button{font-size:14px;}
+
+/* Separate message content from its action toolbar and keep chat scrollable. */
+.ai-chat-page{height:calc(100dvh - var(--wdm-statusbar-height,28px) - env(safe-area-inset-top));min-height:0;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;padding-bottom:calc(54px + env(safe-area-inset-bottom));}
+.ai-chat-page>.ai-nav,.ai-chat-page>.ai-tabs,.ai-chat-page>.ai-choose,.ai-chat-page>.ai-banner,.ai-chat-page>.ai-demo{flex:none;}
+.ai-chat-page>.ai-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;}
+.ai-chat-page>.ai-shortcuts{flex:none;gap:6px;padding:8px 12px;margin:0;background:#fff;border-top:1px solid #edf1f7;}
+.ai-chat-page>.ai-shortcuts>button{font-size:12px;line-height:20px;padding:5px 8px;}
+.ai-chat-page>.ai-compose{position:static;transform:none;width:100%;flex:none;}
+.ai-message>.ai-answer-actions{display:flex;max-width:100%;flex-wrap:wrap;gap:4px 14px;padding:0;border:0;background:transparent;border-radius:0;white-space:normal;}
+.ai-message>.ai-answer-note{margin:8px 0 4px;line-height:18px;}
+.ai-message>.ai-message-content{width:auto;max-width:100%;}
+.ai-message.is-user>.ai-message-content{max-width:88%;}
+.ai-chat-page .ai-input-wrap textarea{min-height:44px;max-height:90px;}
+.ai-chat-page>.ai-nav{position:relative;top:auto;inset:auto;order:0;width:100%;margin:0;z-index:2;}
+.ai-chat-page>.ai-tabs{position:relative;top:auto;z-index:1;}
+
+/* Win Mobile layout: one flex flow, no inherited fixed-position offsets. */
+.ai-page{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:24px;color:#000;background:#f3f5f9;}
+.ai-chat-page{height:calc(100dvh - var(--wdm-statusbar-height,28px) - env(safe-area-inset-top));min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;padding-bottom:calc(54px + env(safe-area-inset-bottom));}
+.ai-chat-page>.ai-nav{position:static;inset:auto;transform:none;flex:none;width:100%;margin:0;background:var(--wdm-brand);color:#fff;}
+.ai-chat-page>.ai-tabs,.ai-chat-page>.ai-choose,.ai-chat-page>.ai-banner,.ai-chat-page>.ai-demo{position:static;flex:none;}
+.ai-chat-page>.ai-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;}
+.ai-chat-page>.ai-shortcuts{display:flex;flex-wrap:wrap;flex:none;gap:8px;padding:10px 16px;margin:0;background:#fff;border-top:1px solid #e7e7e7;}
+.ai-chat-page>.ai-shortcuts>button{display:inline-flex;align-items:center;gap:6px;border:1px solid #dbe1ed;border-radius:4px;background:#fff;min-height:32px;padding:4px 10px;color:var(--wdm-brand);font-size:14px;line-height:22px;}
+.ai-chat-page>.ai-compose{position:static;inset:auto;left:auto;bottom:auto;transform:none;width:100%;flex:none;display:flex;align-items:flex-end;gap:12px;box-sizing:border-box;padding:12px 16px;background:#fff;border-top:1px solid #e7e7e7;}
+.ai-input-wrap{flex:1;min-width:0;padding:0;border:0;border-radius:4px;background:#f3f5f9;}
+.ai-compose .ai-input-wrap textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;max-height:96px;padding:10px 12px;border:0;border-radius:4px;background:transparent;resize:none;font-family:inherit;font-size:16px;line-height:24px;}
+.ai-input-meta{padding:0 12px 8px;line-height:16px;font-size:11px;color:#999;}
+.ai-chat-page>.ai-compose>.primary-button{position:static;inset:auto;transform:none;flex:none;min-width:64px;width:auto;height:44px;min-height:44px;padding:0 12px;margin:0;border-radius:4px;font-family:inherit;font-size:16px;line-height:24px;background:var(--wdm-brand);color:#fff;}
+.ai-chat-page>.ai-compose>.primary-button:disabled{background:var(--wdm-brand-disabled,#b2cdfc);color:#fff;}
+.ai-welcome{padding:24px 16px;border:0;border-radius:4px;background:#fff;}
+.ai-welcome h2{font-size:20px;line-height:28px;font-weight:500;}
+.ai-message>.ai-message-content{padding:12px;background:#fff;border:0;border-radius:4px;line-height:24px;}
+.ai-message.is-user>.ai-message-content{background:#e9f3fe;}
+.ai-message>.ai-answer-actions{padding:0;border:0;background:transparent;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.ai-message>.ai-answer-note{margin:8px 0 4px;color:#999;font-size:12px;line-height:18px;}
+.ai-answer-actions>button{min-height:32px;font-size:12px;color:#8599c0;}
+.ai-plan .ai-card{border-radius:4px;}
+@media(max-height:720px){.ai-chat-page>.ai-shortcuts{flex-wrap:nowrap;overflow-x:auto;}.ai-chat-page>.ai-shortcuts>button{flex:none;white-space:nowrap;}.ai-input-meta{display:none;}}
+
+/* Patient picker: keep avatar separate from the expanding patient text. */
+.ai-patient-dialog{display:none;padding:16px 16px calc(16px + env(safe-area-inset-bottom));overflow:hidden;max-height:80dvh}
+.ai-patient-dialog[open]{display:flex;flex-direction:column}
+.ai-patient-dialog>header,.ai-patient-dialog>.wm-search-field{flex-shrink:0}
+.ai-patient-options{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:4px}
+.ai-patient-options>button>.wm-avatar{flex:0 0 40px;width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;max-height:40px;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.ai-patient-options>button>.wm-avatar>*{width:100%;height:100%;object-fit:cover}
+.ai-patient-options>button>span:not(.wm-avatar){flex:1;min-width:0}
+.ai-patient-options strong{display:block;font-size:16px;line-height:24px;font-weight:500}
+.ai-patient-options small{font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.ai-patient-options>button[aria-pressed=true]{color:var(--wdm-brand)}
+
+/* Keep composer controls inside narrow viewports and align the send action with input. */
+#app .ai-chat-page>.ai-compose{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:start;gap:12px;max-width:100%;min-width:0}
+#app .ai-compose>.ai-input-wrap{width:100%;min-width:0;overflow:hidden;border:1px solid transparent;border-radius:4px}
+#app .ai-compose>.ai-input-wrap:focus-within{border-color:var(--wdm-brand);box-shadow:none}
+#app .ai-compose .ai-input-wrap textarea{width:100%;max-width:100%;min-width:0;outline:none;box-shadow:none;margin:0;overflow-y:auto}
+#app .ai-compose .ai-input-meta{gap:8px;font-size:12px;line-height:18px;padding:0 12px 6px;white-space:nowrap}
+#app .ai-chat-page>.ai-compose>.primary-button{width:64px;min-width:64px;max-width:64px;height:44px;margin:0;padding:0;display:flex;align-items:center;justify-content:center}
+#app .ai-chat-page>.ai-compose>.primary-button:disabled{background:#b2cdfc;border-color:#b2cdfc;color:#fff}
+
+/* Match the shared mobile input focus: one border, no outer ring. */
+#app .ai-compose>.ai-input-wrap:focus-within{outline:none;outline-offset:0;box-shadow:none}
+#app .ai-compose .ai-input-wrap textarea{caret-color:var(--wdm-brand);-webkit-tap-highlight-color:transparent}
+
+/* Nursing MY home adapted to the local mobile AI entry page. */
+.ai-home-page .ai-messages[hidden],.ai-home-page .ai-shortcuts[hidden]{display:none}
+.ai-home-content{flex:1;min-height:0;overflow-y:auto;padding:0 16px 16px;background:linear-gradient(180deg,#eaf5ff 0,#f3f5f9 240px)}
+.ai-home-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 4px 20px}
+.ai-home-eyebrow{font-size:12px;line-height:18px;color:#667fa5;letter-spacing:.5px}
+.ai-home-welcome h2{font-size:24px;line-height:34px;font-weight:600;color:#18345c;margin:4px 0}
+.ai-home-welcome p{font-size:14px;line-height:22px;color:#666}
+.ai-home-robot{flex:none;width:80px;height:80px;color:var(--wdm-brand);background:#ffffff9c;border-radius:24px;padding:5px}
+.ai-home-robot svg{width:100%;height:100%}
+.ai-home-card{background:#fff;border-radius:4px;padding:16px;margin-bottom:12px}
+.ai-home-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:16px;line-height:24px;font-weight:500;color:#000}
+.ai-home-heading:before{content:'';width:2px;height:14px;background:var(--wdm-brand);flex:none}
+.ai-home-heading>span{flex:1;text-align:right;font-size:12px;line-height:18px;color:#999;font-weight:400}
+.ai-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;padding:20px 0 4px}
+.ai-home-grid>button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;min-width:0;font-size:15px;line-height:22px;color:#000;white-space:nowrap}
+.ai-home-entry-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:#4081f7}
+.ai-home-entry-icon .wm-icon{width:26px;height:26px}
+.ai-home-entry-icon.tone-1{background:#36b5c4}.ai-home-entry-icon.tone-2{background:#6494fa}.ai-home-entry-icon.tone-3{background:#42b894}.ai-home-entry-icon.tone-4{background:#8590e8}.ai-home-entry-icon.tone-5{background:#e8a344}
+.ai-home-prompts>.ai-home-heading{justify-content:flex-start;margin-bottom:8px}
+.ai-home-prompts>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 0;text-align:left;font-size:14px;line-height:22px;color:#666}
+.ai-home-prompts>button+button{border-top:1px solid #e7e7e7}
+.ai-home-prompts .wm-icon{flex:none;width:16px;height:16px;color:#999}
+.ai-home-note{text-align:center;font-size:12px;line-height:18px;color:#999;margin:16px 0 0}
+.ai-home-page>.ai-choose{padding:12px 16px;border-bottom:1px solid #edf1f7}
+.ai-home-page>.ai-compose .ai-input-meta{display:none}
+@media(max-width:350px){.ai-home-content{padding:0 12px 12px}.ai-home-card{padding:12px}.ai-home-heading>span{font-size:11px}.ai-home-welcome h2{font-size:22px}}
+
+/* Nursing welcome layout: patient search above, one horizontal action rail below. */
+.ai-patient-search{flex:none;background:#fff;padding:10px 16px 12px}
+.ai-patient-search .wm-search-trigger{width:100%;margin:0}
+.ai-home-page .ai-home-content{display:flex;flex-direction:column;background:linear-gradient(180deg,#edf7ff 0,#fff 100px);padding:0 20px;overflow-y:auto}
+.ai-home-welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;padding:24px 0 32px;min-height:350px}
+.ai-home-welcome h2{margin:0 0 24px;font-size:24px;line-height:34px;font-weight:500;color:#000}
+.ai-home-welcome .ai-home-robot{width:124px;height:124px;margin:0 0 30px;padding:8px;border-radius:36px;background:linear-gradient(145deg,#e5f5ff,#edf0ff);color:var(--wdm-brand)}
+.ai-home-intro p{font-size:14px;line-height:22px;color:#000;margin:0}
+.ai-home-intro ul{list-style:none;padding:0;margin:12px 0 0;color:#999;font-size:13px;line-height:24px}
+.ai-chat-page>.ai-shortcuts{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;gap:8px;padding:10px 16px;scrollbar-width:thin;background:#fff}
+.ai-chat-page>.ai-shortcuts>button{flex:0 0 auto;white-space:nowrap}
+.ai-home-page>.ai-shortcuts{display:flex}
+.ai-banner>.patient-banner{margin:0;padding:16px;background:#fff}
+@media(max-height:700px){.ai-home-welcome{min-height:280px;padding:16px 0}.ai-home-welcome h2{margin-bottom:16px}.ai-home-welcome .ai-home-robot{width:96px;height:96px;margin-bottom:20px}}
+
+.ai-home-welcome .ai-home-robot-image{object-fit:contain;background:transparent;border-radius:0;padding:0;width:124px;height:124px;image-rendering:auto}
+
+.ai-banner-allergy{font-size:12px;line-height:18px;color:var(--ai-warning-text)}.ai-banner .patient-bed-line{column-gap:10px;row-gap:2px}
+
+/* Share the nursing welcome background across welcome and message states. */
+.ai-chat-page>.ai-messages,.ai-home-page .ai-home-content{background:linear-gradient(180deg,#edf7ff 0,#fff 100px)}
+
+/* Nursing Copilot composer: microphone, text entry and send icon in one row. */
+#app .ai-chat-page>.ai-compose{grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid #e7e7e7;background:#fff}
+#app .ai-compose>.ai-voice-button{display:grid;place-items:center;width:36px;height:44px;padding:6px;border:0;border-radius:18px;color:var(--wdm-brand);background:transparent}
+.ai-voice-button svg{width:24px;height:24px}
+#app .ai-compose>.ai-voice-button.is-recording{background:var(--ai-error-bg);color:var(--ai-error-text)}
+#app .ai-compose>.ai-input-wrap{background:#f3f5f9;border-radius:4px}
+#app .ai-compose .ai-input-meta{display:none}
+#app .ai-chat-page>.ai-compose>.primary-button{width:36px;min-width:36px;max-width:36px;height:44px;min-height:44px;border:0;background:transparent;color:var(--wdm-brand);padding:6px}
+#app .ai-chat-page>.ai-compose>.primary-button:disabled{background:transparent;border:0;color:#b2cdfc}
+.ai-compose>.primary-button>svg{width:26px;height:26px;flex:none}
+
+/* Match the supplied nursing composer reference within the mobile shell. */
+#app .ai-chat-page>.ai-compose{position:relative;grid-template-columns:32px minmax(0,1fr) 28px 32px;gap:8px;margin:8px 16px 24px;width:calc(100% - 32px);max-width:calc(100% - 32px);padding:10px 12px;border:1px solid #edf0f3;border-radius:8px;background:#fff;box-shadow:0 0 5px #0000001a;overflow:visible}
+#app .ai-compose>.ai-input-wrap{border:0;background:transparent;box-shadow:none;border-radius:0}
+#app .ai-compose>.ai-input-wrap:focus-within{border:0;outline:none;box-shadow:none}
+#app .ai-compose .ai-input-wrap textarea{background:transparent;min-height:32px;padding:4px 0;font-size:14px;line-height:24px;border:0}
+#app .ai-compose .ai-input-wrap textarea::placeholder{font-size:14px;color:#999}
+#app .ai-compose>.ai-voice-button{width:28px;height:28px;border-radius:50%;padding:5px;background:#e9efff;color:#4081f7}
+.ai-voice-button svg{width:18px;height:18px}
+#app .ai-compose>.ai-attach-button{width:24px;height:24px;display:grid;place-items:center;padding:4px;border-radius:50%;background:#e9efff;color:#4081f7}
+.ai-attach-button svg{width:16px;height:16px}
+#app .ai-chat-page>.ai-compose>.primary-button{width:32px;min-width:32px;max-width:32px;height:32px;min-height:32px;padding:2px;color:#4081f7}
+#app .ai-chat-page>.ai-compose>.primary-button:disabled{color:#b2cdfc}
+.ai-compose>.primary-button>svg{width:26px;height:26px}
+.ai-composer-caption{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:10px;line-height:16px;color:#999;font-weight:400;pointer-events:none}
+
+/* AI quick actions use lightweight text tabs; scrolling stays available without a rail. */
+.ai-chat-page>.ai-shortcuts{gap:0;padding:4px 16px;border-top:1px solid #e9e9e9;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.ai-chat-page>.ai-shortcuts::-webkit-scrollbar{display:none;width:0;height:0}
+.ai-chat-page>.ai-shortcuts>button{position:relative;min-height:40px;padding:8px 14px;border:0;border-radius:0;background:transparent;color:#666;font-size:14px;line-height:24px;gap:6px}
+.ai-chat-page>.ai-shortcuts>button:first-child{padding-left:0}
+.ai-chat-page>.ai-shortcuts>button:active{background:#f5f7fa;color:#2d5afa}
+.ai-chat-page>.ai-shortcuts .ai-shortcut-icon{color:#2d5afa}
+.ai-home-content,.ai-messages{scrollbar-width:none}
+.ai-home-content::-webkit-scrollbar,.ai-messages::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Align the quick-action surface with the composer edges. */
+.ai-chat-page>.ai-shortcuts{width:calc(100% - 32px);max-width:calc(100% - 32px);margin:0 16px;padding:4px 12px;box-sizing:border-box;background:#fff;border-radius:4px}
+
+/* The welcome/message background follows the composer surface width. */
+.ai-home-page .ai-home-content,.ai-chat-page>.ai-messages{width:calc(100% - 32px);max-width:calc(100% - 32px);margin-left:16px;margin-right:16px;box-sizing:border-box}
+
+/* Separate the patient search/banner from the welcome surface. */
+.ai-home-page .ai-home-content{margin-top:12px}
+
+/* Keep the same separation below the selected patient banner in message state. */
+.ai-chat-page>.ai-banner+.ai-messages{margin-top:0}
+
+/* One white surface for the answer, note and response actions. */
+.ai-message>.ai-answer-card{width:100%;max-width:100%;padding:16px;background:#fff;border:0;border-radius:4px;box-shadow:0 2px 10px rgba(25,55,90,.08);box-sizing:border-box;white-space:normal}
+.ai-answer-card>.ai-message-content{padding:0;background:transparent;white-space:pre-wrap;overflow-wrap:anywhere;line-height:24px}
+.ai-answer-card>.ai-message-content h3:first-child{margin-top:0}
+.ai-answer-card>.ai-answer-note{margin:12px 0 4px;font-size:12px;line-height:18px;color:#999}
+.ai-answer-card>.ai-answer-actions{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;background:transparent}
+
+/* Copilot loading is an explicit answer state, without fabricated thinking content. */
+.ai-message>.ai-loading-card{display:flex;align-items:center;gap:10px;min-height:56px;color:#666;font-size:14px;line-height:24px}
+.ai-loading-dots{display:inline-flex;align-items:center;gap:4px;height:20px;flex:none;color:#2d5afa}
+.ai-loading-dots i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;animation:ai-answer-pulse 1.2s ease-in-out infinite}
+.ai-loading-dots i:nth-child(2){animation-delay:.16s}.ai-loading-dots i:nth-child(3){animation-delay:.32s}
+@keyframes ai-answer-pulse{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.ai-loading-dots i{animation:none;opacity:.7}}
+
+.ai-time-divider{display:flex;justify-content:center;margin:8px 0 16px;color:#999;font-size:12px;line-height:18px;font-weight:400}.ai-time-divider time{padding:0 8px;text-align:center}
+
+/* Local demo keyboard; project implementation inspired by Win mobile surfaces. */
+.ai-demo-keyboard{flex:none;background:#f3f3f3;border-top:1px solid #e7e7e7;padding:0 6px 8px;width:100%;box-sizing:border-box}
+.ai-demo-keyboard>header{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#999;font-size:11px;line-height:16px}
+.ai-demo-keyboard>header button{color:var(--wdm-brand);font-size:14px;padding:8px;min-height:36px}
+.ai-keyboard-rows{display:flex;flex-direction:column;gap:6px}
+.ai-keyboard-row{display:flex;justify-content:center;gap:5px}
+.ai-keyboard-row>button{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;max-width:44px;height:38px;padding:0;border:0;border-radius:4px;background:#fff;color:#000;font-size:18px;box-shadow:0 1px 1px #0002;touch-action:manipulation}
+.ai-keyboard-row>button:active{background:#e9f3fe;color:var(--wdm-brand)}
+.ai-keyboard-row>button[data-demo-key=shift],.ai-keyboard-row>button[data-demo-key=delete]{background:#e3e7ed;max-width:52px}
+.ai-keyboard-row>button[aria-pressed=true]{background:#b2cdfc}
+.ai-keyboard-bottom>button{max-width:none;font-size:14px;flex:2}
+.ai-keyboard-bottom>button[data-demo-key=space]{flex:6}
+.ai-keyboard-bottom>button[data-demo-key=enter]{background:var(--wdm-brand);color:#fff}
+.ai-chat-page:has(.ai-demo-keyboard)>.ai-compose{margin-bottom:24px}
+.ai-home-page:has(.ai-demo-keyboard) .ai-home-welcome{min-height:220px;padding:12px 0}
+.ai-home-page:has(.ai-demo-keyboard) .ai-home-robot{width:72px;height:72px;margin-bottom:12px}
+
+.ai-attachments{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;min-width:0}.ai-attachments[hidden]{display:none}
+.ai-attachment{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;padding:6px 8px;background:#f3f5f9;border-radius:4px;font-size:12px;line-height:18px}
+.ai-attachment>img{width:36px;height:36px;object-fit:cover;border-radius:4px}.ai-attachment>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai-attachment>button{flex:none;font-size:20px;width:28px;height:28px;color:#999}
+.ai-attachment-menu{padding:16px 16px calc(16px + env(safe-area-inset-bottom));width:min(100%,480px)}
+.ai-attachment-menu h2{text-align:center;font-size:16px;line-height:24px;font-weight:500;margin:0 0 12px}
+.ai-attachment-menu>button{display:block;width:100%;height:48px;background:#fff;border-bottom:1px solid #e7e7e7;font-size:16px}
+.ai-attachment-menu>button:last-child{color:#999;border:0;margin-top:8px}
+
+/* Mobile type audit: 16px body, 14px secondary, 12px annotations. */
+.ai-page{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:24px}
+.ai-page .ai-nav h1{font-size:18px;line-height:26px;font-weight:500}
+.ai-page .ai-tabs>button{font-size:16px;line-height:24px}
+.ai-home-welcome h2{font-size:24px;line-height:34px;font-weight:500}
+.ai-home-intro p{font-size:16px;line-height:24px}
+.ai-home-intro ul{font-size:14px;line-height:22px}
+.ai-message-content{font-size:16px;line-height:24px;font-weight:400}
+.ai-message-content h3{font-size:16px;line-height:24px;font-weight:600}
+#app .ai-compose .ai-input-wrap textarea,#app .ai-compose .ai-input-wrap textarea::placeholder{font-family:inherit;font-size:16px;line-height:24px;font-weight:400}
+.ai-chat-page>.ai-shortcuts>button{font-size:14px;line-height:22px}
+.ai-answer-actions>button,.ai-time-divider,.ai-answer-note,.ai-composer-caption,.ai-demo-keyboard>header{font-size:12px;line-height:18px}
+.ai-message>.ai-loading-card{font-size:14px;line-height:22px}
+
+/* Answer typography: compact paragraph rhythm without extra preserved newlines. */
+.ai-answer-card>.ai-message-content{font-size:16px;line-height:24px;white-space:normal}
+.ai-answer-card .ai-message-content p{margin:0 0 8px;line-height:24px}
+.ai-answer-card .ai-message-content p:last-child{margin-bottom:0}
+.ai-answer-card .ai-message-content h3{margin:12px 0 8px;font-size:16px;line-height:24px;font-weight:600}
+.ai-answer-card .ai-message-content h3:first-child{margin-top:0}
+.ai-answer-card .ai-message-content p:empty{display:none}
+
+/* Separate the plan patient banner from its secondary tabs. */
+.ai-page:not(.ai-chat-page)>.ai-banner+.ai-plan{padding-top:12px}
+
+/* Plan tabs and content share one surface, matching the conversation background. */
+.ai-page:not(.ai-chat-page)>.ai-plan{margin:12px 16px 16px;padding:0 16px 16px;background:linear-gradient(180deg,#edf7ff 0,#fff 100px);border-radius:4px;min-height:240px}
+.ai-page:not(.ai-chat-page)>.ai-banner+.ai-plan{padding-top:0}
+.ai-plan>.ai-tabs{margin:0 -16px 0;background:transparent;border-bottom:1px solid #e7e7e7;border-radius:4px 4px 0 0}
+.ai-plan>.ai-card{margin:0;padding:16px 0 0;background:transparent;border:0;box-shadow:none}
+
+/* Blend the top tools into the welcome surface without a white/blue seam. */
+.ai-chat-page{background:#f3f5f9}
+.ai-chat-page>.ai-tabs{background:linear-gradient(180deg,#fff,#f5faff);border-bottom:0}
+.ai-chat-page>.ai-patient-search{background:#f5faff;padding-top:8px;padding-bottom:12px}
+.ai-chat-page>.ai-patient-search .wm-search-trigger{background:#fff;box-shadow:none}
+.ai-chat-page>.ai-banner{background:#f5faff;padding:0 16px 12px}
+.ai-chat-page>.ai-banner>.patient-banner{background:#fff;border-radius:4px}
+.ai-home-page .ai-home-content,.ai-chat-page>.ai-messages{background:linear-gradient(180deg,#edf7ff 0,#fff 160px);border-radius:4px 4px 0 0}
+
+/* Apply the same header transition to the treatment-plan view. */
+.ai-page:not(.ai-chat-page){background:#f3f5f9}
+.ai-page:not(.ai-chat-page)>.ai-tabs{background:linear-gradient(180deg,#fff,#f5faff);border-bottom:0}
+.ai-page:not(.ai-chat-page)>.ai-patient-search{background:#f5faff;padding-top:8px;padding-bottom:12px}
+.ai-page:not(.ai-chat-page)>.ai-patient-search .wm-search-trigger{background:#fff;box-shadow:none}
+.ai-page:not(.ai-chat-page)>.ai-banner{background:#f5faff;padding:0 16px 12px}
+.ai-page:not(.ai-chat-page)>.ai-banner>.patient-banner{background:#fff;border-radius:4px}
+.ai-page:not(.ai-chat-page)>.ai-plan{background:linear-gradient(180deg,#edf7ff 0,#fff 160px)}
+
+/* Plan empty states fill the available viewport above the staff navigation. */
+.ai-page:not(.ai-chat-page){display:flex;flex-direction:column;min-height:calc(100dvh - var(--wdm-statusbar-height,28px) - env(safe-area-inset-top));padding-bottom:calc(54px + env(safe-area-inset-bottom));box-sizing:border-box}
+.ai-page:not(.ai-chat-page)>.ai-nav,.ai-page:not(.ai-chat-page)>.ai-tabs,.ai-page:not(.ai-chat-page)>.ai-patient-search,.ai-page:not(.ai-chat-page)>.ai-banner{flex:none}
+.ai-page:not(.ai-chat-page)>.ai-plan{flex:1;display:flex;flex-direction:column;margin-bottom:0;min-height:240px}
+.ai-plan>.wm-sketch-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ai-plan>.ai-plan-empty{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 0}
+.ai-plan-empty>.wm-sketch-empty{min-height:0}
+.ai-plan-empty>.primary-button{flex:none}
+
+/* AI patient context blends into the header instead of forming a separate card. */
+.ai-page>.ai-banner>.patient-banner.patient-card{background:transparent;border:0;border-radius:0;box-shadow:none}
+
+/* Refine the patient-search entry before a patient is selected. */
+.ai-page>.ai-patient-search{padding:8px 16px 12px;background:#f5faff}
+.ai-page>.ai-patient-search .wm-search-trigger{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:40px;min-height:40px;margin:0;padding:0 12px;box-sizing:border-box;border:1px solid #e3edf8;border-radius:6px;background:#fff;box-shadow:0 2px 6px rgba(35,84,140,.035);text-align:left}
+.ai-page>.ai-patient-search .wm-search-trigger::before{display:none}
+.ai-page>.ai-patient-search .wm-standard-search-icon{width:18px;height:18px;flex:none;color:#8599c0}
+.ai-page>.ai-patient-search .wm-search-trigger>span{font-size:16px;line-height:24px;font-weight:400;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-page>.ai-patient-search .wm-search-trigger:focus-visible{outline:1px solid var(--wdm-brand);outline-offset:0}
+.ai-page>.ai-patient-search .wm-search-trigger:active{background:#fafcff;border-color:#b2cdfc}
+
+.ai-materials{padding:12px;background:#fff;border-radius:4px;margin-bottom:16px;font-size:14px;line-height:22px}.ai-materials h3{font-size:16px;line-height:24px;margin:0 0 8px}.ai-materials .ai-muted{margin-top:6px}.ai-allergy-dialog h2{font-size:18px;margin-bottom:8px}.ai-allergy-dialog label{display:block;margin-top:16px;font-size:16px}.ai-allergy-dialog select,.ai-allergy-dialog textarea{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid #e7e7e7;border-radius:4px;font:inherit;background:#f3f5f9}.ai-allergy-dialog textarea{min-height:88px}.ai-allergy-dialog footer{display:flex;gap:16px;margin-top:20px}.ai-allergy-dialog footer button{flex:1;height:44px;border-radius:4px;color:var(--wdm-brand);border:1px solid currentColor}.ai-allergy-dialog footer button[type=submit]{background:var(--wdm-brand);color:#fff;border:0}
+
+/* Allergy label stays neutral; the value uses the local mobile tag treatment. */
+.ai-banner-allergy,.ai-allergy-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--wdm-text,#000);font-weight:400}
+.ai-allergy-tag{display:inline-block;max-width:100%;padding:1px 6px;border:0;border-radius:4px;background:var(--ai-error-bg);color:var(--ai-error-text);font-size:12px;line-height:18px;font-weight:400;overflow-wrap:anywhere;vertical-align:middle}
+
+.ai-banner-allergy,.ai-allergy-line{font-size:14px;line-height:22px}.ai-allergy-tag{font-size:14px;line-height:22px;padding:1px 8px}
+
+.ai-banner-allergy>span:first-child,.ai-allergy-line>span:first-child{color:#999}
+
+.ai-order-demo-note{margin:0 0 12px}.ai-order-group{padding:16px;margin-bottom:12px;background:#fff;border-radius:4px;box-shadow:0 2px 10px #19375a0a}.ai-order-group h3{margin:0;font-size:16px;line-height:24px;font-weight:500}.ai-order-group h3>span{margin-left:6px;font-size:14px;color:#999;font-weight:400}.ai-order-group .ai-order{align-items:flex-start;gap:10px}.ai-order-group .ai-order>span{flex:1;min-width:0}.ai-order-group .ai-order input{margin:3px 0 0}.ai-order-method{display:inline-block;margin:6px 0 2px;padding:1px 6px;background:#e9f3fe;color:#0062cf;font-size:12px;line-height:18px;border-radius:4px}.ai-order-group .ai-order small{font-size:14px;line-height:22px;margin-top:6px;color:#666}.ai-order small>span{margin-right:8px;color:#999}.ai-order-group footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.ai-order-group footer>span{font-size:14px;color:#999}.ai-order-group footer button{min-height:36px;padding:0 12px;font-size:14px;margin:0}
+
+/* Align multiline recommendation text with the item name, and the checkbox with its first line. */
+.ai-order-group .ai-order{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:14px 0;align-items:start}
+.ai-order-group .ai-order input{appearance:none;-webkit-appearance:none;position:relative;width:20px;height:20px;min-width:20px;margin:2px 0 0;border:1px solid #c9c9c9;border-radius:3px;background:#fff;cursor:pointer}
+.ai-order-group .ai-order input:checked{background:var(--wdm-brand);border-color:var(--wdm-brand)}
+.ai-order-group .ai-order input:checked:after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ai-order-group .ai-order input:focus-visible{outline:2px solid var(--wdm-brand);outline-offset:2px}
+.ai-order-group .ai-order strong{display:inline;font-size:16px;line-height:24px;font-weight:400;vertical-align:middle}
+.ai-order-group .ai-order-method{margin:0 0 0 8px;vertical-align:middle}
+.ai-order-group .ai-order small{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;margin-top:8px}
+.ai-order-group .ai-order small>span{margin:0}
+
+.ai-order-group>header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.ai-order-group>header .ai-order-method{margin:0}.ai-order-group .ai-order small.ai-order-detail{display:block;font-size:14px;line-height:24px;color:#8599c0;margin-top:4px}.ai-order-group .ai-order:last-child{border-bottom:0;padding-bottom:0}.ai-order-group .ai-order strong{font-weight:500}.ai-order-list{padding-bottom:84px!important}
+.ai-order-fixed{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(54px + env(safe-area-inset-bottom));width:min(100%,480px);padding:12px 16px;background:#fff;display:flex;align-items:center;gap:16px;z-index:10;box-shadow:0 -2px 10px #19375a08;box-sizing:border-box}
+.ai-order-fixed>span{flex:none;color:#999;font-size:14px}.ai-order-fixed>.primary-button{flex:1;margin:0;height:44px;font-size:16px}
+
+.ai-order-list{padding-bottom:16px!important}
+.ai-order-group>.ai-order-category-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;margin-top:12px;border-top:1px solid #e7e7e7}
+.ai-order-category-actions>.primary-button{flex:none;width:96px;height:44px;margin:0;font-size:16px}
+
+/* Footer owns the separator below the last item. */
+.ai-order-group>.ai-order:last-of-type{border-bottom:0;padding-bottom:0}
+
+/* Put the checkbox and title in the same centered grid row. */
+.ai-order-group .ai-order{grid-template-columns:20px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
+.ai-order-group .ai-order>span{display:contents}
+.ai-order-group .ai-order>input{grid-column:1;grid-row:1;align-self:center;margin:0}
+.ai-order-group .ai-order strong{display:block;grid-column:2;grid-row:1;margin:0;font-size:16px;line-height:24px;vertical-align:initial}
+.ai-order-group .ai-order small.ai-order-detail{grid-column:2;grid-row:2;margin:0;font-size:14px;line-height:24px}
+/* Win mobile medium button: 36px height, 16px label, 4px radius. */
+#app .ai-order-category-actions>.primary-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;min-width:80px;height:36px;min-height:36px;padding:0 20px;margin:0;border:0;border-radius:4px;background:var(--wdm-brand);color:#fff;font-size:16px;line-height:24px;font-weight:400;box-shadow:none}
+#app .ai-order-category-actions>.primary-button:disabled{background:#b2cdfc;color:#fff;cursor:default}
+
+.ai-evidence-section{background:#fff;padding:16px;margin-bottom:12px;border-radius:4px}.ai-evidence-section h2{font-size:16px;line-height:24px;font-weight:500;margin:0 0 12px}.ai-card.ai-evidence dl{display:block;margin:0;font-size:14px;line-height:22px}.ai-evidence dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid #f0f2f5}.ai-evidence dl>div:last-child{border-bottom:0}.ai-evidence dt{color:#999}.ai-evidence dd{text-align:left;margin:0;color:#666;overflow-wrap:anywhere}.ai-evidence ul{margin:0;padding-left:20px;font-size:14px;line-height:24px;color:#666}.ai-evidence .ai-muted{font-size:12px;line-height:18px;margin-top:12px}
+
+/* Compact evidence card follows the original AI layout. */
+.ai-evidence-summary{padding:16px;background:#fff;border-radius:12px;box-shadow:0 2px 10px #19375a08;color:#273142;font-size:14px;line-height:24px}
+.ai-evidence-summary h2{position:relative;margin:0 0 14px;padding-left:12px;font-size:16px;line-height:24px;font-weight:500}
+.ai-evidence-summary h2:before{content:'';position:absolute;left:0;top:2px;width:3px;height:20px;background:#2d5afa}
+.ai-evidence-summary ul{list-style:none;padding:0;margin:0}.ai-evidence-summary li{display:flex;gap:5px;align-items:baseline;margin:0 0 8px}
+.ai-check-symbol{color:#999;flex:none}.ai-check-symbol.is-checked{color:#273142}
+.ai-evidence-summary p{margin:8px 0 0;font-size:14px;line-height:24px}
+.ai-evidence-summary .ai-evidence-clinical{color:#999;font-size:12px;line-height:20px}
+.ai-evidence-summary .ai-evidence-unfinished{color:var(--ai-warning-text)}
+.ai-evidence-summary .ai-evidence-source{color:#7183a4}
+
+.ai-win-evidence{padding:16px;border-radius:4px}.ai-win-evidence>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.ai-win-evidence>header h2{margin:0;padding:0;font-size:16px;line-height:24px;font-weight:500}.ai-win-evidence>header h2:before{display:none}.ai-evidence-cell{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;line-height:22px;padding:8px 0}.ai-evidence-cell>span:nth-child(2){flex:1;min-width:0}.ai-evidence-cell-icon{display:inline-flex;color:#8599c0;flex:none}.ai-evidence-cell-icon .wm-icon{width:18px;height:18px}.ai-evidence-cell .wm-status-tag{flex:none;font-size:12px;line-height:18px}.ai-evidence-pending,.ai-evidence-dates{border-top:1px solid #e7e7e7;margin-top:12px;padding-top:12px}.ai-win-evidence h3{margin:0 0 8px;font-size:14px;line-height:22px;font-weight:500}.ai-evidence-pending p{color:var(--ai-warning-text);margin:0;font-size:14px;line-height:22px}.ai-win-evidence .ai-evidence-dates dl>div{grid-template-columns:96px minmax(0,1fr);padding:4px 0;border:0}.ai-win-evidence .ai-evidence-dates dd{color:#7183a4}
+
+.ai-win-evidence .ai-evidence-cell-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;border-radius:50%;background:#01b96b;color:#fff}.ai-win-evidence .ai-evidence-cell-icon .wm-icon{width:13px;height:13px;stroke-width:2}
+
+.ai-follow-context{grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#e9f3fe;color:#666;padding:6px 8px;font-size:12px;line-height:18px;border-radius:4px}.ai-follow-context>span{flex:1;min-width:0}.ai-follow-context>button{font-size:20px;min-width:28px;min-height:28px;color:#999}
+
+.ai-plan-generation{padding:20px 16px;margin:12px 0;background:#fff;border-radius:4px;color:#666;font-size:16px;line-height:24px}.ai-plan-generation>.ai-loading-dots{margin-right:8px}.ai-plan-generation p{margin:8px 0 0;color:#999;font-size:14px;line-height:22px}.ai-plan-generation.is-error strong{font-size:16px;font-weight:500;color:var(--ai-error-text)}.ai-plan-generation .outline-button{margin-top:16px;min-height:36px;padding:0 16px;border:1px solid var(--wdm-brand);color:var(--wdm-brand);border-radius:4px;background:#fff}.ai-plan-result[aria-busy=true]{opacity:.5}.ai-plan-result>.ai-tabs{margin:0 -16px;background:transparent}.ai-plan-result>.ai-card{padding:16px 0 0;background:transparent}
+
+/* Four-stage regeneration matches the original workflow presentation. */
+.ai-generation-progress{margin:16px 0;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px #19375a08;color:#7183a4;font-size:14px;line-height:22px}
+.ai-generation-progress>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.ai-generation-progress>header strong{color:#2d5afa;font-size:14px;font-weight:500}
+.ai-generation-track{height:4px;margin:12px 0 24px;border-radius:4px;background:#e7edfc;overflow:hidden}.ai-generation-track>span{display:block;height:100%;border-radius:4px;background:#2d5afa;transition:width .3s ease}
+.ai-generation-step{display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:50%;background:#f3f5f9;color:#a8b1c0;font-size:16px;font-weight:500}
+.ai-generation-step .wm-icon{width:18px;height:18px}.is-done>.ai-generation-step{background:#e5f9f1;color:#00ab66}.is-active>.ai-generation-step{background:#e9efff;color:#2d5afa}.is-failed>.ai-generation-step{background:var(--ai-error-bg);color:var(--ai-error-text)}
+.ai-generation-step i{width:16px;height:16px;border:2px solid #c9d6ff;border-right-color:#2d5afa;border-radius:50%;animation:ai-generation-spin .8s linear infinite}
+.ai-generation-demo{font-size:12px;line-height:18px;color:#999;margin:20px 0 0}.ai-generation-error{color:var(--ai-error-text);margin-top:12px}.ai-generation-progress>.outline-button{margin-top:12px;min-height:36px;padding:0 16px;border:1px solid var(--wdm-brand);color:var(--wdm-brand);border-radius:4px}
+@keyframes ai-generation-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ai-generation-step i{animation:none}.ai-generation-track>span{transition:none}}
+
+.ai-plan.has-fixed-action{padding-bottom:92px!important}.ai-plan-actions{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(54px + env(safe-area-inset-bottom));width:min(100%,480px);box-sizing:border-box;padding:12px 16px;background:#fff;border-top:1px solid #e7e7e7;z-index:15}.ai-plan-actions>.primary-button{display:block;width:100%;height:44px;min-height:44px;margin:0;border-radius:4px;font-size:16px;line-height:24px}.ai-plan-actions>.primary-button:disabled{background:#b2cdfc;color:#fff;cursor:default}
+
+.ai-plan.has-fixed-action{padding-bottom:92px!important}
+/* Reuse the conversation composer appearance for plan follow-up. */
+#app .ai-plan-actions>.ai-plan-compose{position:relative;left:auto;bottom:auto;transform:none;display:grid;grid-template-columns:32px minmax(0,1fr) 28px 32px;align-items:center;gap:8px;width:100%;max-width:100%;margin:12px 0 20px;padding:10px 12px;border:1px solid #edf0f3;border-radius:8px;background:#fff;box-shadow:0 0 5px #0000001a;overflow:visible}
+#app .ai-plan-compose>.primary-button{width:32px;min-width:32px;max-width:32px;height:32px;min-height:32px;padding:2px;margin:0;border:0;border-radius:4px;background:transparent;color:#4081f7}
+#app .ai-plan-compose>.primary-button:disabled{background:transparent;color:#b2cdfc}
+#app .ai-plan-compose .ai-input-wrap{min-width:0}
+#app .ai-plan-compose .ai-input-wrap textarea{width:100%;resize:none;border:0;outline:none;box-shadow:none}
+
+.ai-plan-materials{padding:0;margin:0 0 16px;background:#fff;border-radius:4px;overflow:hidden}
+.ai-plan-hold{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--ai-warning-bg);color:var(--ai-warning-text);font-size:14px;line-height:22px}.ai-plan-hold .ai-link{margin-left:auto}
+.ai-plan-material-cell{display:block;padding:12px 16px;border-bottom:1px solid #f0f0f0;font-size:14px;line-height:22px}.ai-plan-material-cell:last-child{border-bottom:0}.ai-plan-material-cell strong{font-size:16px;line-height:24px;font-weight:500}.ai-plan-material-cell p{color:#999;margin:6px 0 0}.ai-plan-material-cell .ai-link{padding:6px 0 0;min-height:32px}
+.ai-plan-suggestions{background:#fff;border-radius:4px;padding:0 16px}.ai-plan-section{display:block;padding:16px 0;border-bottom:1px solid #e7e7e7}.ai-plan-section:last-child{border-bottom:0}.ai-plan-section h3{font-size:16px;line-height:24px;font-weight:600;margin:0 0 8px}.ai-plan-section ul{margin:0;padding-left:18px}.ai-plan-section li{padding-left:2px;margin:0 0 6px;color:#333;font-size:16px;line-height:26px}.ai-plan-section li:last-child{margin-bottom:0}.ai-plan-section li p{margin:0;line-height:26px}
+
+.ai-message>.ai-answer-actions{gap:8px}.ai-answer-actions>button[data-component="WmIconButton"]{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;padding:8px;border-radius:4px;color:#8599c0}.ai-answer-actions>button[data-component="WmIconButton"] .wm-icon{width:20px;height:20px}.ai-answer-actions>button[data-component="WmIconButton"][aria-pressed=true]{color:var(--wdm-brand);background:#e9f3fe}.ai-answer-actions>button[data-component="WmIconButton"]:active{background:#e9f3fe}
+
+.ai-nav [data-ai-plan-back] .wm-icon{transform:none!important;rotate:none;scale:1}
+
+.ai-plan-actions{display:flex;align-items:center;gap:12px}
+.ai-plan-actions>.primary-button{flex:1;min-width:0;width:auto}
+.ai-plan-actions>.ai-plan-continue{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;height:44px;padding:0 10px;border:1px solid var(--wdm-brand);border-radius:4px;background:#fff;color:var(--wdm-brand);font-size:16px;line-height:24px;white-space:nowrap}
+.ai-plan-continue>img{width:28px;height:28px;object-fit:contain;flex:none}
+.ai-plan-actions>.ai-plan-continue:disabled{border-color:#b2cdfc;color:#b2cdfc}.ai-plan-continue:disabled>img{opacity:.5}
+
+/* Compact AI shortcut rail, with the primary plan entry first. */
+.ai-chat-page>.ai-shortcuts{gap:6px;padding:8px 0;margin:0 16px;width:calc(100% - 32px);max-width:calc(100% - 32px);border:0;border-radius:0;background:transparent;scrollbar-width:none}
+.ai-chat-page>.ai-shortcuts>button,.ai-chat-page>.ai-shortcuts>button:first-child{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:5px 9px;border:1px solid #e4ebf8;border-radius:8px;background:linear-gradient(135deg,#fff,#f0f6ff);color:#536988;font-size:13px;line-height:20px;white-space:nowrap}
+.ai-chat-page>.ai-shortcuts>button .ai-shortcut-icon{display:inline-flex;color:#7394d2}.ai-chat-page>.ai-shortcuts>button .wm-icon{width:16px;height:16px}
+.ai-chat-page>.ai-shortcuts>button[data-ai-shortcut="诊疗方案"]{color:#3267de;border-color:#cbdcfc;background:linear-gradient(120deg,#e5f3ff,#eef0ff);font-weight:500;box-shadow:0 2px 6px #4081f70a}
+.ai-chat-page>.ai-shortcuts>button[data-ai-shortcut="诊疗方案"] .ai-shortcut-icon{color:#4081f7}
+.ai-chat-page>.ai-shortcuts>button:active{background:#e5eeff;border-color:#b2cdfc}
+
+.ai-chat-page>.ai-shortcuts{gap:4px;padding:4px 0}
+.ai-chat-page>.ai-shortcuts>button,.ai-chat-page>.ai-shortcuts>button:first-child{gap:3px;padding:4px 7px;min-height:30px}
+#app .ai-chat-page>.ai-compose{grid-template-columns:28px 28px minmax(0,1fr) 24px 28px;gap:6px;margin-top:4px;padding:10px}
+#app .ai-compose>.ai-new-conversation{display:grid;place-items:center;width:28px;height:28px;padding:4px;border:0;border-radius:50%;background:#e9efff;color:#4081f7}
+.ai-new-conversation>.wm-icon{width:20px;height:20px}.ai-new-conversation:disabled{opacity:.45}
+
+/* Separate the welcome/message surface from the shortcut rail. */
+.ai-chat-page>.ai-shortcuts{margin-top:12px;flex-shrink:0}
+
+.ai-chat-page>.ai-shortcuts{display:flex;flex-wrap:nowrap;gap:2px;overflow:visible;overscroll-behavior:auto}
+.ai-chat-page>.ai-shortcuts>button,.ai-chat-page>.ai-shortcuts>button:first-child{flex:1 1 0;min-width:0;padding:5px 0;gap:0;font-size:clamp(10px,2.65vw,13px);line-height:20px;white-space:nowrap;border-color:transparent;box-shadow:none}
+
+/* Larger text shortcuts with comfortable spacing and horizontal overflow. */
+.ai-chat-page>.ai-shortcuts{gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ai-chat-page>.ai-shortcuts::-webkit-scrollbar{display:none}
+.ai-chat-page>.ai-shortcuts>button,.ai-chat-page>.ai-shortcuts>button:first-child{flex:0 0 auto;min-height:38px;padding:8px 14px;font-size:14px;line-height:22px;border-radius:8px;white-space:nowrap}
+
+.ai-chat-page>.ai-shortcuts>button,.ai-chat-page>.ai-shortcuts>button:first-child{gap:6px}.ai-chat-page>.ai-shortcuts .ai-shortcut-icon{display:inline-flex;align-items:center;flex:none}.ai-chat-page>.ai-shortcuts .wm-icon{width:18px;height:18px}
+
+/* Patient selection shares the same inset surface as the AI content. */
+.ai-page>.ai-patient-search,.ai-page>.ai-banner{width:calc(100% - 32px);max-width:calc(100% - 32px);box-sizing:border-box;margin:12px 16px 0;padding:12px 16px;background:#edf7ff;border-radius:8px 8px 0 0;flex:none}
+.ai-page>.ai-banner>.patient-banner.patient-card{margin:0;padding:4px 0;background:transparent;border:0;box-shadow:none}
+.ai-page>.ai-patient-search .wm-search-trigger{width:100%;height:40px;min-height:40px;padding:0 12px;border:1px solid #e3edf8;border-radius:6px;background:#fff;box-shadow:none}
+.ai-page>.ai-patient-search .wm-search-trigger>span{font-size:16px;color:#999}
+.ai-chat-page>.ai-home-content,.ai-chat-page>.ai-messages,.ai-page:not(.ai-chat-page)>.ai-plan{margin-top:0;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#edf7ff 0,#fff 160px)}
+
+/* Patient banner sits directly on the same surface as patient search. */
+.ai-chat-page>.ai-banner,.ai-page:not(.ai-chat-page)>.ai-banner{background:#edf7ff;border:0;box-shadow:none}
+.ai-page>.ai-banner>.patient-banner,.ai-page>.ai-banner>.patient-banner.patient-card{background:transparent!important;border:0;box-shadow:none;border-radius:0}
+
+/* Share the page surface for patient selection in both states. */
+.ai-page>.ai-banner,.ai-chat-page>.ai-banner,.ai-page:not(.ai-chat-page)>.ai-banner,
+.ai-page>.ai-patient-search,.ai-chat-page>.ai-patient-search,.ai-page:not(.ai-chat-page)>.ai-patient-search{background:transparent;border-radius:0}
+
+/* Patient search and selected banner are alternative headers of the AI surface. */
+.ai-page>.ai-banner,.ai-chat-page>.ai-banner,.ai-page:not(.ai-chat-page)>.ai-banner,
+.ai-page>.ai-patient-search,.ai-chat-page>.ai-patient-search,.ai-page:not(.ai-chat-page)>.ai-patient-search{background:#edf7ff;border-radius:8px 8px 0 0;margin-bottom:0}
+.ai-chat-page>.ai-banner+.ai-messages,.ai-chat-page>.ai-patient-search+.ai-messages,
+.ai-chat-page>.ai-home-content,.ai-page:not(.ai-chat-page)>.ai-plan{margin-top:0;background:linear-gradient(180deg,#edf7ff 0,#fff 160px);border-radius:0 0 8px 8px}
+.ai-page>.ai-banner>.patient-banner,.ai-page>.ai-banner>.patient-banner.patient-card{background:transparent!important;border:0;box-shadow:none}
+
+/* Subtle patient context card on the shared AI background. */
+.ai-page>.ai-banner>.patient-banner,.ai-page>.ai-banner>.patient-banner.patient-card{background:#fff!important;border:0;border-radius:8px;box-shadow:none;padding:12px}
+
+.ai-page>.ai-patient-search .wm-search-trigger,.ai-chat-page>.ai-patient-search .wm-search-trigger{background:#fff;border-color:#e3edf8;box-shadow:none}
+
+/* Divider below selected patient context only. */
+.ai-page>.ai-banner::after{content:"";display:block;height:1px;margin-top:12px;background:#e7e7e7}
+
+/* Avoid stacked padding between the patient divider and first timestamp. */
+.ai-chat-page>.ai-banner{padding-bottom:0}
+.ai-chat-page>.ai-banner+.ai-messages{padding-top:8px}
+.ai-chat-page>.ai-banner+.ai-messages>.ai-time-divider:first-child{margin-top:0;margin-bottom:12px}
+
+.ai-message>.ai-assistant-avatar{display:flex;align-items:center;justify-content:center;width:32px;height:32px;max-width:32px;padding:0;margin:0 0 8px;border:0;border-radius:50%;background:transparent;overflow:hidden;flex:none}
+.ai-assistant-avatar>img{display:block;width:32px;height:32px;object-fit:contain}
+
+/* Assistant avatar in the left column, answer and actions on the right. */
+.ai-message:has(>.ai-assistant-avatar){display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:8px;align-items:start;width:100%}
+.ai-message:has(>.ai-assistant-avatar)>.ai-assistant-avatar{grid-column:1;grid-row:1;margin:0}
+.ai-message:has(>.ai-assistant-avatar)>.ai-answer-card,.ai-message:has(>.ai-assistant-avatar)>.ai-answer-note,.ai-message:has(>.ai-assistant-avatar)>.ai-answer-actions{grid-column:2;min-width:0;width:100%;box-sizing:border-box}
+
+/* Win mobile tabs: equal-width labels and selected underline. */
+.ai-page:not(.ai-chat-page)>.ai-banner{padding-bottom:0}
+.ai-plan-result>.ai-mobile-plan-tabs{display:flex;gap:0;margin:0 -16px 12px;padding:0;background:transparent;border:0;border-bottom:1px solid #e7e7e7;border-radius:0}
+.ai-plan-result>.ai-mobile-plan-tabs>button{position:relative;flex:1;min-width:0;height:44px;min-height:44px;padding:10px 8px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#666;font-size:16px;line-height:24px;font-weight:400}
+.ai-plan-result>.ai-mobile-plan-tabs>button[aria-selected=true]{color:var(--wdm-brand);font-weight:500}
+.ai-plan-result>.ai-mobile-plan-tabs>button[aria-selected=true]::after{content:'';position:absolute;left:calc(50% - 14px);bottom:0;width:28px;height:2px;background:var(--wdm-brand)}
+
+/* Match the supplied Win mobile fixed-tab reference. */
+.ai-plan-result>.ai-mobile-plan-tabs{background:#fff;border-bottom:1px solid #e1e6ee}
+.ai-plan-result>.ai-mobile-plan-tabs>button{height:44px;min-height:44px;background:#fff;color:#666;font-size:16px;line-height:24px;padding:10px 8px}
+.ai-plan-result>.ai-mobile-plan-tabs>button[aria-selected=true]{color:#0075f5;font-weight:600}
+.ai-plan-result>.ai-mobile-plan-tabs>button[aria-selected=true]::after{width:28px;height:2px;left:calc(50% - 14px);bottom:-1px;border-radius:2px;background:#0075f5}
+
+.ai-plan-result>.ai-mobile-plan-tabs{background:transparent;border-bottom:0}.ai-plan-result>.ai-mobile-plan-tabs>button{background:transparent}
+
+/* Separate material checks from the readable plan, without repeated warnings. */
+.ai-plan-overview>.ai-plan-materials{margin:0 0 12px;border-radius:8px;background:#fff;overflow:hidden}
+.ai-plan-material-cell.is-warning{background:var(--ai-warning-bg);border-bottom:0}.ai-plan-material-cell.is-warning strong{color:var(--ai-warning-text)}.ai-plan-material-cell.is-warning p{color:var(--ai-warning-text)}
+.ai-plan-overview>.ai-plan-content-card{margin:0;padding:16px;background:#fff;border-radius:8px}
+.ai-plan-content-card>.ai-plan-suggestions{padding:0;background:transparent}
+.ai-plan-content-card .ai-plan-section{padding:0;margin:0 0 20px;border:0}
+.ai-plan-content-card .ai-plan-section:last-child{margin-bottom:0}
+.ai-plan-content-footer{margin-top:16px}.ai-plan-content-footer .ai-muted{margin:4px 0 0;font-size:12px;line-height:18px}
+
+/* Original plan structure rendered with project Win mobile cells. */
+.ai-plan-overview>.ai-plan-source-materials{padding:8px 16px;border-radius:8px;background:#fff}
+.ai-plan-source-row{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 0;border-bottom:1px solid #f0f2f5;font-size:16px;line-height:24px;color:#333}
+.ai-plan-source-row:last-child{border-bottom:0}.ai-plan-row-text{flex:1;min-width:0;overflow-wrap:anywhere}.ai-plan-status-dot{width:6px;height:6px;flex:none;border-radius:50%;background:#4081f7}.ai-plan-source-row.is-warning .ai-plan-status-dot{background:var(--ai-warning-text)}.ai-plan-source-row.is-danger .ai-plan-status-dot{background:var(--ai-error-text)}
+.ai-plan-source-row .ai-link{flex:none;padding:0;min-height:32px;font-size:14px;white-space:nowrap}
+.ai-plan-row-action{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent}.ai-plan-source-row:has(.ai-plan-row-action):active{background:#f5f9ff}
+.ai-plan-content-card>.ai-plan-advice-title{margin:0 0 16px;padding-left:10px;border-left:3px solid var(--wdm-brand);font-size:16px;line-height:24px;font-weight:600}
+.ai-plan-content-footer>.ai-link{display:block;margin-left:auto;color:#8593a3}
+
+/* Explicit separation between material status and treatment suggestions. */
+.ai-plan-overview{display:flex;flex-direction:column;gap:16px;background:transparent;padding:0}
+.ai-plan-overview>.ai-plan-source-materials{flex:none;margin:0;padding:8px 16px;background:#fff;border-radius:8px;overflow:hidden}
+.ai-plan-overview>.ai-plan-content-card{flex:none;margin:0;padding:16px;background:#fff;border-radius:8px;overflow:hidden}
+
+/* Keep the gutter visible even where the surrounding gradient turns white. */
+.ai-plan-overview{background:#f3f5f9;gap:16px;border-radius:8px}
+.ai-plan-overview>.ai-plan-source-materials,.ai-plan-overview>.ai-plan-content-card{background:#fff;box-shadow:0 2px 8px rgba(35,65,105,.035)}
+
+.ai-page:not(.ai-chat-page)>.ai-banner{margin-top:20px}
+.ai-plan-overview{background:transparent;gap:16px}
+.ai-plan-overview>.ai-plan-source-materials,.ai-plan-overview>.ai-plan-content-card{box-shadow:none}
+
+/* Space inside the shared surface above the patient card. */
+.ai-page:not(.ai-chat-page)>.ai-banner{margin-top:12px;padding-top:24px}
+/* Continuous page surface behind two independent white cards. */
+.ai-page:not(.ai-chat-page)>.ai-plan{background:#edf7ff}
+.ai-plan-overview{display:flex;flex-direction:column;gap:16px;background:#edf7ff}
+.ai-plan-overview>.ai-plan-source-materials,.ai-plan-overview>.ai-plan-content-card{margin:0;background:#fff;border-radius:8px;box-shadow:none}
+
+/* Match the conversation surface and compact patient header spacing. */
+.ai-page:not(.ai-chat-page)>.ai-banner{padding-top:12px}
+.ai-page:not(.ai-chat-page)>.ai-plan{background:linear-gradient(180deg,#edf7ff 0,#fff 160px)}
+.ai-plan-overview{background:transparent;gap:16px}
+.ai-plan-overview>.ai-plan-source-materials,.ai-plan-overview>.ai-plan-content-card{box-shadow:0 2px 8px rgba(35,65,105,.06)}
+
+.ai-plan-content-footer>.ai-link{display:inline-flex;align-items:center;margin:0;padding:0;min-height:36px;color:var(--wdm-brand);font-size:14px;line-height:22px;background:transparent;border:0}
+
+.ai-plan-content-card>.ai-plan-advice-title{display:flex;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;font-size:17px;line-height:26px;font-weight:600;color:#1f2937}
+.ai-plan-advice-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#e8f5ff,#edf0ff);color:#4081f7;flex:none}.ai-plan-advice-mark>.wm-icon{width:18px;height:18px}
+
+/* Readable recommendation hierarchy: quieter labels, primary body text. */
+.ai-plan-content-card .ai-plan-section{margin-bottom:20px}
+.ai-plan-content-card .ai-plan-section h3{margin:0 0 6px;font-size:14px;line-height:22px;font-weight:500;color:#607089}
+.ai-plan-content-card .ai-plan-section li,.ai-plan-content-card .ai-plan-section li p{font-size:16px;line-height:26px;color:#333}
+.ai-plan-content-card .ai-plan-section ul.is-single{padding:0;list-style:none}
+.ai-plan-content-card .ai-plan-section ul.is-single>li{padding:0;margin:0}
+.ai-plan-content-card .ai-plan-section ul:not(.is-single){padding-left:16px}
+.ai-plan-content-card .ai-plan-section li::marker{color:#9aa7b8;font-size:12px}
+.ai-plan-caution{color:var(--ai-warning-text)}
+
+.ai-plan-content-card .ai-plan-section{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid #e7e7e7}
+.ai-plan-content-card .ai-plan-section:last-child{padding-bottom:16px;margin-bottom:0;border-bottom:1px solid #e7e7e7}
+
+/* AI typography audit: shared semantic colors and spacing. */
+.ai-page{--ai-text:#333;--ai-secondary:#666;--ai-muted:#999;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:24px}
+.ai-home-intro p,.ai-message-content,.ai-plan-source-row{color:var(--ai-text)}
+.ai-home-intro ul,.ai-order-group .ai-order small.ai-order-detail,.ai-evidence dd,.ai-evidence-clinical{color:var(--ai-secondary)}
+.ai-home-intro ul{line-height:22px}
+.ai-answer-card>.ai-message-content{font-size:16px;line-height:24px}
+.ai-answer-card .ai-message-content p{margin:0 0 8px}.ai-answer-card .ai-message-content p:last-child{margin-bottom:0}
+.ai-answer-note,.ai-time-divider,.ai-composer-caption{font-size:12px;line-height:18px;color:var(--ai-muted)}
+.ai-message>.ai-answer-note{margin:8px 0 4px}
+.ai-message>.ai-answer-actions{gap:8px}
+.ai-order-group .ai-order small.ai-order-detail{font-size:14px;line-height:22px}
+.ai-win-evidence .ai-evidence-dates dd{color:var(--ai-secondary);font-size:14px;line-height:22px}
+.ai-win-evidence .ai-evidence-cell{font-size:14px;line-height:22px}
+.ai-generation-progress{color:var(--ai-secondary);font-size:14px;line-height:22px}
+.ai-generation-progress>header strong{color:var(--wdm-brand)}
+.ai-generation-demo{font-size:12px;line-height:18px;color:var(--ai-muted)}
+.ai-chat-page>.ai-shortcuts>button{font-size:14px;line-height:22px;color:var(--ai-secondary)}
+.ai-chat-page>.ai-shortcuts>button[data-ai-shortcut="诊疗方案"]{color:var(--wdm-brand)}
+.ai-plan-content-card .ai-plan-section h3{font-size:14px;line-height:22px;color:#607089;font-weight:500}
+.ai-plan-content-card .ai-plan-section li,.ai-plan-content-card .ai-plan-section li p{font-size:16px;line-height:26px;color:var(--ai-text)}
+.ai-plan-content-card .ai-plan-section h3{margin-bottom:6px}
+.ai-plan-content-card .ai-plan-section{padding-bottom:16px;margin-bottom:16px}
+.ai-plan-actions>.primary-button,.ai-plan-actions>.ai-plan-continue{font-size:16px;line-height:24px;height:44px;min-height:44px;font-weight:400}
+
+.ai-plan-content-card .ai-plan-section h3{font-size:16px;line-height:24px;font-weight:500;color:#607089;margin-bottom:6px}
+
+/* Clear hierarchy for AI order groups, advice and supporting reason. */
+.ai-order-list .ai-order-group{padding:16px;margin-bottom:12px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(35,65,105,.035)}
+.ai-order-group>header{gap:8px;margin-bottom:4px;align-items:center}
+.ai-order-group>header h3{font-size:16px;line-height:24px;font-weight:600;color:#333}
+.ai-order-group h3>span{font-size:12px;line-height:18px;color:#999;margin-left:6px;font-weight:400}
+.ai-order-group>header .ai-order-method{font-size:12px;line-height:18px;padding:2px 6px;background:#e9f3fe;color:#0062cf;border-radius:4px}
+.ai-order-group .ai-order{padding:12px 0;column-gap:10px;row-gap:6px}
+.ai-order-group .ai-order strong{font-size:16px;line-height:24px;font-weight:500;color:#333}
+.ai-order-group .ai-order small.ai-order-detail{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:22px}
+.ai-order-detail>.ai-order-advice{display:block;margin:0;color:#666}
+.ai-order-detail>.ai-order-reason{display:block;margin:0;padding:10px 12px;border-radius:6px;background:#f7f9fc;color:#666;font-size:14px;line-height:22px}
+.ai-order-reason-label{display:block;margin-bottom:4px;color:#8593a3;font-size:12px;line-height:18px}
+.ai-order-group>.ai-order-category-actions{padding-top:12px;margin-top:16px;gap:12px;border-top:1px solid #e7e7e7}
+.ai-order-group>.ai-order-category-actions>span{font-size:14px;line-height:22px;color:#999}
+
+/* Evidence uses the same title/body/secondary hierarchy as the AI plan. */
+.ai-win-evidence{color:#333}
+.ai-win-evidence>header h2{font-size:17px;line-height:26px;font-weight:600;color:#1f2937}
+.ai-win-evidence .ai-evidence-cell{font-size:16px;line-height:24px;color:#333}
+.ai-win-evidence h3{font-size:16px;line-height:24px;font-weight:500;color:#607089}
+.ai-win-evidence .ai-evidence-pending p{font-size:14px;line-height:22px;color:var(--ai-warning-text)}
+.ai-win-evidence .ai-evidence-dates dt{font-size:14px;line-height:22px;color:#999}
+.ai-win-evidence .ai-evidence-dates dd{font-size:14px;line-height:22px;color:#666;font-weight:400}
+
+/* Evidence details are body content rather than small-print annotations. */
+.ai-win-evidence .ai-evidence-pending p{font-size:16px;line-height:24px;color:var(--ai-warning-text);font-weight:400}
+.ai-win-evidence .ai-evidence-dates dt{font-size:16px;line-height:24px;color:#999;font-weight:400}
+.ai-win-evidence .ai-evidence-dates dd{font-size:16px;line-height:24px;color:#666;font-weight:400}
+.ai-win-evidence .ai-evidence-dates dl>div{grid-template-columns:100px minmax(0,1fr);column-gap:12px;padding:6px 0;align-items:start}
+
+/* One shared gutter below all plan tabs; child cards own their inner padding. */
+.ai-plan-result>.ai-mobile-plan-tabs{margin-bottom:12px}
+.ai-plan-result>.ai-card{padding:0;margin:0;background:transparent}
+.ai-plan-result>.ai-plan-overview{margin-top:0;padding-top:0}
+.ai-plan-result>.ai-order-list>.ai-order-group:first-child{margin-top:0}
+.ai-plan-result>.ai-evidence>.ai-win-evidence{margin-top:0;padding:16px}
+
+/* WinDesign Mobile V2.1 semantic dark text and pale background tokens. */
+.ai-page{--ai-warning-text:#d78a26;--ai-warning-bg:#fff5e7;--ai-error-text:#d20c0c;--ai-error-bg:#fee9e9}
+
+#app .ai-chat-page>.ai-compose{margin-bottom:12px}
+
+.ai-answer-card>.ai-answer-note{margin:12px 0 0;font-size:12px;line-height:18px;color:#999;white-space:normal}.ai-message:has(>.ai-assistant-avatar)>.ai-answer-actions{margin-top:4px}
+
+/* Patient picker search: one focus border with no layout shift or double outline. */
+.ai-patient-dialog .wm-standard-search{min-height:40px;box-sizing:border-box;border:1px solid transparent;border-radius:6px;background:#f3f3f3;outline:none;box-shadow:none}
+.ai-patient-dialog .wm-standard-search:focus-within{border-color:var(--wdm-brand);outline:none;box-shadow:none;background:#f3f3f3}
+.ai-patient-dialog .wm-standard-search input.wm-mobile-input,.ai-patient-dialog .wm-standard-search input.wm-mobile-input:focus,.ai-patient-dialog .wm-standard-search input.wm-mobile-input:focus-visible{outline:none;box-shadow:none;border:0;background:transparent;font-size:16px;line-height:24px;color:#333}
+.ai-patient-dialog .wm-standard-search input::placeholder{color:#999}
+
+.ai-order-group>header{flex-wrap:nowrap;justify-content:space-between}
+.ai-order-group>header h3{min-width:0}
+.ai-order-group>header .ai-order-method{margin-left:auto;flex:none;white-space:nowrap}
+/* Search entry is a button, not an already focused text field. */
+.ai-page>.ai-patient-search .wm-search-trigger,.ai-chat-page>.ai-patient-search .wm-search-trigger{border:1px solid #e3edf8;outline:none;outline-offset:0;box-shadow:none;background:#fff}
+.ai-page>.ai-patient-search .wm-search-trigger:focus:not(:focus-visible){border-color:#e3edf8;outline:none;box-shadow:none}
+.ai-page>.ai-patient-search .wm-search-trigger:active{border-color:var(--wdm-brand);background:#fafcff;outline:none;box-shadow:none}
+.ai-page>.ai-patient-search .wm-search-trigger:focus-visible{border-color:var(--wdm-brand);outline:none;box-shadow:none}
+
+/* Welcome robot backdrop echoes the existing AI blue-to-white surface. */
+.ai-home-welcome .ai-home-robot-image{box-sizing:border-box;width:124px;height:124px;padding:8px;border-radius:36px;background:linear-gradient(145deg,#e5f5ff 0%,#edf0ff 65%,#f8fbff 100%);box-shadow:0 6px 20px rgba(64,129,247,.08);object-fit:contain}
+
+/* Use the larger supplied version of the original circular robot, without stretching. */
+.ai-home-welcome .ai-home-robot-image{width:112px;height:112px;padding:0;border-radius:50%;object-fit:cover;object-position:center;background:transparent;box-shadow:none;image-rendering:auto}

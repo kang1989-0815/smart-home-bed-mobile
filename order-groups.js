@@ -1,0 +1,5 @@
+// 普通药品成组；独立于中草药整方。
+export function orderGroups(items){const groups=[],byId=new Map();for(const item of items){const key=item.groupId;if(!key){groups.push([item]);continue;}if(!byId.has(key)){const group=[];byId.set(key,group);groups.push(group);}byId.get(key).push(item);}return groups;}
+export function normalizeGroups(items){for(const group of orderGroups(items))if(group.length<2)delete group[0].groupId;return items;}
+export function groupError(items){if(items.length<2)return '请至少选择两项药品';if(items.some(item=>item.category!=='药品'))return '请选择药品成组';if(items.some(item=>!item.frequency)||new Set(items.map(item=>item.frequency)).size!==1)return '成组药品频次必须一致！';return '';}
+export function makeGroup(items,picked,id){const members=items.filter((_,i)=>picked.has(i)),error=groupError(members);if(error)return {error,items};const previous=new Set(members.map(item=>item.groupId).filter(Boolean));for(const item of items)if(previous.has(item.groupId))delete item.groupId;members.forEach(item=>item.groupId=id);return {items:normalizeGroups(orderGroups(items).flat())};}

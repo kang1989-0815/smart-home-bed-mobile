@@ -1,4 +1,4 @@
-import { WmNavBar, escapeField as esc } from './mobile-form.js?v=20261211-navigation-refresh';
+import { WmNavBar, escapeField as esc } from './mobile-form.js?v=20261218-welcome-selected';
 
 const examples = {
   a1: {

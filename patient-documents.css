@@ -141,3 +141,174 @@ body:has(#pd-report-popup[open]){overflow:hidden}
 .pd-report-table tbody th small{display:block;color:#999;font-size:12px;}
 .pd-report-table td{font-variant-numeric:tabular-nums;}
 .pd-report-table td:last-child{color:#666;}
+
+/* Distinct states for the examination/laboratory secondary segment. */
+.pd-type-filter{background:#f3f3f3;padding:3px;border-radius:6px}
+.pd-application-filters .pd-type-filter .pd-tabs>button{min-height:32px;padding:4px 12px;border:0;border-radius:4px;background:transparent;color:#666;font-size:14px;line-height:22px;font-weight:400;box-shadow:none}
+.pd-application-filters .pd-type-filter .pd-tabs>button[aria-pressed=true]{background:var(--wdm-brand);color:#fff;font-weight:500}
+.pd-application-filters .pd-type-filter .pd-tabs>button::after{display:none}
+
+/* Override the global text-button audit for stateful segmented tabs. */
+#app .pd-application-filters .pd-type-filter .pd-tabs>button[data-app-type]{background:transparent;color:#666;border:0;border-radius:4px;box-shadow:none}
+#app .pd-application-filters .pd-type-filter .pd-tabs>button[data-app-type][aria-pressed=true]{background:var(--wdm-brand);color:#fff;font-weight:500}
+
+/* Win Mobile ActionSheet: centred rows and a separated cancel action. */
+dialog.pd-document-actions{padding:0;background:#f3f3f3;gap:0;}
+dialog.pd-document-actions>header{background:#fff;justify-content:center;text-align:center;padding:16px;min-height:56px;}
+dialog.pd-document-actions>header h2{width:100%;font-size:16px;line-height:24px;font-weight:500;text-align:center;}
+dialog.pd-document-actions>button[data-component="WmButton"]{display:flex;align-items:center;justify-content:center;flex:none;width:100%;height:50px;min-height:50px;margin:0;padding:12px 16px;border:0;border-top:1px solid #e7e7e7;border-radius:0;background:#fff;box-shadow:none;color:#000;font-size:16px;line-height:24px;text-align:center;}
+dialog.pd-document-actions>button:disabled{color:#999;background:#fff;}
+dialog.pd-document-actions>button[data-emr-delete]{color:#ff0f0f;}
+dialog.pd-document-actions>button[data-emr-menu-close]{margin-top:6px;border-top:0;height:calc(50px + env(safe-area-inset-bottom));padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+dialog.wm-bottom-popup.pd-document-actions>button.wm-text-button[data-component="WmButton"]{background:#fff;color:#000;border-top:1px solid #e7e7e7;}
+dialog.wm-bottom-popup.pd-document-actions>button.wm-text-button:disabled{background:#fff;color:#999;}
+dialog.wm-bottom-popup.pd-document-actions>button.wm-text-button[data-emr-delete]{color:#ff0f0f;}
+dialog.wm-bottom-popup.pd-document-actions>button.wm-text-button[data-emr-menu-close]{margin-top:6px;border-top:0;}
+dialog.pd-document-actions>button[data-component="WmButton"]{background:#fff!important;color:#000!important;border-top:1px solid #e7e7e7!important;}
+dialog.pd-document-actions>button[data-component="WmButton"]:disabled{color:#999!important;background:#fff!important;}
+dialog.pd-document-actions>button[data-emr-delete]{color:#ff0f0f!important;}
+dialog.pd-document-actions>button[data-emr-menu-close]{margin-top:6px!important;border-top:0!important;}
+dialog.emr-reference-sheet{height:85dvh;max-height:85dvh;padding:0;background:#f3f5f9;}
+.emr-reference-controls{padding:12px 16px;background:#fff;}.emr-reference-controls>label{display:flex;align-items:center;gap:16px;font-size:16px;}.emr-reference-controls select{flex:1;min-width:0;padding:10px;border:1px solid #e7e7e7;background:white;font:inherit;}.emr-reference-period{font-size:14px;color:#666;padding:10px 0;}.emr-reference-controls [role=tablist]{display:flex;overflow:auto;gap:16px;margin:8px 0;scrollbar-width:none;}.emr-reference-controls [role=tab]{white-space:nowrap;min-height:40px;color:#666;}.emr-reference-controls [aria-selected=true]{color:#4081f7;border-bottom:2px solid #4081f7;}.emr-reference-results{flex:1;min-height:0;overflow:auto;padding:12px 16px;}.emr-reference-card{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;background:#fff;margin-bottom:12px;border-radius:4px;}.emr-reference-card label{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;}.emr-reference-card strong{font-size:16px;font-weight:500;overflow-wrap:anywhere;}.emr-reference-card small{display:block;font-size:12px;color:#999;margin-top:6px;}.emr-reference-card>button{color:#4081f7;min-height:36px;}.emr-reference-card p{width:100%;white-space:pre-wrap;font-size:16px;line-height:24px;color:#666;}.emr-reference-sheet>footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:white;}.emr-reference-sheet>footer button{flex:1;}.emr-reference-end{text-align:center;color:#999;font-size:14px;padding:12px;}
+.emr-reference-target{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;font-size:16px;}.emr-reference-target>button{flex:1;justify-content:flex-end;}
+/* Separate Win Mobile history selection from single paragraph citation. */
+dialog.emr-reference-page{height:100dvh;max-height:100dvh;border-radius:0;}
+.emr-reference-page>.wm-nav-bar{flex:none;}
+.emr-reference-tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin-top:8px;}
+.emr-reference-tabs button{flex:none;min-height:44px;font-size:16px;white-space:nowrap;color:#666;}
+.emr-reference-tabs button[aria-selected=true]{color:var(--wdm-brand,#4081f7);border-bottom:2px solid currentColor;}
+.emr-reference-period>button{width:100%;justify-content:space-between;background:#f3f5f9;border-radius:4px;padding:10px 12px;}
+.emr-reference-fields{margin:12px 16px 0;background:#fff;border-radius:4px;padding:12px 16px;}
+.emr-reference-fields>button{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:16px;min-height:32px;color:#000;}
+.emr-reference-fields>button>span:last-child{font-size:14px;color:#999;}
+.emr-reference-fields>div{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:12px;padding-top:12px;border-top:1px solid #e7e7e7;}
+.emr-reference-fields label,.emr-reference-select-all{display:flex;align-items:center;gap:8px;font-size:14px;color:#666;}
+.emr-reference-select-all{padding:12px 16px;background:#fff;margin-bottom:1px;}
+.emr-reference-card .emr-template-name{flex:1;text-align:left;min-width:0;font-size:16px;color:#000;font-weight:500;overflow-wrap:anywhere;}
+dialog.emr-reference-page .emr-reference-card>button[data-ref-single]{flex:none;min-height:36px;padding:6px 16px;font-size:14px;}
+.emr-reference-page>footer>button{flex:none;min-width:120px;}
+.emr-reference-fields [role=alert]{color:#ff0f0f;font-size:14px;margin-top:8px;}
+dialog.emr-reference-page .emr-reference-card>button[data-ref-single][data-component="WmButton"]{width:auto!important;min-width:64px;flex:0 0 auto!important;margin:0!important;height:36px;min-height:36px;padding:6px 14px!important;}
+dialog.emr-reference-page .emr-reference-card>.emr-template-name{width:auto;flex:1 1 0;min-height:36px;margin:0;padding:0;text-align:left;}
+dialog.emr-reference-page>footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+dialog.emr-reference-page>footer>[data-ref-count]{flex:1 0 auto;white-space:nowrap;font-size:14px;color:#666;}
+dialog.emr-reference-page>footer>button[data-ref-apply][data-component="WmButton"]{flex:0 0 auto!important;width:auto!important;min-width:120px;margin:0!important;padding:0 20px!important;height:44px;}
+.emr-reference-page>.wm-dialog-statusbar{flex:none;background:var(--wdm-brand,#0075f5);color:#fff;}
+.emr-fields-toggle{display:inline-flex;align-items:center;gap:4px;}
+.emr-reference-fields [aria-expanded=true] .wm-dropdown-icon{transform:rotate(180deg);}
+
+/* Reference tabs share the patient-detail basic tab geometry and states. */
+dialog.emr-reference-page .emr-reference-controls .emr-reference-tabs{display:flex;gap:0;width:100%;margin:8px 0 0;border:0;border-bottom:1px solid var(--wdm-line);overflow-x:auto;background:#fff;}
+dialog.emr-reference-page .emr-reference-tabs>button{position:relative;flex:1 0 0;min-width:44px;width:auto;height:44px;min-height:44px;padding:0 4px;border:0;font-size:16px;line-height:24px;font-weight:400;color:#687b98;white-space:nowrap;}
+dialog.emr-reference-page .emr-reference-tabs>button[aria-selected=true]{color:var(--wdm-brand);font-weight:600;border:0;}
+dialog.emr-reference-page .emr-reference-tabs>button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;border-radius:3px;background:var(--wdm-brand);}
+
+/* A compact selection toolbar belongs to the history list, not a data card. */
+.emr-reference-selection{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;background:#fff;border-bottom:1px solid #e7e7e7;border-radius:4px 4px 0 0;}
+.emr-reference-selection .emr-reference-select-all{margin:0;padding:0;min-height:44px;gap:12px;background:none;font-size:14px;color:#666;}
+.emr-reference-selection [data-ref-category-count]{font-size:12px;line-height:18px;color:#999;white-space:nowrap;}
+.emr-reference-results.is-history .emr-reference-selection+.emr-reference-card{border-radius:0 0 4px 4px;}
+.emr-reference-results.is-history .emr-reference-card label{gap:12px;}
+
+/* 引用弹层由 controls 统一管理留白，避免日期行内外间距叠加。 */
+dialog.emr-reference-page .emr-reference-period{padding:0;}
+dialog.emr-reference-page .emr-reference-period>button{min-height:44px;}
+dialog.emr-reference-page .emr-reference-controls .emr-reference-tabs{margin-top:12px;}
+
+/* 页签底线贴合筛选区底边，区块间距由后续内容容器提供。 */
+dialog.emr-reference-page .emr-reference-controls{padding-bottom:0;}
+
+/* 引用字段采用 WinDesign Mobile 基础复选框，自然宽度与固定间距。 */
+dialog.emr-reference-page .emr-reference-fields>.emr-field-checkboxes{display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;gap:0 16px;margin-top:0;padding-top:0;border-top:0;}
+dialog.emr-reference-page .emr-field-checkboxes label{display:flex;flex:0 0 auto;white-space:nowrap;align-items:center;justify-content:flex-start;gap:6px;min-width:0;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#000;font-size:14px;line-height:22px;cursor:pointer;}
+dialog.emr-reference-page .emr-field-checkboxes input[data-component="WmCheckbox"]{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 20px;width:20px;height:20px;margin:0;border:1.5px solid #9daed0;border-radius:4px;background:#fff;box-sizing:border-box;cursor:pointer;}
+dialog.emr-reference-page .emr-field-checkboxes input:checked{background:var(--wdm-brand,#4081f7);border-color:var(--wdm-brand,#4081f7);}
+dialog.emr-reference-page .emr-field-checkboxes input:checked::after{content:'';position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+dialog.emr-reference-page .emr-field-checkboxes input:focus-visible{outline:2px solid var(--wdm-brand,#4081f7);outline-offset:3px;}
+dialog.emr-reference-page .emr-reference-fields{padding:12px 16px;}
+dialog.emr-reference-page .emr-reference-fields>button{color:#666;margin:0;padding:0;min-height:32px;text-align:left;}
+
+/* 检查引用：记录导航与完整报告分别滚动。 */
+dialog.emr-reference-page .emr-reference-results.is-examination{display:flex;overflow:hidden;min-height:180px;}
+.emr-exam-layout{display:grid;grid-template-columns:minmax(104px,36%) minmax(0,1fr);width:100%;min-height:0;background:#fff;border-radius:4px;overflow:hidden;}
+.emr-exam-list{min-width:0;overflow:auto;border-right:1px solid #e7e7e7;}
+.emr-exam-list>button{display:flex;flex-direction:column;gap:4px;width:100%;min-height:64px;padding:12px 10px;border:0;border-bottom:1px solid #eee;border-left:2px solid transparent;background:#fff;text-align:left;}
+.emr-exam-list>button[aria-current=true]{background:#e9f3fe;border-left-color:var(--wdm-brand);}
+.emr-exam-list time{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#333;}
+.emr-exam-list button>span{font-size:13px;color:#999;overflow-wrap:anywhere;}
+.emr-exam-detail{min-width:0;overflow:auto;padding:16px;}
+.emr-exam-detail h3{font-size:16px;line-height:24px;margin:0 0 8px;font-weight:500;}
+.emr-exam-detail p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:22px;padding:10px;background:#fafbfd;border-radius:4px;margin:0 0 16px;}
+.emr-exam-doctor{text-align:right;font-size:13px;color:#999;}
+.emr-rx-card{background:#fff;border-radius:4px;margin-bottom:12px;overflow:hidden;}
+.emr-rx-heading{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px;text-align:left;}
+.emr-rx-heading>span:first-child{min-width:0;display:flex;flex-direction:column;gap:4px;color:#333;font-size:15px;}
+.emr-rx-heading small{font-size:13px;color:#999;line-height:20px;}
+.emr-rx-heading>span:last-child{flex-shrink:0;font-size:14px;color:var(--wdm-brand);}
+.emr-rx-table{overflow-x:auto;padding:0 12px 12px;}
+.emr-rx-table table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;}
+.emr-rx-table th,.emr-rx-table td{padding:10px 8px;min-width:64px;border-bottom:1px solid #eee;overflow-wrap:anywhere;}
+.emr-rx-table th{background:#fafbfd;color:#999;font-weight:400;white-space:nowrap;}
+.emr-rx-table th:first-child,.emr-rx-table td:first-child{min-width:40px;width:40px;padding:0;}
+.emr-rx-table label{display:grid;place-items:center;min-width:44px;min-height:44px;}
+.emr-rx-table input{width:20px;height:20px;accent-color:var(--wdm-brand);}
+dialog.emr-reference-page .emr-reference-tabs>button:disabled{color:#bbb;cursor:default;}
+
+/* 检查记录二级导航：浅灰底、白色选中项与居中短指示线。 */
+.emr-exam-layout{grid-template-columns:34% minmax(0,1fr);}
+.emr-exam-layout>.wm-mobile-sidebar{min-width:0;overflow-y:auto;background:#f6f6f6;border:0;}
+.emr-exam-layout>.wm-mobile-sidebar>button{display:flex;position:relative;align-items:center;width:100%;min-height:52px;margin:0;padding:14px 16px;border:0;border-radius:0;background:transparent;text-align:left;color:#333;font-size:16px;font-weight:400;line-height:24px;overflow-wrap:anywhere;}
+.emr-exam-layout>.wm-mobile-sidebar>button[aria-current=page]{background:#fff;color:var(--wdm-brand);font-weight:400;}
+.emr-exam-layout>.wm-mobile-sidebar>button[aria-current=page]::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:2px;height:24px;background:var(--wdm-brand);}
+.emr-exam-report-heading{display:flex;flex-direction:column;gap:4px;padding-bottom:16px;}
+.emr-exam-report-heading strong{font-size:16px;line-height:24px;font-weight:500;}
+.emr-exam-report-heading time{font-size:12px;line-height:18px;color:#999;}
+
+/* 时间与检查项目两行导航，长时间省略，完整值保留于 title。 */
+.emr-exam-layout>.wm-mobile-sidebar>button{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:68px;padding:10px 12px;}
+.emr-exam-layout .wm-sidebar-time{display:block;width:100%;overflow:visible;text-overflow:clip;white-space:normal;font-size:15px;line-height:22px;}
+.emr-exam-layout .wm-sidebar-description{font-size:14px;line-height:22px;overflow-wrap:anywhere;}
+/* 隐藏引用历史滚动条，保留触摸、鼠标滚轮及键盘滚动。 */
+dialog.emr-reference-page,dialog.emr-reference-page *{scrollbar-width:none;}
+dialog.emr-reference-page::-webkit-scrollbar,dialog.emr-reference-page *::-webkit-scrollbar{display:none;width:0;height:0;}
+
+/* 全屏引用弹层显示期间，隐藏外层页面滚动条。 */
+html:has(dialog.emr-reference-page[open]),body:has(dialog.emr-reference-page[open]){scrollbar-width:none;}
+html:has(dialog.emr-reference-page[open])::-webkit-scrollbar,body:has(dialog.emr-reference-page[open])::-webkit-scrollbar{display:none;width:0;height:0;}
+
+/* 引用字段整体背景，选项保持透明与自然宽度。 */
+dialog.emr-reference-page .emr-reference-fields>.emr-field-checkboxes{background:#f3f5f9;border-radius:4px;padding:8px;margin-top:4px;gap:0 16px;}
+dialog.emr-reference-page .emr-field-checkboxes label{background:transparent;}
+
+/* 导航时间分为日期、时分秒两行，项目名称完整换行，条目随内容增高。 */
+.emr-exam-layout>.wm-mobile-sidebar>button{height:auto;max-height:none;white-space:normal;flex-shrink:0;}
+.emr-exam-layout .wm-sidebar-description{display:block;width:100%;white-space:normal;overflow:visible;text-overflow:clip;word-break:normal;overflow-wrap:anywhere;}
+
+/* 引用段落搜索与患者搜索统一：聚焦保持浅灰底，无额外外框。 */
+dialog.emr-reference-page .emr-reference-controls .wm-sketch-search{height:36px;min-height:36px;background:#f3f5f9;}
+dialog.emr-reference-page .emr-reference-controls .wm-sketch-search:focus-within{outline:none;border:0;box-shadow:none;background:#f3f5f9;}
+dialog.emr-reference-page .emr-reference-controls .wm-sketch-search input:is(:focus,:focus-visible){outline:none;border:0;box-shadow:none;background:transparent;}
+dialog.emr-reference-page .emr-reference-card>.wm-status-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:1px 6px;border-radius:3px;font-size:12px;line-height:20px;}
+dialog.emr-reference-page .wm-status-tag.is-personal{background:#e9f3fe;color:#0062cf;}
+dialog.emr-reference-page .wm-status-tag.is-department{background:#e5f9f1;color:#07864b;}
+/* Report action uses the shared WmButton with a decorative icon. */
+.pd-report-block .pd-report-title>button.wm-report-ai-button[data-component="WmButton"]{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;width:auto;min-width:80px;height:44px;min-height:44px;margin:0;padding:0 16px;border:1px solid var(--wdm-brand);border-radius:4px;background:var(--wdm-brand);color:#fff;font-size:16px;font-weight:400;line-height:24px;white-space:nowrap;}
+.pd-report-title .wm-report-ai-button>.wm-button-icon{display:block;flex:none;width:16px;height:16px;}
+.pd-report-title .wm-report-ai-button>.wm-button-label{line-height:24px;}
+.pd-report-title .wm-report-ai-button:focus-visible{outline:2px solid var(--wdm-brand);outline-offset:2px;}
+/* EMR history orders form one continuous list with row separators. */
+dialog.emr-reference-page .emr-reference-results.is-history.is-order-history>.emr-reference-card{margin:0;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;background:#fff;}
+dialog.emr-reference-page .emr-reference-results.is-history.is-order-history>.emr-reference-card:has(+.emr-reference-end){border-bottom:0;border-radius:0 0 4px 4px;}
+/* Prescription history follows the same continuous-list treatment as orders. */
+dialog.emr-reference-page .emr-reference-results.is-history>.emr-rx-card{margin:0;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;background:#fff;}
+dialog.emr-reference-page .emr-reference-results.is-history>.emr-rx-card:first-child{border-radius:4px 4px 0 0;}
+dialog.emr-reference-page .emr-reference-results.is-history>.emr-rx-card:has(+.emr-reference-end){border-bottom:0;border-bottom-left-radius:4px;border-bottom-right-radius:4px;}
+/* Lab history shares examination navigation and the Reports result component. */
+.emr-lab-layout .emr-lab-detail{padding:12px;}
+.emr-lab-detail .pd-report-table-scroll{width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;}
+.emr-lab-detail .pd-report-table-scroll::-webkit-scrollbar{display:none;}
+.emr-lab-detail .pd-report-table{width:100%;min-width:0;table-layout:fixed;}
+.emr-lab-detail .pd-report-table th,.emr-lab-detail .pd-report-table td{padding:12px 6px;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:20px;}
+.emr-lab-detail .pd-report-table strong{font-size:14px;}
+.emr-lab-detail .pd-report-table small{font-size:12px;}
+.pd-document-actions button[data-emr-reference]:disabled{color:#b8bfca;background:transparent;cursor:not-allowed;opacity:1;}

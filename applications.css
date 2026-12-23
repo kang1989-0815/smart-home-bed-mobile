@@ -338,3 +338,55 @@ body:has(#ap-create-popup[open]){overflow:hidden}
 /* 申请引用的单项及全部操作统一宽度。 */
 .ap-create-popup .ap-reference-item [data-ap-cite],
 .ap-create-popup .ap-reference-card-footer [data-ap-cite]{display:inline-flex;align-items:center;justify-content:center;flex:none;width:96px;min-width:96px;height:36px;min-height:36px;padding:0 12px;box-sizing:border-box;white-space:nowrap;}
+
+.ap-department-trigger{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;min-height:36px;padding:4px 0;color:var(--wdm-brand);font-size:16px;line-height:24px}.ap-department-trigger>.wm-dropdown-icon{width:16px;height:16px;flex:none;color:currentColor}
+
+/* Secondary examination categories: fixed two-column controls, not loose links. */
+#ap-projects .ap-exam-groups.wm-exam-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 0;margin:0 0 4px;align-items:stretch}
+#ap-projects .wm-exam-tabs>button{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:40px;height:auto;margin:0;padding:8px 6px;border:1px solid transparent;border-radius:4px;background:#f3f3f3;color:#666;font-size:14px;line-height:20px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#ap-projects .wm-exam-tabs>button[aria-pressed=true]{border-color:#b2cdfc;background:#e9f3fe;color:var(--wdm-brand);font-weight:500}
+#ap-projects .wm-exam-tabs>button:focus-visible{outline:2px solid var(--wdm-brand);outline-offset:1px}
+
+#ap-projects .wm-exam-tabs>button[aria-pressed=false]{background:#fff;border-color:#e7e7e7;color:#666;font-weight:400}
+
+/* Shared horizontal gutters for history and template reference pages. */
+.ap-reference-page>.ap-search-field{margin:12px 16px;padding:8px;border-radius:4px;box-sizing:border-box}
+.ap-reference-page>.ap-search-field .wm-standard-search{width:100%;min-width:0;margin:0}
+.ap-reference-page>#ap-reference-list{padding:0 16px;box-sizing:border-box}
+.ap-reference-page .ap-reference-card{width:100%;margin:0 0 12px;padding:16px;box-sizing:border-box}
+.ap-reference-page .ap-reference-item{gap:12px}
+.ap-reference-page .ap-reference-item>span{flex:1;min-width:0}
+.ap-reference-page .ap-reference-item>button,.ap-reference-page .ap-reference-card-footer>button{flex:none}
+
+.ap-diagnosis-manager[open]{display:flex;flex-direction:column;height:85dvh;max-height:85dvh;padding:0;overflow:hidden;box-sizing:border-box}
+.ap-diagnosis-manager>.ap-dx-head,.ap-diagnosis-manager>footer{flex:none}
+.ap-diagnosis-manager>.ap-dx-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.ap-diagnosis-manager>footer{position:static;margin:0;border-top:1px solid #e7e7e7}
+.ap-diagnosis-manager>footer>.primary-button{margin:0;height:44px;min-height:44px}
+
+/* Explicit inactive secondary category state above the global text-button rules. */
+#app #ap-projects .wm-exam-tabs>button[data-ap-exam][aria-pressed=false],dialog #ap-projects .wm-exam-tabs>button[data-ap-exam][aria-pressed=false]{background:#f3f3f3;border:1px solid transparent;color:#666;font-weight:400}
+#app #ap-projects .wm-exam-tabs>button[data-ap-exam][aria-pressed=true],dialog #ap-projects .wm-exam-tabs>button[data-ap-exam][aria-pressed=true]{background:#e9f3fe;border:1px solid #b2cdfc;color:var(--wdm-brand);font-weight:500}
+
+/* Search and classification form one continuous catalog surface. */
+.ap-create-popup .ap-search-toolbar{margin:12px 10px 0;padding:8px;border-radius:4px 4px 0 0;background:#fff}
+.ap-create-popup .ap-catalog{margin:0 10px 12px;border-radius:0 0 4px 4px;background:#fff}
+.ap-create-popup .ap-catalog #ap-projects{padding-top:0}
+
+/* Reference history/template tabs and search share one aligned surface. */
+.ap-create-popup .ap-reference-page>.ap-reference-tools{margin:12px 16px;padding:0;background:#fff;border-radius:4px;box-sizing:border-box;overflow:hidden}
+.ap-reference-tools>.ap-reference-tabs{margin:0;padding:0;background:transparent}
+.ap-create-popup .ap-reference-tools>.ap-search-field{margin:0;padding:8px;background:#fff;border-radius:0;box-sizing:border-box}
+.ap-reference-tools>.ap-search-field .wm-standard-search{width:100%;min-width:0;margin:0}
+.ap-reference-page>#ap-reference-list{padding-left:16px;padding-right:16px}
+
+/* Shared navbar alignment for new application and reference subpages. */
+.ap-create-popup>.ap-work>.wm-mobile-navbar{margin:0;padding:0 8px;grid-template-columns:44px minmax(0,1fr) 44px;height:44px;min-height:44px}
+.ap-create-popup>.ap-work>.wm-mobile-navbar>.wm-navbar-back{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0}
+.ap-create-popup>.ap-work>.wm-mobile-navbar>.wm-navbar-back>svg{width:20px;height:20px;transform:none;flex:none}
+
+/* 检查、检验引用历史：搜索区、卡片与历史建床筛选统一左右10px。 */
+.ap-create-popup .ap-reference-page:has(>[data-history-bed-field])>.ap-reference-tools{width:calc(100% - 20px);max-width:calc(100% - 20px);margin:12px 10px;padding:0;box-sizing:border-box;}
+.ap-create-popup .ap-reference-page:has(>[data-history-bed-field])>.ap-reference-tools>.ap-search-field{width:100%;margin:0;padding:8px;box-sizing:border-box;}
+.ap-create-popup .ap-reference-page:has(>[data-history-bed-field])>#ap-reference-list{width:100%;max-width:100%;padding:0 10px;box-sizing:border-box;}
+.ap-create-popup .ap-reference-page:has(>[data-history-bed-field])>#ap-reference-list>.ap-reference-card{width:100%;max-width:100%;margin:0 0 12px;box-sizing:border-box;}

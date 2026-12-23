@@ -1,0 +1,50 @@
+.rv-page{min-height:calc(100dvh - 28px);background:#f3f5f9;padding-bottom:calc(70px + env(safe-area-inset-bottom));font-size:16px;line-height:24px;color:#000;}.rv-page h2{font-size:16px;line-height:24px;font-weight:500;margin:0 0 12px;}.rv-tabs{display:flex;background:#fff;border-bottom:1px solid #e7e7e7;}.rv-tabs>button{position:relative;flex:1;min-height:44px;color:#666;font-size:16px;}.rv-tabs>button[aria-selected=true]{color:var(--wdm-brand);font-weight:500;}.rv-tabs>button[aria-selected=true]::after{content:'';position:absolute;bottom:0;left:calc(50% - 14px);width:28px;height:2px;background:var(--wdm-brand);}.rv-filters{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#fff;}.rv-filters>button{display:flex;align-items:center;gap:8px;color:#666;font-size:14px;}.rv-filters .wm-icon{width:20px;height:20px;color:#8599c0;}.rv-list,.rv-record-content{padding:12px 16px;}.rv-card{background:#fff;border-radius:4px;padding:16px;margin:0 0 12px;}.rv-card>p{margin:8px 0;font-size:14px;line-height:22px;}.rv-patient{display:flex;align-items:center;gap:8px;}.rv-patient strong{font-size:18px;font-weight:500;}.rv-patient>div>span{margin-left:8px;font-size:14px;color:#666;}.rv-tag{margin-left:auto;font-size:12px;padding:1px 6px;border-radius:3px;color:#d78a26;background:#fff5e7;white-space:nowrap;}.rv-tag.done{color:#0e8f65;background:#e5f9f1;}.rv-muted,.rv-demo{color:#999;font-size:14px;line-height:22px;}.rv-demo{margin:8px 16px 0;font-size:12px;}.rv-card-bottom{display:flex;align-items:center;gap:12px;border-top:1px solid #e7e7e7;margin-top:12px;padding-top:12px;}.rv-card-bottom>span{flex:1;font-size:12px;}.rv-outline,.rv-primary{min-height:32px;padding:4px 12px;border:1px solid var(--wdm-brand);border-radius:4px;font-size:14px;line-height:22px;background:#fff;color:var(--wdm-brand);}.rv-primary{background:var(--wdm-brand);color:#fff;}.rv-outline:disabled,.rv-primary:disabled{background:#eee;color:#999;border-color:#eee;}.rv-patient-strip{display:flex;justify-content:center;gap:12px;padding:10px;background:#fff;font-size:14px;}.rv-patient-strip span{color:#666;}.rv-card textarea{box-sizing:border-box;width:100%;min-height:200px;padding:12px;border:0;border-radius:4px;background:#f3f5f9;font:inherit;resize:vertical;}.rv-card .rv-count{text-align:right;color:#999;font-size:12px;margin:4px 0 12px;}.rv-transcript{white-space:pre-wrap;}.rv-info>summary{padding:14px 16px;background:#fff;border-radius:4px;cursor:pointer;font-size:16px;}.rv-info[open]>summary{margin-bottom:12px;}.rv-info dl{margin:0;}.rv-record-actions{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);box-sizing:border-box;background:#fff;border-top:1px solid #e7e7e7;display:flex;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:15;}.rv-record-actions>button{flex:1;min-height:44px;font-size:16px;}.rv-room{position:relative;min-height:calc(100dvh - 28px);background:#12151b;color:#fff;}.rv-room .sub-nav{background:#12151b;}.rv-local{position:absolute;right:16px;top:80px;width:86px;height:112px;border:1px solid #455066;border-radius:8px;background:#253046;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:14px;}.rv-local span{font-size:12px;color:#aaa;}.rv-video-placeholder{min-height:65dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#999;text-align:center;}.rv-video-placeholder>.wm-icon{width:60px;height:60px;}.rv-video-placeholder p{margin:0;}.rv-room-actions{text-align:center;padding:16px;}.rv-room-actions>button{min-height:44px;margin:0 6px;font-size:16px;}.rv-room-actions>p{color:#aaa;font-size:14px;}.rv-room.is-landscape .rv-video-placeholder{min-height:45dvh;}.rv-error{color:#ff0f0f;padding:16px;}@media(max-width:360px){.rv-list,.rv-record-content{padding:10px;}.rv-card{padding:12px;}.rv-card-bottom{gap:8px;}.rv-outline,.rv-primary{padding-inline:8px;}}
+
+.rv-filters{gap:12px;padding:12px 16px 4px;}
+.rv-filters>.rv-date-select{box-sizing:border-box;flex:1;min-width:0;min-height:40px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #dbe1ed;border-radius:4px;background:#fff;font-size:14px;line-height:22px;color:#333;text-align:left;}
+.rv-date-select>span{flex:1;min-width:0;}
+.rv-date-select>.wm-icon{flex:none;width:20px;height:20px;color:#8599c0;}
+.rv-filters>.rv-date-clear{flex:none;min-height:40px;font-size:14px;color:var(--wdm-brand);}
+@media(max-width:360px){.rv-filters{gap:8px;padding-inline:12px;}.rv-filters>.rv-date-select{padding-inline:8px;font-size:13px;}}
+
+.rv-filters+.rv-tabs{margin-top:0;padding-top:0;}
+
+.rv-main-nav>button{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#fff;}
+
+.rv-record-banner{padding:12px 16px;background:#f3f5f9;}
+.rv-record-banner>.patient-banner{margin:0;padding:12px 16px;border-radius:4px;background:#fff;}
+
+.rv-info>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;}
+.rv-info>summary::-webkit-details-marker{display:none;}
+.rv-info>summary::marker{content:'';}
+.rv-info-toggle{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:22px;color:#8599c0;}
+.rv-info-toggle>.wm-icon{width:20px;height:20px;transition:transform .15s ease;}
+.rv-info-collapse{display:none;}
+.rv-info[open] .rv-info-expand{display:none;}
+.rv-info[open] .rv-info-collapse{display:inline;}
+.rv-info[open] .rv-info-toggle>.wm-icon{transform:rotate(180deg);}
+
+.rv-book-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;}.rv-book-field+.rv-book-field{border-top:1px solid #e7e7e7;}.rv-book-field>span{flex:none;color:#666;}.rv-book-field b,.rv-required{color:#ff0f0f;font-weight:400;}.rv-book-select{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:40px;font-size:16px;color:#333;}.rv-book-select .wm-icon{width:20px;height:20px;flex:none;color:#8599c0;}.rv-duration{display:flex;gap:12px;}.rv-duration>button{flex:1;min-height:36px;border:1px solid #dbe1ed;border-radius:4px;color:#666;font-size:16px;}.rv-duration>button[aria-checked=true]{background:#e9f3fe;border-color:var(--wdm-brand);color:var(--wdm-brand);}.rv-card textarea.rv-book-note{min-height:120px;}
+
+.rv-book-notice{margin:4px 0 12px;padding:0 4px;font-size:14px;font-weight:400;line-height:24px;color:#8599c0;}
+
+.rv-card.rv-book-fields{padding:4px 16px;}
+.rv-book-fields>.rv-book-field{margin:0;padding:8px 0;min-height:40px;}
+@media(max-width:360px){.rv-card.rv-book-fields{padding-inline:12px;}}
+
+.rv-session-status{display:flex;justify-content:center;gap:16px;margin:0 0 20px;color:#b7c2d5;font-size:14px;line-height:22px;}
+.rv-session-status>span{padding:4px 10px;border:1px solid #455066;border-radius:16px;}
+.rv-room-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;}
+.rv-room-buttons>button{min-height:44px;min-width:100px;font-size:16px;}
+.rv-ongoing-notice{padding:10px 12px;border-radius:4px;background:#fff5e7;color:#a36110;font-size:14px;line-height:22px;}
+.rv-record-actions>button{min-width:0;padding:8px;font-size:16px;line-height:24px;}
+@media(max-width:360px){.rv-record-actions{gap:8px;}.rv-record-actions>button{font-size:14px;padding-inline:4px;}}
+
+/* Empty asset includes a broken two-line caption; show illustration only. */
+.rv-page .wm-sketch-empty{width:100%;min-width:0;box-sizing:border-box;gap:12px}
+.rv-page .wm-sketch-empty>img{display:block;width:160px;height:136px;aspect-ratio:auto;object-fit:cover;object-position:top;flex:none}
+.rv-page .wm-sketch-empty>strong,.rv-page .wm-sketch-empty>p{display:block;width:100%;max-width:100%;min-width:0;text-align:center;white-space:normal;word-break:normal}
+
+/* Record tabs align with the patient banner and record cards. */
+.rv-page:has(.rv-record-content)>.rv-tabs{width:calc(100% - 32px);margin-left:16px;margin-right:16px;box-sizing:border-box}
+.rv-page:has(.rv-record-content)>.rv-tabs>button{flex:1 1 0;min-width:0}

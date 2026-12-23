@@ -59,3 +59,24 @@
 .identity-copyright{margin:0;padding-top:24px;flex-shrink:0}
 @media(max-width:350px){.identity-page{padding:20px 12px}}
 @media(max-height:700px){.identity-page{padding-top:20px}.identity-selection{margin:auto 0}}
+
+/* Light identity selector, using the existing Win mobile identity cards. */
+.app-shell.identity-shell{background:#edf6ff}
+.identity-page{min-height:calc(100dvh - var(--wdm-statusbar-height,28px) - env(safe-area-inset-top));padding:40px 20px 20px;color:#1f2937;background:linear-gradient(160deg,#e5f2ff 0%,#f4f8ff 42%,#f8fafc 100%)}
+.identity-selection{margin:0;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:32px}
+.identity-heading{padding-bottom:28px;text-align:center}
+.identity-logo{width:56px;height:56px;margin:0 auto 16px;color:var(--wdm-brand);filter:none}
+.identity-heading .identity-product{margin:0 0 28px;font-size:16px;line-height:24px;font-weight:500;color:#46617f}
+.identity-heading h1{font-size:26px;line-height:36px;font-weight:600;color:#172b45;white-space:normal}
+.identity-heading>p:last-child{margin:8px 0 0;color:#8593a3;font-size:14px;line-height:22px}
+.identity-options{gap:16px}
+.identity-card{gap:16px;min-height:104px;padding:20px;border-radius:12px;background:#fff;box-shadow:0 4px 20px rgba(39,78,124,.055)}
+.identity-card .identity-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px}
+.identity-icon .identity-role-icon{width:28px;height:28px}
+.identity-copy{gap:6px}.identity-copy strong{font-size:18px;line-height:26px;font-weight:600;color:#1f2937}.identity-copy>span{font-size:14px;line-height:22px;color:#666}
+.identity-arrow{width:20px;height:20px;color:#9aacbf}
+.identity-card:active{background:#f5faff;filter:none}.identity-card:focus-visible{outline:2px solid var(--wdm-brand);outline-offset:3px}
+.identity-footer{margin-top:20px}.identity-footer p{margin:0;font-size:12px;line-height:18px;color:#8995a5}
+.identity-copyright{margin:0;padding-top:0;text-shadow:none;color:#9aa6b5;font-size:12px;line-height:18px}
+@media(max-width:350px){.identity-page{padding:24px 16px 16px}.identity-card{padding:16px;gap:12px}.identity-copy strong{font-size:17px}.identity-heading h1{font-size:24px}}
+@media(max-height:700px){.identity-page{padding-top:20px}.identity-selection{padding-bottom:20px}.identity-heading{padding-bottom:20px}.identity-heading .identity-product{margin-bottom:18px}.identity-logo{width:48px;height:48px;margin-bottom:12px}}

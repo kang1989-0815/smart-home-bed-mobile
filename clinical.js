@@ -1,7 +1,7 @@
 const expensePeriods=[['7','最近一周'],['30','最近一月'],['90','最近三月'],['180','最近半年'],['365','最近一年'],['1095','最近三年']];
 import { openDatetimePicker } from './datetime-picker.js?v=20261211-navigation-refresh';
 import { WmPatientBanner } from './patient-banner.js?v=20261211-navigation-refresh';
-import { WmReadOnlyField, WmStepperField, initSteppers, escapeField as esc } from './mobile-form.js?v=20261211-navigation-refresh';
+import { WmReadOnlyField, WmStepperField, initSteppers, escapeField as esc } from './mobile-form.js?v=20261218-welcome-selected';
 let ctx,metric='体温',range='7',chartRange='7';
 const metrics={体温:['℃',30,45,.1],血压:['mmHg',30,300,1],血糖:['mmol/L',.1,40,.1],血氧:['%',1,100,1],心率:['次/分',20,250,1],呼吸:['次/分',5,80,1],体重:['kg',1,300,.1]};
 // 固定序列生成，按上海日期分布，保留用户已有记录。

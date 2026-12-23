@@ -99,3 +99,45 @@
 .pl-inline-filters.is-history .pl-kind-tabs button{padding:4px 6px;font-size:14px;min-width:0;white-space:nowrap}
 .pl-inline-filters.is-history .pl-discharge-filter{flex:1;display:flex;flex-wrap:nowrap;min-width:0}
 @media(max-width:375px){.pl-inline-filters.is-history{gap:4px;padding:8px}.pl-inline-filters.is-history .pl-kind-tabs{gap:2px}.pl-inline-filters.is-history .pl-kind-tabs button{padding:4px;font-size:12px}}
+
+.pl-search-filters{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;}
+.pl-search-filters>.wm-mobile-search{flex:1;min-width:0;}
+.pl-search-filters input{min-width:0;}
+.pl-search-filters>button{flex:none;color:#666;background:#fff;}
+
+.pl-search-filters>.wm-standard-search{box-sizing:border-box;display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:36px;padding:0 12px;border-radius:4px;background:#f3f5f9;}
+.pl-search-filters .wm-standard-search-icon{flex:none;width:20px;height:20px;color:#8599c0;}
+.pl-search-filters .wm-standard-search input{flex:1;min-width:0;width:0;height:36px;padding:0;border:0;background:transparent;font:inherit;font-size:16px;outline:none;}
+.pl-search-filters .wm-standard-search input::placeholder{color:#999;}
+.pl-search-filters>.wm-picker-cell{display:flex;align-items:center;gap:4px;padding:0;min-height:36px;font-size:14px;color:#666;}
+.pl-search-filters>.wm-picker-cell .wm-icon{width:20px;height:20px;color:#8599c0;}
+
+#app .pl-search-filters .wm-standard-search:is(:focus,:focus-within,:active){outline:none;border:0;box-shadow:none;background:#f3f5f9;}
+#app .pl-search-filters .wm-standard-search input:is(:focus,:focus-visible){outline:none;border:0;box-shadow:none;}
+
+.pl-department-picker[open]{display:flex;flex-direction:column;overflow:hidden;max-height:70dvh;}
+.pl-department-picker>header{flex:none;}
+.pl-department-picker>.wm-order-options{min-height:0;max-height:42dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 16px;}
+.pl-department-picker [data-picker-index]{box-sizing:border-box;min-height:48px;text-align:left;padding:12px 32px 12px 0;border-bottom:1px solid #e7e7e7;font-size:16px;line-height:24px;}
+.pl-department-picker>[data-picker-confirm]{flex:none;}
+
+.pl-department-picker>header>.wm-picker-close{display:flex;align-items:center;justify-content:center;justify-self:end;box-sizing:border-box;width:44px;height:44px;padding:0;margin:0;line-height:1;}
+.pl-department-picker>header>.wm-picker-close>svg{display:block;flex:none;width:20px;height:20px;margin:0;}
+
+.pl-search-filters>.wm-picker-cell{font-size:16px;line-height:24px;font-weight:400;color:#666;}
+
+/* History date fields retain normal form typography and enough width. */
+.pl-inline-filters.is-history{flex-wrap:wrap;row-gap:8px;}
+.pl-inline-filters.is-history .pl-discharge-filter{flex:1 0 100%;width:100%;gap:8px;}
+.pl-inline-filters.is-history .pl-discharge-filter .pl-date-trigger{font-size:16px;line-height:24px;font-weight:400;min-height:36px;padding:6px 8px;}
+.pl-inline-filters.is-history .pl-discharge-filter>span{font-size:14px;line-height:22px;}
+.pl-inline-filters.is-history .pl-discharge-filter>[data-discharge-clear]{font-size:14px;min-height:36px;}
+
+/* Keep history category and date range on the same row. */
+.pl-inline-filters.is-history{flex-wrap:nowrap;gap:6px;}
+.pl-inline-filters.is-history .pl-discharge-filter{flex:1 1 0;width:auto;min-width:0;gap:3px;}
+.pl-inline-filters.is-history .pl-discharge-filter .pl-date-trigger{padding:6px 2px;font-size:14px;line-height:22px;min-height:34px;}
+.pl-inline-filters.is-history .pl-discharge-filter>span{font-size:14px;}
+.pl-inline-filters.is-history .pl-discharge-filter>[data-discharge-clear]{padding:0 2px;font-size:12px;}
+.pl-inline-filters.is-history .pl-kind-tabs{gap:3px;}
+.pl-inline-filters.is-history .pl-kind-tabs button{padding-inline:4px;}
