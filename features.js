@@ -1,13 +1,13 @@
-import {renderAI,initAI} from './ai-assistant.js?v=20261223-emr-reference-disabled';
-import {renderRemoteVisits,initRemoteVisits} from './remote-visits.js?v=20261218-empty-clean';
-import { renderWorkbench, initWorkbench } from './workbench.js?v=20261216-visits';
+import {renderAI,initAI} from './ai-assistant.js?v=20261224-week-data';
+import {renderRemoteVisits,initRemoteVisits} from './remote-visits.js?v=20261224-week-data';
+import { renderWorkbench, initWorkbench } from './workbench.js?v=20261224-week-data';
 import { renderSchedule, initSchedule } from './schedule.js?v=20261218-week-controls';
 import { renderHomeBooking, initHomeBooking } from './home-booking.js?v=20261222-reference-selectbar';
 import { WmPatientBanner } from './patient-banner.js?v=20261211-navigation-refresh';
 import { renderClinical, initClinical } from './clinical.js?v=20261211-navigation-refresh';
 import { WmReadOnlyField, WmTextareaField } from './mobile-form.js?v=20261218-welcome-selected';
 import { renderPatients, initPatients, patients } from './patients.js?v=20261218-empty-deduplicate';
-import { renderPatient, initPatient } from './patient.js?v=20261223-emr-reference-disabled';
+import { renderPatient, initPatient } from './patient.js?v=20261224-week-data';
 // 业务流程模拟：仅本地数据与本地存储，不请求原系统接口。
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const periods=[['最近一周',7],['最近一月',30],['最近三月',90],['最近半年',180],['最近一年',365],['最近三年',1095]];

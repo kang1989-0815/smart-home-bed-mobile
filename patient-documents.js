@@ -1,10 +1,10 @@
-import {renderLabReportDetails,labReportItems,labReportText} from './lab-report.js?v=20261223-emr-reference-disabled';
+import {renderLabReportDetails,labReportItems,labReportText} from './lab-report.js?v=20261224-week-data';
 import {prescriptions} from './prescription-data.js';
-import {openEmrReference} from './emr-reference.js?v=20261223-emr-reference-disabled';
+import {openEmrReference} from './emr-reference.js?v=20261224-week-data';
 import { demoDocument, initialDemoDocuments } from './emr-demo.js?v=20261211-navigation-refresh';
 import { openReportAI } from './report-ai.js?v=20261211-navigation-refresh';
-import { renderApplicationOrders, initApplicationOrders } from './applications.js?v=20261223-emr-reference-disabled';
-import { WmNavBar, WmReadOnlyField, WmButton, WmConfirm, WmBottomPopup, WmPopupHeader, WmTag, WmStatusStamp, WmSearchField, WmTabs, WmTabBar, escapeField as esc } from './mobile-form.js?v=20261223-emr-reference-disabled';
+import { renderApplicationOrders, initApplicationOrders } from './applications.js?v=20261224-week-data';
+import { WmNavBar, WmReadOnlyField, WmButton, WmConfirm, WmBottomPopup, WmPopupHeader, WmTag, WmStatusStamp, WmSearchField, WmTabs, WmTabBar, escapeField as esc } from './mobile-form.js?v=20261224-week-data';
 let ctx,mode='报告',type='检查',filter='全部',query='',opened=null,report=null;
 const groups={'病历文书':['建床告知书','服务协议书','建床录','病程录','撤床录','家庭病床病史卡','病案首页','出院记录','建床申请','病情同意书','60建床录'],'辅助文书':['知情同意书','会诊记录单','辅助检查粘贴单'],'中医优势病种':['中医优势病种治疗小结','单病种付费服务告知书','退出单病种付费结算申报表'],'护理文书':['护理评估','护理记录','护理计划'],'健康宣教':['健康宣教']};
 const collapsed=new Set();
@@ -46,3 +46,4 @@ export function initPatientDocuments(){initApplicationOrders();document.addEvent
  }if(e.target.closest('[data-emr-withdraw]')){if(!await WmConfirm({title:'撤回提交',message:'确认将此模拟文书撤回为草稿？',confirmText:'撤回'}))return;try{const saved=docs();saved[opened]={...saved[opened],status:'草稿'};localStorage.setItem(storageKey(),JSON.stringify(saved));ctx.rerender();ctx.notify('已撤回为草稿');}catch{ctx.notify('保存失败，请重试');}return;}const ai=e.target.closest('[data-report-ai]');if(ai){const item=applications.find(row=>row.id===report);if(item)openReportAI(ai,item,ctx.patient);return;}for(const [attr,set] of [['appMode',v=>{mode=v;}],['appType',v=>{type=v;}],['emrFilter',v=>{filter=v;}],['appDetail',v=>{report=v;}],['emrOpen',v=>{opened=v;}],['emrGroup',v=>{collapsed.has(v)?collapsed.delete(v):collapsed.add(v);}]]){const selector='[data-'+attr.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+']',button=e.target.closest(selector);if(button){set(button.dataset[attr]);ctx.rerender();return;}}if(e.target.closest('[data-app-back]')){report=null;ctx.rerender();}if(e.target.closest('[data-emr-back]')){opened=null;ctx.rerender();}});document.addEventListener('submit',e=>{if(e.target.id!=='emr-form')return;e.preventDefault();const submitted=e.submitter?.value==='submit',values=Object.fromEntries(new FormData(e.target));if(submitted&&Object.values(values).some(value=>!String(value).trim())){document.querySelector('#emr-error').textContent='请完整填写文书内容后提交';return;}try{const saved=docs();saved[opened]={status:submitted?'已提交':'草稿',values};localStorage.setItem(storageKey(),JSON.stringify(saved));ctx.notify(submitted?'病历已提交':'草稿已保存');ctx.rerender();}catch{ctx.notify('保存失败，请重试');}});}
 
 document.addEventListener('cancel',e=>{if(e.target.id==='pd-report-popup'){e.preventDefault();report=null;ctx.rerender();}},true);
+

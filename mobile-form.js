@@ -190,3 +190,9 @@ export function WmPickerField({label,value='',action='',required=false,className
  const trigger=WmPickerTrigger({label:value||'请选择',action:action+(required?' aria-required="true"':''),placeholder:!value}).replace('<span>','<span data-picker-label>');
  return WmCell({className:'wm-form-select-field '+className,content:`<span class="wm-field-label">${escapeField(label)}${required?'<span class="wm-required" aria-hidden="true"> *</span>':''}</span>${trigger}`});
 }
+
+// Win Mobile numeric Badge (local wrapper; 750-design px scaled once to CSS px).
+export function WmBadge({count=0,max=99,showZero=false,className='',label='条未读消息'}={}){
+ const value=Math.max(0,Math.floor(Number(count)||0));if(!value&&!showZero)return '';
+ return `<span class="wm-number-badge ${escapeField(className)}${value<10?' is-single':''}" data-component="WmBadge" aria-label="${value}${escapeField(label)}">${value>max?max+'+':value}</span>`;
+}

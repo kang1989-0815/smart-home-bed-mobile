@@ -353,3 +353,19 @@
 #app .wb-approve-page .wb-required,#app .wb-approve-page .wb-error{color:#ff0f0f;}
 
 #app .wb-approve-page .wb-approval-field-title{font-size:16px;line-height:24px;font-weight:600;color:#000;}
+/* Win Mobile numeric message badge anchored to the avatar corner. */
+.wb-conversation-avatar{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;overflow:visible;}
+.wb-conversation-avatar>.wb-unread-badge{position:absolute;top:-5px;right:-6px;z-index:1;box-sizing:border-box;min-width:18px;height:18px;margin:0;padding:0 5px;border:2px solid #fff;border-radius:10px;background:#ff0f0f;color:#fff;font-size:11px;line-height:14px;}
+
+/* Center the active marker beneath the label, excluding its unread badge. */
+.wb-tabs[aria-label="患者沟通类型"]>button{display:flex;align-items:center;justify-content:center;gap:6px;}
+.wb-tabs[aria-label="患者沟通类型"]>button>.wb-unread-badge{margin:0;}
+.wb-tabs[aria-label="患者沟通类型"]>button[aria-selected=true]::after{display:none;}
+.wb-tabs[aria-label="患者沟通类型"] .wb-message-tab-label{position:relative;display:inline-flex;align-items:center;min-height:44px;}
+.wb-tabs[aria-label="患者沟通类型"]>button[aria-selected=true]>.wb-message-tab-label::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:2px;background:var(--wdm-brand);}
+/* Win Mobile numeric Badge: 32/22 design px → 16/11 CSS px. */
+.wb-page .wm-number-badge[data-component="WmBadge"]{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:16px;height:16px;padding:0 4px;border:0;border-radius:8px;background:#ff3038;color:#fff;font-size:11px;font-weight:400;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.wb-page .wm-number-badge.is-single{width:16px;padding:0;}
+.wb-page .wm-number-badge.quiet{background:#f3f5f9;color:#999;}
+.wb-page .wb-conversation-avatar>.wm-number-badge{position:absolute;top:-4px;right:-5px;margin:0;box-shadow:0 0 0 2px #fff;}
+.wb-tabs[aria-label="患者沟通类型"]>button>.wm-number-badge{margin:0;}

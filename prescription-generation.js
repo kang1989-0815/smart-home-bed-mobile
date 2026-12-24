@@ -1,4 +1,4 @@
-import {WmNavBar,WmButton,WmPicker,WmSearchField,WmStepperField,WmPickerField,updateStepper,escapeField as esc} from './mobile-form.js?v=20261223-emr-reference-disabled';
+import {WmNavBar,WmButton,WmPicker,WmSearchField,WmStepperField,WmPickerField,updateStepper,escapeField as esc} from './mobile-form.js?v=20261224-week-data';
 import {openDatetimePicker} from './datetime-picker.js?v=20261211-navigation-refresh';
 import {getPatientDiagnoses} from './patient-records.js?v=20261211-navigation-refresh';
 

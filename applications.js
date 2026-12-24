@@ -1,4 +1,4 @@
-import {openPrescriptionGeneration,savePrescriptionBatch} from './prescription-generation.js?v=20261223-emr-reference-disabled';
+import {openPrescriptionGeneration,savePrescriptionBatch} from './prescription-generation.js?v=20261224-week-data';
 import {bedRecords,activeBed,historyBedFilter,chooseHistoryBed,belongsToBed} from './order-history-bed.js?v=20261222-history-input-field';
 import {WmDropdownIcon} from './mobile-icons.js?v=20261218-answer-avatar';
 import { renderPatientDiagnoses, getPatientDiagnoses } from './patient-records.js?v=20261211-navigation-refresh';

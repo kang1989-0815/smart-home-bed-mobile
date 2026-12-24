@@ -1,9 +1,9 @@
 import {WmStaffNavigation} from './staff-navigation.js?v=20261217-ai-robot-tab';
 import { patients } from './patients.js?v=20261214-workbench';
-import { renderApplications, renderMedicalRecords, initPatientDocuments } from './patient-documents.js?v=20261223-emr-reference-disabled';
+import { renderApplications, renderMedicalRecords, initPatientDocuments } from './patient-documents.js?v=20261224-week-data';
 import { renderPatientInformation, renderPatientDiagnoses, initPatientRecords } from './patient-records.js?v=20261222-reference-checkbox';
 import { WmPatientBanner } from './patient-banner.js?v=20261211-navigation-refresh';
-import { renderOrders, initOrders } from './orders.js?v=20261223-emr-reference-disabled';
+import { renderOrders, initOrders } from './orders.js?v=20261224-week-data';
 import { WmReadOnlyField, WmNavBar, WmCheckbox, WmTabBar, WmBottomPopup, WmPopupHeader, WmButton, WmSearchField, WmRadio, WmConfirm } from './mobile-form.js?v=20261218-welcome-selected';
 // 患者详情：参照用户截图的本地模拟。
 import {prescriptions} from './prescription-data.js';

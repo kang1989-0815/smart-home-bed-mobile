@@ -6,7 +6,7 @@ import { patients } from './patients.js?v=20261218-empty-deduplicate';
 import { WmPatientBanner } from './patient-banner.js?v=20261211-navigation-refresh';
 import { mountWinAvatars } from './vendor/win-avatar.js?v=20261207-win-table-final';
 import { renderIdentity, initIdentity, rememberedIdentity } from './identity.js?v=20261218-light-selector';
-import { renderFeature, initFeatures } from './features.js?v=20261223-emr-reference-disabled';
+import { renderFeature, initFeatures } from './features.js?v=20261224-week-data';
 // 依据 WinDesign Mobile 视觉规范的项目本地组件；并非官方组件库 API。
 const paths = {
  switch:'<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',

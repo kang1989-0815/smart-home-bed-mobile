@@ -1,4 +1,4 @@
-import {escapeField as esc,WmEmpty} from './mobile-form.js?v=20261223-emr-reference-disabled';
+import {escapeField as esc,WmEmpty} from './mobile-form.js?v=20261224-week-data';
 // Shared demo report results used by Reports and EMR history references.
 const bloodCount=[{code:'WBC',name:'白细胞',result:'6.2 ×10⁹/L',reference:'3.5–9.5 ×10⁹/L'},{code:'HGB',name:'血红蛋白',result:'132 g/L',reference:'115–150 g/L'},{code:'PLT',name:'血小板',result:'220 ×10⁹/L',reference:'125–350 ×10⁹/L'}];
 export function labReportItems(report){return Array.isArray(report.results)?report.results:report.id==='a3'?bloodCount:[];}

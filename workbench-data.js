@@ -32,7 +32,19 @@ function addStatusExamples(value){
  cancellationExamples.forEach((r,i)=>{if(cancellationIds.has(r.id))return;const date=new Date(day+'T12:00:00+08:00');date.setUTCDate(date.getUTCDate()-i-1);const stamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(date)+' 10:00';value.cancellations.push({department:'中医专家门诊',time:stamp,bedDate:'2026-10-20',history:[],...r,...(r.status==='已撤床'?{dischargedAt:stamp,reviewedAt:stamp,reviewedBy:r.owner,hisSynced:false,history:[{action:'同意撤床',by:r.owner,time:stamp,reason:'资料已核对。'}]}:{})});});
  return value;
 }
-export function readWorkbench(storage=localStorage){const raw=storage.getItem(WORKBENCH_KEY);if(!raw)return addStatusExamples(fresh());const value=JSON.parse(raw);if(!value||!['applications','cancellations','threads'].every(k=>Array.isArray(value[k])))throw new Error('工作台数据格式异常');return addStatusExamples(value);}
+// Seed one batch of incoming demo messages; reading a conversation clears its count.
+function seedUnreadMessages(value,storage){
+ if(value.messageBadgeDemoVersion===1)return value;
+ const day=workbenchToday();
+ for(const [patientId,kind,texts] of [['p1','在床患者',['您好，想确认下一次上门服务的时间。','明天上午家里有人，方便安排吗？','看到后麻烦回复一下，谢谢。']],['p2','在床患者',['李医生您好，想咨询复诊的安排。','请问需要提前准备哪些资料？']],['p3','建床咨询',['您好，申请建床需要准备哪些材料？']]]){
+  let thread=value.threads.find(t=>t.patientId===patientId&&t.kind===kind);
+  if(!thread){thread={id:'thread-'+patientId,patientId,kind,unread:0,messages:[]};value.threads.push(thread);}
+  texts.forEach((text,index)=>thread.messages.push({id:'badge-demo-'+patientId+'-'+index,sender:'patient',text,time:day+' 10:'+String(10+index*2).padStart(2,'0')}));
+  thread.unread=Math.max(0,Number(thread.unread)||0)+texts.length;
+ }
+ value.messageBadgeDemoVersion=1;storage.setItem(WORKBENCH_KEY,JSON.stringify(value));return value;
+}
+export function readWorkbench(storage=localStorage){const raw=storage.getItem(WORKBENCH_KEY);if(!raw)return seedUnreadMessages(addStatusExamples(fresh()),storage);const value=JSON.parse(raw);if(!value||!['applications','cancellations','threads'].every(k=>Array.isArray(value[k])))throw new Error('工作台数据格式异常');return seedUnreadMessages(addStatusExamples(value),storage);}
 export function saveWorkbench(value,storage=localStorage){storage.setItem(WORKBENCH_KEY,JSON.stringify(value));}
 export function decideApplication(record,action,reason=''){
  if(!['待审批','审核中'].includes(record.status))throw new Error('申请状态已变化，请重新查看');

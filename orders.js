@@ -1,12 +1,12 @@
 import { hydrateEditableOrder, calculateOrderQuantity } from './order-edit-values.js?v=20261223-edit';
-import {openPrescriptionGeneration,savePrescriptionBatch} from './prescription-generation.js?v=20261223-emr-reference-disabled';
+import {openPrescriptionGeneration,savePrescriptionBatch} from './prescription-generation.js?v=20261224-week-data';
 import {historyBedFilter,chooseHistoryBed,belongsToBed} from './order-history-bed.js?v=20261222-history-input-field';
-import {renderApplicationOrders,openApplicationOrder} from './applications.js?v=20261223-emr-reference-disabled';
+import {renderApplicationOrders,openApplicationOrder} from './applications.js?v=20261224-week-data';
 import { orderGroups, normalizeGroups, makeGroup } from './order-groups.js?v=20261221-groups';
 import { openHerbalPrescribing } from './herbal-prescribing.js?v=20261222-history-picker';
 import { openDatetimePicker } from './datetime-picker.js?v=20261211-navigation-refresh';
 import { bedRecords, activeBed } from './bed-history.js?v=20261211-navigation-refresh';
-import { WmSearchField, WmConfirm, WmNavBar, WmButton, WmCell, WmEmpty, WmTabs, WmSticky, WmPicker, WmDropdownIcon, WmSidebar, WmCategoryNav, WmBottomPopup, WmPopupHeader, WmCheckbox, WmTabBar, WmPickerTrigger, WmStepperField, updateStepper, WmInputField } from './mobile-form.js?v=20261223-emr-reference-disabled';
+import { WmSearchField, WmConfirm, WmNavBar, WmButton, WmCell, WmEmpty, WmTabs, WmSticky, WmPicker, WmDropdownIcon, WmSidebar, WmCategoryNav, WmBottomPopup, WmPopupHeader, WmCheckbox, WmTabBar, WmPickerTrigger, WmStepperField, updateStepper, WmInputField } from './mobile-form.js?v=20261224-week-data';
 // WinDesign Mobile 本地组合组件；按患者保存演示医嘱。
 let term='临时',category='药品',selected=new Set(),ctx,patientId='',onlyValid=false;
 const initialRows=()=>seedRows.map(r=>({...r}));
@@ -399,3 +399,4 @@ export function initOrders(){
 }
 
 export function openAIOrderEntry(context,items){const products=items.map(item=>dictionary['治疗项'].find(product=>product.name===item.name));if(products.some(item=>!item)){context.notify('部分项目未匹配到本地治疗项目目录');return;}renderOrders(context);newOrder(items.map((item,index)=>({name:item.name,category:'治疗项',unit:'次',quantity:1,dose:1,department:'护理科',note:item.advice||'',price:products[index].price,issuedAt:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'short'}).format(new Date()).replace(' ','T')})));}
+

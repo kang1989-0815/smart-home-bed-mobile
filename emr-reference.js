@@ -1,4 +1,4 @@
-import {renderLabReportDetails} from './lab-report.js?v=20261223-emr-reference-disabled';
+import {renderLabReportDetails} from './lab-report.js?v=20261224-week-data';
 import {bedRecords,activeBed} from './bed-history.js?v=20261211-navigation-refresh';
 import {WmDropdownIcon,WmEmpty,WmTag,WmNavBar,WmPicker,WmPickerTrigger,WmBottomPopup,WmPopupHeader,WmButton,WmTabBar,WmSearchField,WmCheckbox,WmSidebar,escapeField as esc} from './mobile-form.js?v=20261222-sidebar-full-text';
 const templates=[{name:'一般情况',scope:'个人',body:'神志清楚，精神可，饮食及睡眠情况待评估。',keys:'ybqk yibanqingkuang'},{name:'随访记录',scope:'个人',body:'本次随访症状：\n用药情况：\n健康指导：\n下次随访计划：',keys:'sfjl suifangjilu'},{name:'居家护理指导',scope:'科室',body:'指导患者及家属观察病情变化，遵医嘱用药，做好居家安全防护，按计划复诊。',keys:'jjhlzd jujiahulizhidao'}];
